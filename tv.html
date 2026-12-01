@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Red Macho Devil TV Rev29</title>
+<title>Red Macho Devil TV Rev30</title>
 <!--
   RED MACHO DEVIL TV (framework). Full-screen channel changer built on player.html.
+  Rev30 2026-12-01  Picks up the new channel groups (Sports 500, Weather 520, Outdoors and history 540, Backup feeds 800).
   Rev29 2026-11-24  Export button in the guide: downloads the whole channel list as a CSV file (number, name, description,
                     status On air or Off air). The file opens in Excel. If the screen cannot download files, a message says so.
   Rev28 2026-11-19  Real channel numbers, in blocks like a cable provider (National news 1-19, Business 20-29, International
@@ -293,7 +294,7 @@ function showAt(ch, offset) {
 
 const $ = (id) => document.getElementById(id);
 const screen_ = $("screen"), osd = $("osd"), guide = $("guide"), list = $("list");
-const VERSION = "Rev29";
+const VERSION = "Rev30";
 const APP = (navigator.userAgent.match(/RMTV\/([0-9.]+)/) || [])[1] || "";
 const KEY = "tv.lastChannel", CC_KEY = "tv.cc", SKIP_KEY = "tv.skipOff";
 /* the channel number shown to the viewer: the number field of channels.json, else the place in the list */
