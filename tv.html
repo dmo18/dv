@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Red Macho Devil TV Rev30</title>
+<title>Red Macho Devil TV Rev31</title>
 <!--
   RED MACHO DEVIL TV (framework). Full-screen channel changer built on player.html.
+  Rev31 2026-12-01  Bookmark a channel: tv.html?ch=<name or number> opens on that channel (the address bar follows the channel you
+                    watch, and the Link button copies it). Favorites: star on each guide row, Fav button and H key for the channel on
+                    screen, a Favorites tab in the guide (CH up and down then step through favorites only). Menu or H on a focused
+                    guide row toggles its star. Guide shows location, then category (US locals: city, sorted by network). The last
+                    channel is remembered by name (numbers moved). Export has Location, Category and Favorite columns.
   Rev30 2026-12-01  Picks up the new channel groups (Sports 500, Weather 520, Outdoors and history 540, Backup feeds 800).
   Rev29 2026-11-24  Export button in the guide: downloads the whole channel list as a CSV file (number, name, description,
                     status On air or Off air). The file opens in Excel. If the screen cannot download files, a message says so.
@@ -162,7 +167,11 @@ body.app .volctl { display:none !important; }
 .row { display:grid; grid-template-columns:56px 1fr auto; gap:2px 12px; padding:10px 14px; border:0; border-bottom:1px solid #2a0c0c; width:100%; text-align:left;
   background:none; color:var(--fg); cursor:pointer; }
 .grp { padding:14px 14px 6px; color:var(--gold); font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; border-bottom:1px solid #5c0000; }
-.grp.city { padding:8px 14px 2px; font-size:11px; color:#d6d6d6; letter-spacing:.06em; border-bottom:0; }
+.grp.city, .grp.cat { padding:8px 14px 2px; font-size:11px; color:#d6d6d6; letter-spacing:.06em; border-bottom:0; }
+.grp.cat { color:#b8b8b8; }
+.row .star { display:inline-block; min-width:26px; font-size:18px; line-height:1; color:#7a5b5b; cursor:pointer; text-transform:none; }
+.row .star.on { color:var(--gold); }
+.emptyfav { padding:24px 14px; color:var(--dim); font-size:14px; }
 .row:hover { background:#1f0505; outline:none; box-shadow:inset 6px 0 0 var(--red); }
 .row:focus { background:#6b0a0a; outline:none; box-shadow:inset 8px 0 0 var(--gold), inset 0 0 0 2px var(--red); }
 .row.on { background:linear-gradient(90deg,#5c0000,#1a0404); box-shadow:inset 6px 0 0 var(--gold); }
@@ -239,6 +248,8 @@ body.app .volctl { display:none !important; }
     <button id="pauseBtn" type="button" aria-label="Pause or play">Pause</button>
     <button id="backBtn" type="button" aria-label="Back 30 seconds">&#9664; 30s</button>
     <button id="liveBtn" type="button" aria-label="Live">Live</button>
+    <button id="favBtn" type="button" aria-pressed="false" aria-label="Add or remove favorite">&#9734; Fav</button>
+    <button id="linkBtn" type="button" aria-label="Copy a link to this channel">Link</button>
     <span class="gap"></span>
     <button id="cc" type="button" aria-pressed="true">CC</button>
     <button id="mute" type="button">Mute</button>
@@ -257,6 +268,7 @@ body.app .volctl { display:none !important; }
     <b>Red Macho Devil TV</b>
     <button id="tabAll" type="button" class="on">All</button>
     <button id="tabOn" type="button">On air</button>
+    <button id="tabFav" type="button">Favorites</button>
     <button id="exportGuide" type="button" aria-label="Export the channel list as a CSV file">Export</button>
     <button id="closeGuide" type="button">Close</button>
   </header>
@@ -294,11 +306,49 @@ function showAt(ch, offset) {
 
 const $ = (id) => document.getElementById(id);
 const screen_ = $("screen"), osd = $("osd"), guide = $("guide"), list = $("list");
-const VERSION = "Rev30";
+const VERSION = "Rev31";
 const APP = (navigator.userAgent.match(/RMTV\/([0-9.]+)/) || [])[1] || "";
-const KEY = "tv.lastChannel", CC_KEY = "tv.cc", SKIP_KEY = "tv.skipOff";
+const KEY = "tv.lastName", CC_KEY = "tv.cc", SKIP_KEY = "tv.skipOff", FAV_KEY = "tv.favs";
 /* the channel number shown to the viewer: the number field of channels.json, else the place in the list */
 const numOf = (ch, i) => (ch && ch.number) || (i + 1);
+/* a short web-address name for a channel: "Al Jazeera" becomes al-jazeera */
+const slugOf = (name) => String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+/* find a channel from a bookmark: a number, or a name (any spelling of the slug) */
+function findChannel(q) {
+  q = String(q || "").trim();
+  if (!q) return -1;
+  if (/^\d+$/.test(q)) return CHANNELS.findIndex((c) => c.number === parseInt(q, 10));
+  const s = slugOf(q);
+  return CHANNELS.findIndex((c) => slugOf(c.name) === s);
+}
+/* favorites are kept by channel name (numbers can move) in this browser */
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); if (!Array.isArray(favs)) favs = []; } catch (e) { favs = []; }
+const isFav = (ch) => !!ch && favs.indexOf(ch.name) !== -1;
+function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {} }
+function showFav() {
+  const ch = CHANNELS[current], on = isFav(ch);
+  $("favBtn").classList.toggle("on", on); $("favBtn").setAttribute("aria-pressed", String(on));
+  $("favBtn").innerHTML = on ? "&#9733; Fav" : "&#9734; Fav";
+}
+function toggleFav(ch) {
+  if (!ch) return;
+  const at = favs.indexOf(ch.name);
+  if (at === -1) favs.push(ch.name); else favs.splice(at, 1);
+  saveFavs(); showFav();
+  const keep = list.scrollTop; buildGuide(); list.scrollTop = keep;
+  toast((at === -1 ? "Added to favorites: " : "Removed from favorites: ") + ch.name, 2200);
+  wake();
+}
+function channelLink(ch) { return location.origin + location.pathname + "?ch=" + slugOf(ch.name); }
+function copyLink() {
+  const ch = CHANNELS[current]; if (!ch) return;
+  const url = channelLink(ch);
+  const shown = () => toast("Link copied: " + url, 4000);
+  const fail = () => toast("Bookmark this page to keep the link: " + url, 7000);
+  try { navigator.clipboard.writeText(url).then(shown, fail); } catch (e) { fail(); }
+  wake();
+}
 /* tune to a typed channel number; true if there is such a channel */
 function tuneNumber(n) {
   const i = CHANNELS.findIndex((c) => c.number === n);
@@ -307,7 +357,7 @@ function tuneNumber(n) {
   return true;
 }
 let current = 0, previous = 0, typed = "", typeTimer = null, osdTimer = null, topTimer = null;
-let started = false, volume = 1, muted = false, ccOn = true, onAirOnly = false;
+let started = false, volume = 1, muted = false, ccOn = true, onAirOnly = false, favOnly = false;
 let skipOn = false;
 try { ccOn = localStorage.getItem(CC_KEY) !== "0"; skipOn = localStorage.getItem(SKIP_KEY) === "1"; } catch (e) {}
 
@@ -360,7 +410,9 @@ function tune(i, { quiet = false, keepSrc = false } = {}) {
   tvPaused = false;
   showPause();
   if (started) screen_.src = playerUrl(ch);
-  try { localStorage.setItem(KEY, String(current)); } catch (e) {}
+  try { localStorage.setItem(KEY, ch.name); } catch (e) {}
+  try { history.replaceState(null, "", location.pathname + "?ch=" + slugOf(ch.name)); } catch (e) {}
+  showFav();
   $("chNum").textContent = "CH " + numOf(ch, current);
   osd.innerHTML = '<div class="head"><span class="num"></span><span class="nm"></span></div>';
   osd.querySelector(".num").textContent = numOf(ch, current);
@@ -400,7 +452,7 @@ function showBanner() { bannerOn = true; osd.classList.add("show"); wake(); }
 function toggleBanner() { if (bannerOn && !uiHidden()) { bannerOn = false; osd.classList.remove("show"); wake(); } else showBanner(); }
 
 /* Remote control focus: Left and Right step through these buttons in order. */
-const BAR_IDS = ["chDown", "chUp", "skipOff", "last", "pauseBtn", "backBtn", "liveBtn", "cc", "mute", "volDown", "volUp", "info", "guideBtn", "full"];
+const BAR_IDS = ["chDown", "chUp", "skipOff", "last", "pauseBtn", "backBtn", "liveBtn", "favBtn", "linkBtn", "cc", "mute", "volDown", "volUp", "info", "guideBtn", "full"];
 /* only the buttons that are shown (the volume buttons are hidden inside the Fire TV app) */
 function barIds() { return BAR_IDS.filter((id) => { const el = $(id); return el && el.offsetParent !== null; }); }
 let barAt = 1;
@@ -520,7 +572,16 @@ function toggleSkip() {
   if (skipOn && CHANNELS[current] && CHANNELS[current].off) tune(nextOnAir(current, 1));
   wake();
 }
-function step(dir) { lastDir = dir; tune(skipOn ? nextOnAir(current, dir) : current + dir); }
+function stepFav(dir) {
+  const idx = [];
+  CHANNELS.forEach((c, i) => { if (isFav(c)) idx.push(i); });
+  if (!idx.length) return tune(current + dir);
+  let k;
+  if (dir > 0) { k = idx.filter((i) => i > current)[0]; if (k === undefined) k = idx[0]; }
+  else { const lower = idx.filter((i) => i < current); k = lower.length ? lower[lower.length - 1] : idx[idx.length - 1]; }
+  tune(k);
+}
+function step(dir) { lastDir = dir; if (favOnly) return stepFav(dir); tune(skipOn ? nextOnAir(current, dir) : current + dir); }
 
 /* Back (the Fire TV app calls this): close the guide, else hide the overlay; false means leave the app. */
 function hideNow() { clearTimeout(hideTimer); document.body.classList.add("hideui"); osd.classList.remove("show"); bannerOn = false; }
@@ -550,30 +611,46 @@ function markGuide() {
 }
 function buildGuide() {
   list.innerHTML = "";
-  let lastGroup = "", lastCity = "";
+  let lastGroup = "", lastCity = "", lastCat = "", shown = 0;
   CHANNELS.forEach((ch, i) => {
     if (onAirOnly && ch.off) return;
-    if (ch.group && ch.group !== lastGroup) {
-      lastGroup = ch.group;
-      const h = document.createElement("div");
-      h.className = "grp";
-      h.textContent = ch.group;
-      list.appendChild(h);
-      lastCity = "";
+    if (favOnly && !isFav(ch)) return;
+    if (!favOnly) {
+      if (ch.group && ch.group !== lastGroup) {
+        lastGroup = ch.group;
+        const h = document.createElement("div");
+        h.className = "grp";
+        h.textContent = ch.group;
+        list.appendChild(h);
+        lastCity = ""; lastCat = "";
+      }
+      if (ch.city) {
+        if (ch.city !== lastCity) {
+          lastCity = ch.city;
+          const c = document.createElement("div");
+          c.className = "grp city";
+          c.textContent = ch.city;
+          list.appendChild(c);
+        }
+      } else if (ch.category && ch.category !== lastCat) {
+        lastCat = ch.category;
+        const c = document.createElement("div");
+        c.className = "grp cat";
+        c.textContent = ch.category;
+        list.appendChild(c);
+      }
     }
-    if (ch.group === "Local stations" && ch.city && ch.city !== lastCity) {
-      lastCity = ch.city;
-      const c = document.createElement("div");
-      c.className = "grp city";
-      c.textContent = ch.city;
-      list.appendChild(c);
-    }
+    shown++;
     const b = document.createElement("button");
     b.type = "button";
     b.className = "row";
     b.dataset.i = i;
     const n = document.createElement("span"); n.className = "n"; n.textContent = numOf(ch, i);
-    const t = document.createElement("span"); t.className = "t"; t.textContent = ch.name;
+    const t = document.createElement("span"); t.className = "t";
+    const star = document.createElement("span"); star.className = "star" + (isFav(ch) ? " on" : ""); star.textContent = isFav(ch) ? "\u2605" : "\u2606";
+    star.setAttribute("aria-label", isFav(ch) ? "Remove from favorites" : "Add to favorites");
+    star.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(ch); });
+    t.appendChild(star); t.appendChild(document.createTextNode(ch.name));
     const s = document.createElement("span"); s.className = "s " + (ch.off ? "off" : "on"); s.textContent = ch.off ? "Off air" : "On air";
     const d = document.createElement("span"); d.className = "d";
     const now = nowText(ch);
@@ -582,15 +659,21 @@ function buildGuide() {
     b.addEventListener("click", () => { tune(i); closeGuide(); });
     list.appendChild(b);
   });
+  if (favOnly && !shown) {
+    const e = document.createElement("div");
+    e.className = "emptyfav";
+    e.textContent = "No favorites yet. Tap the star beside a channel in the All tab, press H or Menu on a highlighted channel, or use the Fav button while watching.";
+    list.appendChild(e);
+  }
   markGuide();
 }
 function openGuide() { guide.classList.add("open"); const on = list.querySelector(".row.on"); if (on) on.scrollIntoView({ block: "center" }); }
-/* Export the whole channel list (not just the tab shown) as CSV: number, name, description, status. */
+/* Export the whole channel list (not just the tab shown) as CSV: number, name, location, category, description, status, favorite. */
 function exportGuide() {
   const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
-  const lines = ["Number,Name,Description,Status"];
+  const lines = ["Number,Name,Location,Category,Description,Status,Favorite"];
   CHANNELS.forEach((ch, i) => {
-    lines.push([numOf(ch, i), ch.name, ch.desc, ch.off ? "Off air" : "On air"].map(esc).join(","));
+    lines.push([numOf(ch, i), ch.name, ch.city ? ch.city + " (US local)" : ch.group, ch.city ? ch.network : ch.category, ch.desc, ch.off ? "Off air" : "On air", isFav(ch) ? "Yes" : ""].map(esc).join(","));
   });
   try {
     const blob = new Blob(["\uFEFF" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
@@ -609,11 +692,17 @@ function closeGuide() {
   guide.classList.remove("open");
   if (document.activeElement && guide.contains(document.activeElement)) document.activeElement.blur();
 }
-function setTab(onAir) {
-  onAirOnly = onAir;
-  $("tabAll").classList.toggle("on", !onAir);
-  $("tabOn").classList.toggle("on", onAir);
+const TABS = ["all", "on", "fav"];
+let tabMode = "all";
+function setTab(mode) {
+  if (mode === true) mode = "on"; else if (mode === false) mode = "all";
+  tabMode = mode;
+  onAirOnly = mode === "on"; favOnly = mode === "fav";
+  $("tabAll").classList.toggle("on", mode === "all");
+  $("tabOn").classList.toggle("on", mode === "on");
+  $("tabFav").classList.toggle("on", mode === "fav");
   buildGuide();
+  if (favOnly) toast("Favorites: CH up and down now step through your favorites", 3500);
 }
 
 /* clock */
@@ -645,8 +734,11 @@ $("guideBtn").addEventListener("click", () => (guide.classList.contains("open") 
 $("exportGuide").addEventListener("click", exportGuide);
 $("full").addEventListener("click", toggleFull);
 $("closeGuide").addEventListener("click", closeGuide);
-$("tabAll").addEventListener("click", () => setTab(false));
-$("tabOn").addEventListener("click", () => setTab(true));
+$("tabAll").addEventListener("click", () => setTab("all"));
+$("tabOn").addEventListener("click", () => setTab("on"));
+$("tabFav").addEventListener("click", () => setTab("fav"));
+$("favBtn").addEventListener("click", () => toggleFav(CHANNELS[current]));
+$("linkBtn").addEventListener("click", copyLink);
 screen_.addEventListener("load", applyVolume);
 ["pointermove", "pointerdown", "touchstart"].forEach((ev) => document.addEventListener(ev, () => { if (started) wake(); }, { passive: true }));
 /* a click or tap on the picture brings the controls up (and gives the page the keyboard back) */
@@ -660,7 +752,16 @@ document.addEventListener("keydown", (e) => {
   const wasHidden = uiHidden();
   if (started) wake();
   const isSelect = e.key === "Enter" || e.keyCode === 13 || e.keyCode === 23;
-  if (guideOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { setTab(!onAirOnly); e.preventDefault(); return; }
+  if (guideOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    const at = TABS.indexOf(tabMode);
+    setTab(TABS[(at + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length]);
+    e.preventDefault(); return;
+  }
+  if (guideOpen && (e.key === "h" || e.key === "H" || e.key === "ContextMenu" || e.keyCode === 82)) {
+    const el = document.activeElement;
+    if (el && el.classList && el.classList.contains("row")) toggleFav(CHANNELS[Number(el.dataset.i)]);
+    e.preventDefault(); return;
+  }
   if (guideOpen && isSelect) {
     const el = document.activeElement;
     if (el && guide.contains(el)) { el.click(); e.preventDefault(); }
@@ -704,6 +805,7 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "b" || e.key === "B") { backThirty(); }
   else if (e.key === "x" || e.key === "X") { goLive(); }
   else if (e.key === "f" || e.key === "F") { toggleFull(); }
+  else if (e.key === "h" || e.key === "H") { toggleFav(CHANNELS[current]); }
   else if (e.key === "Enter" && typed) { const n = parseInt(typed, 10); typed = ""; $("entry").textContent = ""; tuneNumber(n); }
   else if (/^[0-9]$/.test(e.key)) {
     typed = (typed + e.key).slice(-3);
@@ -730,7 +832,7 @@ document.addEventListener("touchend", (e) => {
   setInterval(() => {
     fetch("tv.html?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).then((text) => {
       const latest = versionOf(text);
-      if (latest && running && latest !== running) location.replace(location.pathname + "?t=" + Date.now());
+      if (latest && running && latest !== running) location.replace(location.pathname + "?ch=" + slugOf((CHANNELS[current] || {}).name) + "&t=" + Date.now());
     }).catch(() => {});
   }, 5 * 60 * 1000);
 })();
@@ -742,9 +844,14 @@ document.addEventListener("touchend", (e) => {
   showSkip();
   fetch("channels.json", { cache: "no-store" }).then((r) => r.json()).then((listed) => {
     CHANNELS = listed;
-    let start = 0;
-    try { start = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) {}
-    if (start >= CHANNELS.length) start = 0;
+    let start = 0, wanted = "";
+    try { wanted = new URLSearchParams(location.search).get("ch") || ""; } catch (e) {}
+    if (wanted) {
+      const f = findChannel(wanted);
+      if (f >= 0) start = f; else toast("No channel called " + wanted, 5000);
+    } else {
+      try { const f = findChannel(localStorage.getItem(KEY)); if (f >= 0) start = f; } catch (e) {}
+    }
     current = start; previous = start;
     buildGuide();
     tune(start, { quiet: !started });

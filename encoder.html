@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Encoder Rev37</title>
+<title>Encoder Rev38</title>
 <!--
   VERSION: bump the Rev number (title above and the page heading) on every change to this file,
   and add a line here (newest first).
 
+  Rev38  2026-12-01  Channels are grouped by location, then category (US local stations: by city, then network); headings show it.
+                     New optional fields in channels.json: category, network, risk. Help text updated.
   Rev37  2026-12-01  New groups Sports, Weather, Outdoors and history and Backup feeds (second sources); help text lists them.
   Rev36  2026-11-24  Science group (PBS Nature, Smithsonian Channel) after Israel; help text lists it.
   Rev35  2026-11-21  Israel and Iran are their own groups (after International). Help text lists the groups.
@@ -391,7 +393,7 @@ hr { border: 0; border-top: 1px solid #262626; margin: 16px 0; }
 
 <body>
 <div class="wrap">
-  <h1>Wallboard URL Encoder Rev37</h1>
+  <h1>Wallboard URL Encoder Rev38</h1>
   <small>
     Paste an HLS .m3u8 URL and this page generates a ready-to-copy player.html link.
     The saved stream grid is at the top. Previews are muted with no controls. Open gives sound and full player controls.
@@ -504,8 +506,8 @@ DEVELOPER NOTES
 
 Where to add more feeds:
 
-Add more entries to channels.json (name, number, group, city, url, desc, off). Keep the numbers unique and in ascending order. city is only used for Local stations.
-group is one of: National news, Business and finance, International, Israel, Science, Iran, Local stations, Sports, Weather, Outdoors and history, Backup feeds, Probably bad (off air or not working).
+Add more entries to channels.json (name, number, group, category, city, network, url, desc, off). Keep the numbers unique and in ascending order. city and network are only used for US local stations.
+group is the location: United States, US local stations, Israel, Iran and Persian, Canada, United Kingdom, Europe, Middle East and Africa, Asia and Pacific, Latin America, Global, Probably bad (off air or not working). category is News, Business and finance, Weather, Sports, Documentary and nature, Outdoors and lifestyle, Entertainment, Movies and series, Music, Kids, Lifestyle and travel, Religious or Backup feeds.
 The grid shows a heading each time the group changes, so keep each group together in the file.
 Each entry automatically creates one preview tile and one set of buttons.
 
@@ -547,7 +549,7 @@ let OFF_AIR = new Set();
 let DESCRIPTIONS = {};
 function loadChannels() {
   return fetch("channels.json", { cache: "no-store" }).then((r) => r.json()).then((list) => {
-    STREAMS = list.map((c, i) => ({ name: c.name, url: c.url, group: c.group || "", city: c.city || "", number: c.number || (i + 1) }));
+    STREAMS = list.map((c, i) => ({ name: c.name, url: c.url, group: c.group || "", city: c.city || "", category: c.category || "", number: c.number || (i + 1) }));
     OFF_AIR = new Set(list.filter((c) => c.off).map((c) => c.name));
     DESCRIPTIONS = Object.fromEntries(list.map((c) => [c.name, c.desc || ""]));
   });
@@ -727,7 +729,7 @@ function renderSnapshotGrid() {
   const host = $("snapshotGrid");
   host.innerHTML = "";
 
-  let lastGroup = "", lastCity = "";
+  let lastGroup = "", lastCity = "", lastCat = "";
   STREAMS.forEach((stream) => {
     if (stream.group && stream.group !== lastGroup) {
       lastGroup = stream.group;
@@ -735,13 +737,21 @@ function renderSnapshotGrid() {
       head.className = "groupHead";
       head.textContent = stream.group;
       host.appendChild(head);
-      lastCity = "";
+      lastCity = ""; lastCat = "";
     }
-    if (stream.group === "Local stations" && stream.city && stream.city !== lastCity) {
-      lastCity = stream.city;
+    if (stream.city) {
+      if (stream.city !== lastCity) {
+        lastCity = stream.city;
+        const ch = document.createElement("div");
+        ch.className = "cityHead";
+        ch.textContent = stream.city;
+        host.appendChild(ch);
+      }
+    } else if (stream.category && stream.category !== lastCat) {
+      lastCat = stream.category;
       const ch = document.createElement("div");
       ch.className = "cityHead";
-      ch.textContent = stream.city;
+      ch.textContent = stream.category;
       host.appendChild(ch);
     }
     const normalUrl = buildForStream(stream);
