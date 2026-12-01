@@ -203,7 +203,7 @@
     "name": "Bloomberg Originals",
     "number": 26,
     "group": "Business and finance",
-    "url": "https://bloomberg.com/media-manifest/streams/qt.m3u8",
+    "url": "https://www.bloomberg.com/media-manifest/streams/qt.m3u8",
     "desc": "Bloomberg Originals, business documentaries and shows.",
     "off": false
   },
