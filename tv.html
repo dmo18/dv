@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Red Macho Devil TV Rev33</title>
+<title>Red Macho Devil TV Rev34</title>
 <!--
   RED MACHO DEVIL TV (framework). Full-screen channel changer built on player.html.
+  Rev34 2026-12-04  US local stations are grouped by state, then city (new "US state" list in the guide; small places sit with
+                    their metro area, for example Pompano Beach under Miami). The banner shows city and state. Between phone
+                    and TV widths the whole overlay scales down so the bar's labels are never cut. Needs the state field in
+                    channels.json.
   Rev33 2026-12-04  The control bar always stays on one row on a TV or PC (it wrapped at some window widths): the Vol - and
                     Vol + buttons are gone (use the slider, or the + and - keys) and the buttons tighten to fit. Phone: the bar
                     is a tidy grid of three rows.
@@ -98,7 +102,7 @@
   --panel:rgba(17,20,26,.90); --panel2:rgba(28,32,40,.92); --well:rgba(8,10,13,.55);
   --accent:#e5383b; --accent2:#b3261e; --gold:#f2b84b; --good:#3ddc97; --warn:#f2b84b; --bad:#ff6b6b;
   --hi:inset 0 1px 0 rgba(255,255,255,.09); --lift:0 .5rem 1.4rem rgba(0,0,0,.45); }
-html { font-size:13px; font-size:clamp(13px,1.25vw,22px); }
+html { font-size:13px; font-size:clamp(10px,1.3vw,22px); }
 html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden;
   font-family:system-ui,-apple-system,"Segoe UI Variable","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
 button, input { font-family:inherit; color:inherit; }
@@ -376,7 +380,7 @@ function showAt(ch, offset) {
 
 const $ = (id) => document.getElementById(id);
 const screen_ = $("screen"), osd = $("osd"), guide = $("guide"), list = $("list"), rail = $("rail");
-const VERSION = "Rev33";
+const VERSION = "Rev34";
 const PAGE = "tv.html";
 const APP = (navigator.userAgent.match(/RMTV\/([0-9.]+)/) || [])[1] || "";
 const KEY = "tv.lastName", CC_KEY = "tv.cc", SKIP_KEY = "tv.skipOff", FAV_KEY = "tv.favs", FILTER_KEY = "tv.filter";
@@ -406,7 +410,7 @@ function typeOf(ch) {
 const countryOf = (ch) => ch.country || ch.group || "Other";
 const groupLabel = (ch) => (isBad(ch) ? "Not working" : ch.group || "Other");
 
-/* The filter chosen in the guide. CH up and down stay inside it. kind: all, fav, type, country, city */
+/* The filter chosen in the guide. CH up and down stay inside it. kind: all, fav, type, country, state, city */
 let filter = { kind: "all", value: "" };
 try { const f = JSON.parse(localStorage.getItem(FILTER_KEY) || "null"); if (f && f.kind) filter = { kind: String(f.kind), value: String(f.value || "") }; } catch (e) {}
 let hideOff = false, search = "";
@@ -414,6 +418,7 @@ function matches(ch) {
   if (filter.kind === "fav") return isFav(ch);
   if (filter.kind === "type") return typeOf(ch) === filter.value;
   if (filter.kind === "country") return countryOf(ch) === filter.value;
+  if (filter.kind === "state") return ch.state === filter.value;
   if (filter.kind === "city") return ch.city === filter.value;
   return true;
 }
@@ -504,7 +509,7 @@ function drawBanner() {
   const crumbs = el("div", "crumbs");
   crumbs.appendChild(el("span", "chip acc", typeOf(ch)));
   crumbs.appendChild(el("span", "chip", countryOf(ch)));
-  if (ch.city) crumbs.appendChild(el("span", "chip", ch.city));
+  if (ch.city) crumbs.appendChild(el("span", "chip", ch.city + (ch.state ? ", " + ch.state : "")));
   if (ch.network) crumbs.appendChild(el("span", "chip", ch.network));
   osd.appendChild(crumbs);
   if (ch.desc) osd.appendChild(el("div", "desc", ch.desc));
@@ -715,6 +720,9 @@ function buildRail() {
   rail.appendChild(el("h3", "", "Country"));
   const cc = {}; CHANNELS.forEach((c) => { cc[countryOf(c)] = (cc[countryOf(c)] || 0) + 1; });
   Object.keys(cc).sort((a, b) => cc[b] - cc[a] || a.localeCompare(b)).forEach((k) => rail.appendChild(railItem("country", k, k, count((c) => countryOf(c) === k))));
+  rail.appendChild(el("h3", "", "US state"));
+  const states = {}; CHANNELS.forEach((c) => { if (c.state) states[c.state] = 1; });
+  Object.keys(states).sort((a, b) => a.localeCompare(b)).forEach((k) => rail.appendChild(railItem("state", k, k, count((c) => c.state === k))));
   rail.appendChild(el("h3", "", "US city"));
   const cities = {}; CHANNELS.forEach((c) => { if (c.city) cities[c.city] = 1; });
   Object.keys(cities).sort((a, b) => a.localeCompare(b)).forEach((k) => rail.appendChild(railItem("city", k, k, count((c) => c.city === k))));
@@ -748,8 +756,8 @@ function rowFor(ch, i, heads) {
   if (now) { d.appendChild(el("b", "", "Now: " + now)); d.appendChild(document.createTextNode("  ·  " + (ch.desc || ""))); } else d.textContent = ch.desc || "";
   main.appendChild(d); b.appendChild(main);
   /* place and type, leaving out whatever the heading or the filter already says */
-  const said = [filter.value].concat(heads || []);
-  const meta = (ch.city ? [ch.city, ch.network || ""] : [countryOf(ch), typeOf(ch)]).filter((x) => x && said.indexOf(x) === -1 && !(ch.city && x === "Independent")).join(" · ");
+  const said = [filter.value].concat(heads || []).join("|");
+  const meta = (ch.city ? [ch.city, ch.state || "", ch.network || ""] : [countryOf(ch), typeOf(ch)]).filter((x) => x && said.indexOf(x) === -1 && !(ch.city && x === "Independent")).join(" · ");
   if (meta) b.appendChild(el("span", "meta", meta));
   const dot = el("span", "dot" + (ch.off ? " off" : "")); dot.title = ch.off ? "Off air" : "On air"; b.appendChild(dot);
   const star = el("span", "star" + (isFav(ch) ? " on" : ""), isFav(ch) ? "★" : "☆");
@@ -759,12 +767,15 @@ function rowFor(ch, i, heads) {
   b.addEventListener("click", () => { tune(i); closeGuide(); });
   return b;
 }
-/* headings depend on the filter: all = place then type; a type = by country; a country = by type; a city = none */
+/* headings depend on the filter: all = place then type; a type = by country (local stations: state, then city);
+   a country = by type; a US state = by city; a city = none */
 function headsFor(ch) {
   if (search || filter.kind === "fav" || filter.kind === "city") return ["", ""];
-  if (filter.kind === "type") return [filter.value === "Local stations" ? ch.city : countryOf(ch), ""];
-  if (filter.kind === "country") return [typeOf(ch), ch.city || ""];
-  return [groupLabel(ch), isBad(ch) ? "" : ch.city || typeOf(ch)];
+  const place = ch.city ? ch.city + (ch.state ? ", " + ch.state : "") : "";
+  if (filter.kind === "state") return [ch.city || "", ""];
+  if (filter.kind === "type") return filter.value === "Local stations" ? [ch.state || "", ch.city || ""] : [countryOf(ch), ""];
+  if (filter.kind === "country") return [typeOf(ch), place];
+  return [groupLabel(ch), isBad(ch) ? "" : place || typeOf(ch)];
 }
 function buildGuide(keep) {
   const keepTop = list.scrollTop, focused = document.activeElement && list.contains(document.activeElement) ? document.activeElement.dataset.i : null;
@@ -772,7 +783,7 @@ function buildGuide(keep) {
   const rows = [];
   CHANNELS.forEach((ch, i) => {
     if (hideOff && ch.off) return;
-    if (q) { if ((ch.name + " " + (ch.desc || "") + " " + countryOf(ch) + " " + (ch.city || "") + " " + typeOf(ch) + " " + numOf(ch, i)).toLowerCase().indexOf(q) === -1) return; }
+    if (q) { if ((ch.name + " " + (ch.desc || "") + " " + countryOf(ch) + " " + (ch.city || "") + " " + (ch.state || "") + " " + typeOf(ch) + " " + numOf(ch, i)).toLowerCase().indexOf(q) === -1) return; }
     else if (!matches(ch)) return;
     rows.push({ ch: ch, i: i, h: headsFor(ch) });
   });
@@ -829,9 +840,9 @@ function closeGuide() {
 /* Export the whole channel list as CSV. */
 function exportGuide() {
   const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
-  const lines = ["Number,Name,Type,Country,City,Network,Description,Status,Favorite"];
+  const lines = ["Number,Name,Type,Country,State,City,Network,Description,Status,Favorite"];
   CHANNELS.forEach((ch, i) => {
-    lines.push([numOf(ch, i), ch.name, typeOf(ch), countryOf(ch), ch.city || "", ch.network || "", ch.desc, ch.off ? "Off air" : "On air", isFav(ch) ? "Yes" : ""].map(esc).join(","));
+    lines.push([numOf(ch, i), ch.name, typeOf(ch), countryOf(ch), ch.state || "", ch.city || "", ch.network || "", ch.desc, ch.off ? "Off air" : "On air", isFav(ch) ? "Yes" : ""].map(esc).join(","));
   });
   try {
     const blob = new Blob(["﻿" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
