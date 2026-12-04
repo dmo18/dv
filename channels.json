@@ -189,8 +189,98 @@
     "off": false
   },
   {
-    "name": "Bloomberg",
+    "name": "ABC 20/20",
+    "number": 22,
+    "group": "United States",
+    "category": "News",
+    "url": "https://d4bq78o8d5tf5.cloudfront.net/ABC_2020.m3u8",
+    "desc": "ABC 20/20, a news channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "ABC 25 News Central Texas",
+    "number": 23,
+    "group": "United States",
+    "category": "News",
+    "url": "https://amg01438-amg01438c28-vizio-us-10893.playouts.now.amagi.tv/playlist.m3u8",
+    "desc": "ABC 25 News Central Texas, a news channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "ABC News Live 10",
+    "number": 24,
+    "group": "United States",
+    "category": "News",
+    "url": "https://abcnews-livestreams.akamaized.net/out/v1/6a597119dbd5428a82dc11a2f514a1a2/abcn-live-10-cmaf-manifest/abcn-live-10-index.m3u8",
+    "desc": "ABC News Live 10, a news channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "CBS News 24/7",
+    "number": 25,
+    "group": "United States",
+    "category": "News",
+    "url": "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8",
+    "desc": "CBS News 24/7, a news channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "KPVM Newsmax 2",
+    "number": 26,
+    "group": "United States",
+    "category": "News",
+    "url": "https://2-fss-2.streamhoster.com/pl_120/206858-4404556-1/playlist.m3u8",
+    "desc": "KPVM Newsmax 2, a news channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "NBCLX",
+    "number": 27,
+    "group": "United States",
+    "category": "News",
+    "url": "https://dn7vkzd5khpp3.cloudfront.net/master.m3u8",
+    "desc": "NBCLX, a news channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Newsy",
+    "number": 28,
+    "group": "United States",
+    "category": "News",
+    "url": "https://547f72e6652371c3.mediapackage.us-east-1.amazonaws.com/out/v1/e3e6e29095844c4ba7d887f01e44a5ef/index.m3u8",
+    "desc": "Newsy, a news channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "OAN Plus",
+    "number": 29,
+    "group": "United States",
+    "category": "News",
+    "url": "https://a-cdn.herringnetwork.com/affiliate/oane/playlist.m3u8",
+    "desc": "OAN Plus, a news channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "OAN Plus KPVM-LD",
     "number": 30,
+    "group": "United States",
+    "category": "News",
+    "url": "https://2-fss-2.streamhoster.com/pl_118/206858-4404458-1/playlist.m3u8",
+    "desc": "OAN Plus KPVM-LD, a news channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Top Stories by Newsy",
+    "number": 31,
+    "group": "United States",
+    "category": "News",
+    "url": "https://content.uplynk.com/channel/33c48f602cfd4474b957eb4ad999caf8.m3u8",
+    "desc": "Top Stories by Newsy, a news channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Bloomberg",
+    "number": 40,
     "group": "United States",
     "category": "Business and finance",
     "url": "https://www.bloomberg.com/media-manifest/streams/us.m3u8",
@@ -199,7 +289,7 @@
   },
   {
     "name": "Bloomberg TV Politics Live Event",
-    "number": 31,
+    "number": 41,
     "group": "United States",
     "category": "Business and finance",
     "url": "https://bloomberg.com/media-manifest/streams/politics.m3u8",
@@ -208,7 +298,7 @@
   },
   {
     "name": "Bloomberg TV US Live Event",
-    "number": 32,
+    "number": 42,
     "group": "United States",
     "category": "Business and finance",
     "url": "https://bloomberg.com/media-manifest/streams/us-event.m3u8",
@@ -217,7 +307,7 @@
   },
   {
     "name": "Cheddar News",
-    "number": 33,
+    "number": 43,
     "group": "United States",
     "category": "Business and finance",
     "url": "https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8",
@@ -226,7 +316,7 @@
   },
   {
     "name": "Fox Business",
-    "number": 34,
+    "number": 44,
     "group": "United States",
     "category": "Business and finance",
     "url": "https://tvsen6.aynaott.com/foxbusiness/index.m3u8",
@@ -235,7 +325,7 @@
   },
   {
     "name": "Yahoo Finance",
-    "number": 35,
+    "number": 45,
     "group": "United States",
     "category": "Business and finance",
     "url": "https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8",
@@ -244,7 +334,7 @@
   },
   {
     "name": "Bloomberg Originals",
-    "number": 36,
+    "number": 46,
     "group": "United States",
     "category": "Business and finance",
     "url": "https://www.bloomberg.com/media-manifest/streams/qt.m3u8",
@@ -252,8 +342,26 @@
     "off": false
   },
   {
+    "name": "Bloomberg TV US",
+    "number": 47,
+    "group": "United States",
+    "category": "Business and finance",
+    "url": "https://mumbai-edge.smartplaytv.in/Bloomberg/index.m3u8",
+    "desc": "Bloomberg TV US, a business and finance channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "My Money",
+    "number": 48,
+    "group": "United States",
+    "category": "Business and finance",
+    "url": "https://d3bqd6nz14unwy.cloudfront.net/scheduler/scheduleMaster/468.m3u8",
+    "desc": "My Money, a business and finance channel from United States, in English.",
+    "off": false
+  },
+  {
     "name": "Fox Weather",
-    "number": 40,
+    "number": 50,
     "group": "United States",
     "category": "Weather",
     "url": "https://247wlive.foxweather.com/stream/index.m3u8",
@@ -262,7 +370,7 @@
   },
   {
     "name": "AccuWeather",
-    "number": 41,
+    "number": 51,
     "group": "United States",
     "category": "Weather",
     "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
@@ -271,7 +379,7 @@
   },
   {
     "name": "WeatherNation",
-    "number": 42,
+    "number": 52,
     "group": "United States",
     "category": "Weather",
     "url": "https://d39chvnxm26pgp.cloudfront.net/v1/master/72588bff830dec7b26d7cbbf5f3c24928aec5c03/cc-sthen6ms4vxgv-stage/WNSFO/ABR.m3u8",
@@ -280,7 +388,7 @@
   },
   {
     "name": "Weather SPY",
-    "number": 43,
+    "number": 53,
     "group": "United States",
     "category": "Weather",
     "url": "https://jukin-weatherspy-2-in.samsung.wurl.tv/playlist.m3u8",
@@ -289,7 +397,7 @@
   },
   {
     "name": "NBC Sports",
-    "number": 50,
+    "number": 60,
     "group": "United States",
     "category": "Sports",
     "url": "https://xumo-xumoent-vc-122-sjv70.fast.nbcuni.com/live/master.m3u8",
@@ -298,7 +406,7 @@
   },
   {
     "name": "NHL Network",
-    "number": 51,
+    "number": 61,
     "group": "United States",
     "category": "Sports",
     "url": "https://aegis-cloudfront-1.tubi.video/1f4cbb33-cb23-40ab-b54b-2965cc551b32/playlist.m3u8",
@@ -307,7 +415,7 @@
   },
   {
     "name": "Big 12 Studios",
-    "number": 52,
+    "number": 62,
     "group": "United States",
     "category": "Sports",
     "url": "https://d18pj8s9gbivdq.cloudfront.net/The_Big_12.m3u8",
@@ -316,7 +424,7 @@
   },
   {
     "name": "PFL",
-    "number": 53,
+    "number": 63,
     "group": "United States",
     "category": "Sports",
     "url": "https://d2w9b8sam7j3zv.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5g55ahrn9ajah/v1/pfl_pflmma_1/samsungheadend_us/latest/main/hls/playlist.m3u8",
@@ -325,7 +433,7 @@
   },
   {
     "name": "Strongman",
-    "number": 54,
+    "number": 64,
     "group": "United States",
     "category": "Sports",
     "url": "https://rightsboosterltd-scl-1-eu.rakuten.wurl.tv/playlist.m3u8",
@@ -334,7 +442,7 @@
   },
   {
     "name": "Sports Fishing TV",
-    "number": 55,
+    "number": 65,
     "group": "United States",
     "category": "Sports",
     "url": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8",
@@ -343,7 +451,7 @@
   },
   {
     "name": "FOX Sports",
-    "number": 56,
+    "number": 66,
     "group": "United States",
     "category": "Sports",
     "url": "https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports720p.m3u8",
@@ -353,7 +461,7 @@
   },
   {
     "name": "Tennis Channel 2",
-    "number": 57,
+    "number": 67,
     "group": "United States",
     "category": "Sports",
     "url": "https://mumbai-edge.smartplaytv.in/Tennis2/index.m3u8",
@@ -362,8 +470,143 @@
     "risk": "high"
   },
   {
+    "name": "Tennis Channel",
+    "number": 68,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischnlintl-lggb/playlist.m3u8",
+    "desc": "Tennis Channel, US tennis network: live matches, news and classic tennis.",
+    "off": false
+  },
+  {
+    "name": "ACL Cornhole TV",
+    "number": 69,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco.m3u8",
+    "desc": "ACL Cornhole TV, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Bowling TV",
+    "number": 70,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://wurltripleb.global.transmit.live/hls/6a5fb045d8950f7f33594d53/v1/eleven_bowlingtv_1/vizio_us/latest/main/hls/bowl.m3u8",
+    "desc": "Bowling TV, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Cowboy+ Sports",
+    "number": 71,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://a-cdn.klowdtv.com/live3/cowboy_720p/playlist.m3u8",
+    "desc": "Cowboy+ Sports, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "EchoSports",
+    "number": 72,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://a-cdn.klowdtv.com/live2/echosports_720p/playlist.m3u8",
+    "desc": "EchoSports, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "FloRacing",
+    "number": 73,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://amg02278-amg02278c1-flosports-worldwide-7592.playouts.now.amagi.tv/playlist.m3u8",
+    "desc": "FloRacing, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "FTF Sports",
+    "number": 74,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://1593604785.rsc.cdn77.org/FTF/FTF_SCTE.m3u8",
+    "desc": "FTF Sports, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Fubo Sports Network",
+    "number": 75,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://wurlfubo.global.transmit.live/hls/67eb094ee3ed1615e41629ae/v1/fubotv_fubo_sports_network_1/vizio_us/latest/main/hls/playlist.m3u8",
+    "desc": "Fubo Sports Network, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "GolfPass",
+    "number": 76,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://d2icntm6fhxrry.cloudfront.net/master.m3u8",
+    "desc": "GolfPass, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Roku Sports Channel",
+    "number": 77,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://d3ialx0k0mla2a.cloudfront.net/Roku_Sports_Channel.m3u8",
+    "desc": "Roku Sports Channel, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "SportsGrid",
+    "number": 78,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://vizioaaaa-sportsgrid-vizio-ugub0.amagi.tv/playlist/vizioAAAA-sportsgrid-vizio/playlist.m3u8",
+    "desc": "SportsGrid, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Stadium",
+    "number": 79,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://wurl120sports.global.transmit.live/hls/6865b0ce3b41686108809e5a/v1/stadium_gracenote/vizio_us/latest/main/hls/playlist.m3u8",
+    "desc": "Stadium, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Surfing+",
+    "number": 80,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://dr4jwhk0sty71.cloudfront.net/scheduler/scheduleMaster/444.m3u8",
+    "desc": "Surfing+, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "TNA Wrestling",
+    "number": 81,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://dpltey7dr5q2g.cloudfront.net/TNA_Wrestling.m3u8",
+    "desc": "TNA Wrestling, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Yahoo! Sports Network",
+    "number": 82,
+    "group": "United States",
+    "category": "Sports",
+    "url": "https://d7vulbd7rxo7j.cloudfront.net/Yahoo_Sports_Network.m3u8",
+    "desc": "Yahoo! Sports Network, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
     "name": "PBS Nature",
-    "number": 60,
+    "number": 90,
     "group": "United States",
     "category": "Documentary and nature",
     "url": "https://d3mr43kyql7wgk.cloudfront.net/PBS_Nature.m3u8",
@@ -372,7 +615,7 @@
   },
   {
     "name": "Smithsonian Channel",
-    "number": 61,
+    "number": 91,
     "group": "United States",
     "category": "Documentary and nature",
     "url": "https://jmp2.uk/plu-6298bd10d88ef000073f16b7.m3u8",
@@ -381,7 +624,7 @@
   },
   {
     "name": "Popular Science",
-    "number": 62,
+    "number": 92,
     "group": "United States",
     "category": "Documentary and nature",
     "url": "https://amg13231-actve-amg13231c5-sportstribal-emea-1269.playouts.now.amagi.tv/playlist/amg13231-actvefast-powder-sportstribalemea/playlist.m3u8",
@@ -390,7 +633,7 @@
   },
   {
     "name": "Real Wild",
-    "number": 63,
+    "number": 93,
     "group": "United States",
     "category": "Documentary and nature",
     "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realwild-tcl/playlist.m3u8",
@@ -399,7 +642,7 @@
   },
   {
     "name": "True History",
-    "number": 64,
+    "number": 94,
     "group": "United States",
     "category": "Documentary and nature",
     "url": "https://linear-188.frequency.stream/dist/glewedtv/188/hls/master/playlist.m3u8",
@@ -408,7 +651,7 @@
   },
   {
     "name": "Outdoor America",
-    "number": 70,
+    "number": 100,
     "group": "United States",
     "category": "Outdoors and lifestyle",
     "url": "https://d1e354daam8g5r.cloudfront.net/playlist.m3u8",
@@ -417,7 +660,7 @@
   },
   {
     "name": "Pursuit Channel",
-    "number": 71,
+    "number": 101,
     "group": "United States",
     "category": "Outdoors and lifestyle",
     "url": "https://a-cdn.klowdtv.com/live3/pursuit_720p/playlist.m3u8",
@@ -425,8 +668,17 @@
     "off": false
   },
   {
+    "name": "Duck Hunting TV",
+    "number": 102,
+    "group": "United States",
+    "category": "Outdoors and lifestyle",
+    "url": "https://main.duckhunting.playout.vju.tv/duckhuntingtv/main.m3u8",
+    "desc": "Duck Hunting TV, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
     "name": "ABC News Live 3",
-    "number": 80,
+    "number": 110,
     "group": "United States",
     "category": "Event feeds",
     "url": "https://abcnews-livestreams.akamaized.net/out/v1/db9dd7bcb4ae42a884cd9d77b3b2c672/abcn-live-03-cmaf-manifest/abcn-live-03-index.m3u8",
@@ -435,7 +687,7 @@
   },
   {
     "name": "ABC News Live 4",
-    "number": 81,
+    "number": 111,
     "group": "United States",
     "category": "Event feeds",
     "url": "https://abcnews-livestreams.akamaized.net/out/v1/73789642c651477a9dda4ddf9e97cebd/abcn-live-04-cmaf-manifest/abcn-live-04-index.m3u8",
@@ -444,7 +696,7 @@
   },
   {
     "name": "ABC News Live 5",
-    "number": 82,
+    "number": 112,
     "group": "United States",
     "category": "Event feeds",
     "url": "https://abcnews-livestreams.akamaized.net/out/v1/173a6e46d5c5423d9611bc7fb7899c73/abcn-live-05-cmaf-manifest/abcn-live-05-index.m3u8",
@@ -453,7 +705,7 @@
   },
   {
     "name": "ABC News Live 6",
-    "number": 83,
+    "number": 113,
     "group": "United States",
     "category": "Event feeds",
     "url": "https://abcnews-livestreams.akamaized.net/out/v1/9a9ee355c85a41139f57059aa69e2dbb/abcn-live-06-cmaf-manifest/abcn-live-06-index.m3u8",
@@ -462,7 +714,7 @@
   },
   {
     "name": "ABC News Live 7",
-    "number": 84,
+    "number": 114,
     "group": "United States",
     "category": "Event feeds",
     "url": "https://abcnews-livestreams.akamaized.net/out/v1/154d2c2958f641ebaff682b130320ea5/abcn-live-07-cmaf-manifest/abcn-live-07-index.m3u8",
@@ -471,7 +723,7 @@
   },
   {
     "name": "ABC News Live 8",
-    "number": 85,
+    "number": 115,
     "group": "United States",
     "category": "Event feeds",
     "url": "https://abcnews-livestreams.akamaized.net/out/v1/b95119c72ad7477ca49c4d9dfd1271d5/abcn-live-08-cmaf-manifest/abcn-live-08-index.m3u8",
@@ -480,7 +732,7 @@
   },
   {
     "name": "ABC News Live 9",
-    "number": 86,
+    "number": 116,
     "group": "United States",
     "category": "Event feeds",
     "url": "https://abcnews-livestreams.akamaized.net/out/v1/4122fc2fd19e4064861b3c6a096286fb/abcn-live-09-cmaf-manifest/abcn-live-09-index.m3u8",
@@ -488,8 +740,143 @@
     "off": false
   },
   {
+    "name": "Hunter x Hunter",
+    "number": 120,
+    "group": "United States",
+    "category": "Entertainment",
+    "url": "https://d190au8yjmla79.cloudfront.net/playlist.m3u8",
+    "desc": "Hunter x Hunter, a sports channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "ACE Country Radio KPVM-LD",
+    "number": 130,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://2-fss-1.streamhoster.com/pl_122/206858-4412960-1/playlist.m3u8",
+    "desc": "ACE Country Radio KPVM-LD, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "AXS TV",
+    "number": 131,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://tvsen3.aynaott.com/P2fJzfsg/index.m3u8",
+    "desc": "AXS TV, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Billboard TV",
+    "number": 132,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://d2zmd59prfyzho.cloudfront.net/Billboard_TV.m3u8",
+    "desc": "Billboard TV, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "CMTV",
+    "number": 133,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://cdn3.wowza.com/5/UWpORHhLSEs5SkJs/costamesa/G0075_002/playlist.m3u8",
+    "desc": "CMTV, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Feva Music",
+    "number": 134,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://d2y0xw9ugf4if7.cloudfront.net/scheduler/scheduleMaster/417.m3u8",
+    "desc": "Feva Music, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "MCN6 Music Channel",
+    "number": 135,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://d18fcxaqfnwjhj.cloudfront.net/CDN_Ingest/MCN6_MUSIC.smil/Playlist.m3u8",
+    "desc": "MCN6 Music Channel, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "NEW K-POP",
+    "number": 136,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB17000088V&channel_id=newid_086&tp=samsung_tvplus",
+    "desc": "NEW K-POP, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Stingray Greatest Holiday Hits",
+    "number": 137,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://d39g1vxj2ef6in.cloudfront.net/v1/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/54947915-6504-4548-aaef-eabd451f8607/1.m3u8",
+    "desc": "Stingray Greatest Holiday Hits, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "SUMtv English",
+    "number": 138,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://bozztv.com/uni10rtmp/ssstv1-cdn/smil:ssstv1web.smil/playlist.m3u8",
+    "desc": "SUMtv English, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "The Breakfast Club on iHeartRadio",
+    "number": 139,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://aegis-cloudfront-1.tubi.video/94121431-038e-4a12-9634-3978765cde03/playlist.m3u8",
+    "desc": "The Breakfast Club on iHeartRadio, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "The Country Network",
+    "number": 140,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://amg00600-amg00600c1-thecountrynetwork-us-5497.playouts.now.amagi.tv/playlist.m3u8",
+    "desc": "The Country Network, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "TRACE UK (US feed)",
+    "number": 141,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://amg01131-tracetv-amg01131c5-stirr-us-4389.playouts.now.amagi.tv/playlist.m3u8",
+    "desc": "TRACE UK, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Vevo Country Rewind",
+    "number": 142,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://dtpafgv4jlncv.cloudfront.net/mt/rsu/v1/channel/AZlegsFKILvcvwCBYqT4vQ-V2/index.m3u8",
+    "desc": "Vevo Country Rewind, a music channel from United States, in English.",
+    "off": false
+  },
+  {
+    "name": "Vevo Pop",
+    "number": 143,
+    "group": "United States",
+    "category": "Music",
+    "url": "https://amg00056-amg00056c6-rakuten-uk-3235.playouts.now.amagi.tv/playlist.m3u8",
+    "desc": "Vevo Pop, a music channel from United States, in English.",
+    "off": false
+  },
+  {
     "name": "NBC News NOW (backup)",
-    "number": 90,
+    "number": 150,
     "group": "United States",
     "category": "Backup feeds",
     "url": "https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001&ads.xumo_streamId=88896001&ads.caid=nbcnewsnow&ads.csid=samsungtvplus_uk_nbcnewsnow_ssai&ads.sfid=&ads.afid=nbcnewsnow&ads.xumo_platform=samsung&ads._fw_is_lat=%7BTARGETOPT%7D&ads._fw_us_privacy=1---&ads._fw_coppa=0&ads._fw_did=%7BPSID%7D&ads._fw_content_category=IAB12&ads._fw_content_genre=News&ads._fw_content_language=en&ads._fw_content_rating=tv-g&ads._fw_deviceMake=samsung&ads._fw_gdpr=1&ads._fw_gdpr_consent=%7BTC_STRING%7D&ads._fw_h_x_country=UK&ads.appVersion=&ads.appName=%7BAPP_NAME%7D&ads.xumo_contentId=1828&ads.xumo_contentName=nbcnewsnow&ads.xumo_providerId=1828&ads.xumo_providerName=nbcnewsnow&ads.xumo_adsystem=mediatailor&ads.xumo_channelName=nbcnewsnow_uk&ads.tpcl=MIDROLL&ads._fw_app_store_url=%7BAPP_DOMAIN%7D",
@@ -498,7 +885,7 @@
   },
   {
     "name": "Scripps News (backup)",
-    "number": 91,
+    "number": 151,
     "group": "United States",
     "category": "Backup feeds",
     "url": "https://content.uplynk.com/channel/d1f868588ae5476dadaeff450170a183.m3u8",
@@ -507,7 +894,7 @@
   },
   {
     "name": "CBS News (backup)",
-    "number": 92,
+    "number": 152,
     "group": "United States",
     "category": "Backup feeds",
     "url": "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master_22.m3u8",
@@ -516,7 +903,7 @@
   },
   {
     "name": "NBC Sports (backup)",
-    "number": 93,
+    "number": 153,
     "group": "United States",
     "category": "Backup feeds",
     "url": "https://d1m1xk35ma8qfl.cloudfront.net/master.m3u8",
@@ -525,7 +912,7 @@
   },
   {
     "name": "Real America's Voice (backup)",
-    "number": 94,
+    "number": 154,
     "group": "United States",
     "category": "Backup feeds",
     "url": "https://d2jiqiw4g5lj5k.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/AmericasVoiceChannel-prod/480430bc-9e51-46e5-8e66-3c643c0a30a7/1.m3u8",
@@ -534,7 +921,7 @@
   },
   {
     "name": "NBC 4 Albuquerque (KOB)",
-    "number": 100,
+    "number": 160,
     "group": "US local stations",
     "city": "Albuquerque",
     "network": "NBC",
@@ -544,7 +931,7 @@
   },
   {
     "name": "ABC 2 Atlanta (WSB)",
-    "number": 105,
+    "number": 165,
     "group": "US local stations",
     "city": "Atlanta",
     "network": "ABC",
@@ -554,7 +941,7 @@
   },
   {
     "name": "ABC 6 Austin MN (KAAL)",
-    "number": 110,
+    "number": 170,
     "group": "US local stations",
     "city": "Austin, MN",
     "network": "ABC",
@@ -564,7 +951,7 @@
   },
   {
     "name": "ABC 23 Bakersfield (KERO)",
-    "number": 115,
+    "number": 175,
     "group": "US local stations",
     "city": "Bakersfield",
     "network": "ABC",
@@ -574,7 +961,7 @@
   },
   {
     "name": "ABC 2 Baltimore (WMAR)",
-    "number": 120,
+    "number": 180,
     "group": "US local stations",
     "city": "Baltimore",
     "network": "ABC",
@@ -584,7 +971,7 @@
   },
   {
     "name": "CBS News Baltimore",
-    "number": 121,
+    "number": 181,
     "group": "US local stations",
     "city": "Baltimore",
     "network": "CBS",
@@ -594,7 +981,7 @@
   },
   {
     "name": "CBS News Bay Area",
-    "number": 125,
+    "number": 185,
     "group": "US local stations",
     "city": "Bay Area",
     "network": "CBS",
@@ -604,7 +991,7 @@
   },
   {
     "name": "NBC Bay Area (KNTV)",
-    "number": 126,
+    "number": 186,
     "group": "US local stations",
     "city": "Bay Area",
     "network": "NBC",
@@ -614,7 +1001,7 @@
   },
   {
     "name": "Fox 2 San Francisco (KTVU)",
-    "number": 127,
+    "number": 187,
     "group": "US local stations",
     "city": "Bay Area",
     "network": "Fox",
@@ -623,8 +1010,28 @@
     "off": false
   },
   {
+    "name": "KQED-DT2 San Francisco",
+    "number": 188,
+    "group": "US local stations",
+    "city": "Bay Area",
+    "network": "Independent",
+    "url": "https://kqeddt2.lls.pbs.org/kqeddt2-hls.m3u8",
+    "desc": "KQED-DT2 San Francisco: local channel for Bay Area (independent or civic station).",
+    "off": false
+  },
+  {
+    "name": "SFGovTV2",
+    "number": 189,
+    "group": "US local stations",
+    "city": "Bay Area",
+    "network": "Independent",
+    "url": "https://cdn3.wowza.com/5/ZFdxUW9BQWt2UWRL/sanfrancisco/G0051_050/playlist.m3u8",
+    "desc": "SFGovTV2: local channel for Bay Area (independent or civic station).",
+    "off": false
+  },
+  {
     "name": "CBS 2 Billings (KTVQ)",
-    "number": 130,
+    "number": 190,
     "group": "US local stations",
     "city": "Billings",
     "network": "CBS",
@@ -633,8 +1040,18 @@
     "off": false
   },
   {
+    "name": "Fox 25 Biloxi (WXXV)",
+    "number": 195,
+    "group": "US local stations",
+    "city": "Biloxi",
+    "network": "Fox",
+    "url": "https://townnews.g-mana.live/media/c8c354e0-672f-4368-a17d-a862ee98af4a/main.m3u8",
+    "desc": "Fox 25 Biloxi (WXXV): local channel for Biloxi (Fox).",
+    "off": false
+  },
+  {
     "name": "ABC 6 Boise (KIVI)",
-    "number": 135,
+    "number": 200,
     "group": "US local stations",
     "city": "Boise",
     "network": "ABC",
@@ -644,17 +1061,17 @@
   },
   {
     "name": "CBS News Boston",
-    "number": 140,
+    "number": 205,
     "group": "US local stations",
     "city": "Boston",
     "network": "CBS",
-    "url": "https://cbsn-bos.cbsnstream.cbsnews.com/out/v1/589d66ec6eb8434c96c28de0370d1326/master.m3u8",
+    "url": "https://dai.google.com/linear/hls/event/dHA193vxQ_WqZNVoC-W5MA/master.m3u8",
     "desc": "CBS News Boston, CBS's local news stream for that city. Shows a CBS placeholder card when no local newscast is on.",
-    "off": true
+    "off": false
   },
   {
     "name": "NBC10 Boston (WBTS)",
-    "number": 141,
+    "number": 206,
     "group": "US local stations",
     "city": "Boston",
     "network": "NBC",
@@ -664,7 +1081,7 @@
   },
   {
     "name": "CBS 7 Bozeman (KBZK)",
-    "number": 145,
+    "number": 210,
     "group": "US local stations",
     "city": "Bozeman",
     "network": "CBS",
@@ -673,8 +1090,18 @@
     "off": false
   },
   {
+    "name": "Fox 23 Cape Girardeau (KBSI)",
+    "number": 215,
+    "group": "US local stations",
+    "city": "Cape Girardeau",
+    "network": "Fox",
+    "url": "https://live.field59.com/kbsi/kbsi1/playlist.m3u8",
+    "desc": "Fox 23 Cape Girardeau (KBSI): local channel for Cape Girardeau (Fox).",
+    "off": false
+  },
+  {
     "name": "ABC 9 Charlotte (WSOC)",
-    "number": 150,
+    "number": 220,
     "group": "US local stations",
     "city": "Charlotte",
     "network": "ABC",
@@ -683,8 +1110,18 @@
     "off": false
   },
   {
+    "name": "CBS 12 Chattanooga (WDEF)",
+    "number": 225,
+    "group": "US local stations",
+    "city": "Chattanooga",
+    "network": "CBS",
+    "url": "https://townnews.g-mana.live/media/a54a6409-5e91-46f0-9fee-06904c1fd094/main.m3u8",
+    "desc": "CBS 12 Chattanooga (WDEF): local channel for Chattanooga (CBS).",
+    "off": false
+  },
+  {
     "name": "ABC7 Chicago (WLS)",
-    "number": 155,
+    "number": 230,
     "group": "US local stations",
     "city": "Chicago",
     "network": "ABC",
@@ -694,7 +1131,7 @@
   },
   {
     "name": "CBS News Chicago",
-    "number": 156,
+    "number": 231,
     "group": "US local stations",
     "city": "Chicago",
     "network": "CBS",
@@ -704,7 +1141,7 @@
   },
   {
     "name": "NBC 5 Chicago (WMAQ)",
-    "number": 157,
+    "number": 232,
     "group": "US local stations",
     "city": "Chicago",
     "network": "NBC",
@@ -714,7 +1151,7 @@
   },
   {
     "name": "Fox 32 Chicago (WFLD)",
-    "number": 158,
+    "number": 233,
     "group": "US local stations",
     "city": "Chicago",
     "network": "Fox",
@@ -724,7 +1161,7 @@
   },
   {
     "name": "ABC 9 Cincinnati (WCPO)",
-    "number": 160,
+    "number": 235,
     "group": "US local stations",
     "city": "Cincinnati",
     "network": "ABC",
@@ -734,7 +1171,7 @@
   },
   {
     "name": "ABC 5 Cleveland (WEWS)",
-    "number": 165,
+    "number": 240,
     "group": "US local stations",
     "city": "Cleveland",
     "network": "ABC",
@@ -744,7 +1181,7 @@
   },
   {
     "name": "NBC 3 Cleveland (WKYC)",
-    "number": 166,
+    "number": 241,
     "group": "US local stations",
     "city": "Cleveland",
     "network": "NBC",
@@ -754,7 +1191,7 @@
   },
   {
     "name": "NBC 5 Colorado Springs (KOAA)",
-    "number": 170,
+    "number": 245,
     "group": "US local stations",
     "city": "Colorado Springs",
     "network": "NBC",
@@ -763,8 +1200,18 @@
     "off": false
   },
   {
+    "name": "CBS 4 Columbus MS (WCBI)",
+    "number": 250,
+    "group": "US local stations",
+    "city": "Columbus, MS",
+    "network": "CBS",
+    "url": "https://townnews.g-mana.live/media/4efc62fa-ad0b-445c-a839-4d1e7636988e/main.m3u8",
+    "desc": "CBS 4 Columbus MS (WCBI): local channel for Columbus, MS (CBS).",
+    "off": false
+  },
+  {
     "name": "NBC 5 Dallas (KXAS)",
-    "number": 175,
+    "number": 255,
     "group": "US local stations",
     "city": "Dallas",
     "network": "NBC",
@@ -774,7 +1221,7 @@
   },
   {
     "name": "Fox 4 Dallas (KDFW)",
-    "number": 176,
+    "number": 256,
     "group": "US local stations",
     "city": "Dallas",
     "network": "Fox",
@@ -783,8 +1230,18 @@
     "off": false
   },
   {
+    "name": "Fox 4 Dallas Fort Worth (KDFW)",
+    "number": 257,
+    "group": "US local stations",
+    "city": "Dallas",
+    "network": "Fox",
+    "url": "https://amg00488-foxdigital-fox4dallaskdfw-vizious-g5zvc.amagi.tv/playlist/amg00488-foxdigital-fox4dallaskdfw-vizious/playlist.m3u8",
+    "desc": "Fox 4 Dallas Fort Worth (KDFW): local channel for Dallas (Fox).",
+    "off": false
+  },
+  {
     "name": "ABC 7 Denver (KMGH)",
-    "number": 180,
+    "number": 260,
     "group": "US local stations",
     "city": "Denver",
     "network": "ABC",
@@ -794,7 +1251,7 @@
   },
   {
     "name": "CBS News Colorado",
-    "number": 181,
+    "number": 261,
     "group": "US local stations",
     "city": "Denver",
     "network": "CBS",
@@ -804,7 +1261,7 @@
   },
   {
     "name": "CBS News Detroit",
-    "number": 185,
+    "number": 265,
     "group": "US local stations",
     "city": "Detroit",
     "network": "CBS",
@@ -814,7 +1271,7 @@
   },
   {
     "name": "Fox 2 Detroit (WJBK)",
-    "number": 186,
+    "number": 266,
     "group": "US local stations",
     "city": "Detroit",
     "network": "Fox",
@@ -823,8 +1280,18 @@
     "off": false
   },
   {
+    "name": "Fox 2 Detroit (WJBK) (2)",
+    "number": 267,
+    "group": "US local stations",
+    "city": "Detroit",
+    "network": "Fox",
+    "url": "https://amg00488-foxdigital-fox2detroitwjbk-vizious-v1gln.amagi.tv/playlist/amg00488-foxdigital-fox2detroitwjbk-vizious/playlist.m3u8",
+    "desc": "Fox 2 Detroit (WJBK) (2): local channel for Detroit (Fox).",
+    "off": false
+  },
+  {
     "name": "ABC 10 Duluth (WDIO)",
-    "number": 190,
+    "number": 270,
     "group": "US local stations",
     "city": "Duluth",
     "network": "ABC",
@@ -834,7 +1301,7 @@
   },
   {
     "name": "Fox 4 Fort Myers (WFTX)",
-    "number": 195,
+    "number": 275,
     "group": "US local stations",
     "city": "Fort Myers",
     "network": "Fox",
@@ -843,8 +1310,18 @@
     "off": false
   },
   {
+    "name": "City of Fort Pierce",
+    "number": 280,
+    "group": "US local stations",
+    "city": "Fort Pierce",
+    "network": "Independent",
+    "url": "https://edge-f.swagit.com/live/fortpiercefl/live-1-a/playlist.m3u8",
+    "desc": "City of Fort Pierce: local channel for Fort Pierce (independent or civic station).",
+    "off": false
+  },
+  {
     "name": "Fox 17 Grand Rapids (WXMI)",
-    "number": 200,
+    "number": 285,
     "group": "US local stations",
     "city": "Grand Rapids",
     "network": "Fox",
@@ -854,7 +1331,7 @@
   },
   {
     "name": "CBS 3 Great Falls (KRTV)",
-    "number": 205,
+    "number": 290,
     "group": "US local stations",
     "city": "Great Falls",
     "network": "CBS",
@@ -863,8 +1340,28 @@
     "off": false
   },
   {
+    "name": "NBC 26 Green Bay (WGBA)",
+    "number": 295,
+    "group": "US local stations",
+    "city": "Green Bay",
+    "network": "NBC",
+    "url": "https://content.uplynk.com/channel/1fbfb28ae5044f619f75ae0adb011989.m3u8",
+    "desc": "NBC 26 Green Bay (WGBA): local channel for Green Bay (NBC).",
+    "off": false
+  },
+  {
+    "name": "WGGS-DT2 Greenville",
+    "number": 300,
+    "group": "US local stations",
+    "city": "Greenville, SC",
+    "network": "Independent",
+    "url": "https://content.uplynk.com/channel/1f93c13275024afb9e0ead299624073d.m3u8",
+    "desc": "WGGS-DT2 Greenville: local channel for Greenville, SC (independent or civic station).",
+    "off": false
+  },
+  {
     "name": "NBC Connecticut (WVIT)",
-    "number": 210,
+    "number": 305,
     "group": "US local stations",
     "city": "Hartford",
     "network": "NBC",
@@ -874,7 +1371,7 @@
   },
   {
     "name": "NBC 12 Helena (KTVH)",
-    "number": 215,
+    "number": 310,
     "group": "US local stations",
     "city": "Helena",
     "network": "NBC",
@@ -884,7 +1381,7 @@
   },
   {
     "name": "Fox 26 Houston (KRIV)",
-    "number": 220,
+    "number": 315,
     "group": "US local stations",
     "city": "Houston",
     "network": "Fox",
@@ -894,7 +1391,7 @@
   },
   {
     "name": "CBS 47 Jacksonville (WJAX)",
-    "number": 225,
+    "number": 320,
     "group": "US local stations",
     "city": "Jacksonville",
     "network": "CBS",
@@ -904,7 +1401,7 @@
   },
   {
     "name": "News4JAX Jacksonville (WJXT)",
-    "number": 226,
+    "number": 321,
     "group": "US local stations",
     "city": "Jacksonville",
     "network": "Independent",
@@ -914,7 +1411,7 @@
   },
   {
     "name": "NBC 41 Kansas City (KSHB)",
-    "number": 230,
+    "number": 325,
     "group": "US local stations",
     "city": "Kansas City",
     "network": "NBC",
@@ -924,7 +1421,7 @@
   },
   {
     "name": "ABC 3 Lafayette (KATC)",
-    "number": 235,
+    "number": 330,
     "group": "US local stations",
     "city": "Lafayette, LA",
     "network": "ABC",
@@ -934,7 +1431,7 @@
   },
   {
     "name": "ABC 13 Las Vegas (KTNV)",
-    "number": 240,
+    "number": 335,
     "group": "US local stations",
     "city": "Las Vegas",
     "network": "ABC",
@@ -943,8 +1440,28 @@
     "off": false
   },
   {
+    "name": "ABC 13 Las Vegas (KTNV) (2)",
+    "number": 336,
+    "group": "US local stations",
+    "city": "Las Vegas",
+    "network": "ABC",
+    "url": "https://amg01438-amg01438c18-vizio-us-10901.playouts.now.amagi.tv/playlist.m3u8",
+    "desc": "ABC 13 Las Vegas (KTNV) (2): local channel for Las Vegas (ABC).",
+    "off": false
+  },
+  {
+    "name": "ABC 36 Lexington (WTVQ)",
+    "number": 340,
+    "group": "US local stations",
+    "city": "Lexington, KY",
+    "network": "ABC",
+    "url": "https://townnews.g-mana.live/media/14d1fd2c-0548-4803-80ad-6657831a7981/main.m3u8",
+    "desc": "ABC 36 Lexington (WTVQ): local channel for Lexington, KY (ABC).",
+    "off": false
+  },
+  {
     "name": "NBC 18 Lexington (WLEX)",
-    "number": 245,
+    "number": 341,
     "group": "US local stations",
     "city": "Lexington, KY",
     "network": "NBC",
@@ -954,17 +1471,17 @@
   },
   {
     "name": "CBS News Los Angeles",
-    "number": 250,
+    "number": 345,
     "group": "US local stations",
     "city": "Los Angeles",
     "network": "CBS",
-    "url": "https://cbsn-la.cbsnstream.cbsnews.com/out/v1/57b6c4534a164accb6b1872b501e0028/master.m3u8",
+    "url": "https://dai.google.com/linear/hls/pa/event/K_2aA7OVRTacJJli1oSi8w/stream/42e4ec14-fe53-469b-bc85-677ed0b245f4:ATL/variant/344ab3b460bc514714f94805d600b130/bandwidth/2121247.m3u8",
     "desc": "CBS News Los Angeles, CBS's local news stream for that city. Shows a CBS placeholder card when no local newscast is on.",
-    "off": true
+    "off": false
   },
   {
     "name": "Fox 11 Los Angeles (KTTV)",
-    "number": 251,
+    "number": 346,
     "group": "US local stations",
     "city": "Los Angeles",
     "network": "Fox",
@@ -973,8 +1490,28 @@
     "off": false
   },
   {
+    "name": "NBC 41 Macon (WMGT)",
+    "number": 350,
+    "group": "US local stations",
+    "city": "Macon",
+    "network": "NBC",
+    "url": "https://townnews.g-mana.live/media/e6909128-cd42-4690-8340-4b8a49455666/main.m3u8",
+    "desc": "NBC 41 Macon (WMGT): local channel for Macon (NBC).",
+    "off": false
+  },
+  {
+    "name": "The City of Marina",
+    "number": 355,
+    "group": "US local stations",
+    "city": "Marina, CA",
+    "network": "Independent",
+    "url": "https://dlttx48mxf9m3.cloudfront.net/vod_clients/amp/live/ch4/video.m3u8",
+    "desc": "The City of Marina: local channel for Marina, CA (independent or civic station).",
+    "off": false
+  },
+  {
     "name": "NBC 6 Miami (WTVJ)",
-    "number": 255,
+    "number": 360,
     "group": "US local stations",
     "city": "Miami",
     "network": "NBC",
@@ -984,7 +1521,7 @@
   },
   {
     "name": "WSVN 7News",
-    "number": 256,
+    "number": 361,
     "group": "US local stations",
     "city": "Miami",
     "network": "Fox",
@@ -994,7 +1531,7 @@
   },
   {
     "name": "NBC 4 Milwaukee (WTMJ)",
-    "number": 260,
+    "number": 365,
     "group": "US local stations",
     "city": "Milwaukee",
     "network": "NBC",
@@ -1004,7 +1541,7 @@
   },
   {
     "name": "ABC 5 Minneapolis (KSTP)",
-    "number": 265,
+    "number": 370,
     "group": "US local stations",
     "city": "Minneapolis",
     "network": "ABC",
@@ -1014,7 +1551,7 @@
   },
   {
     "name": "CBS News Minnesota",
-    "number": 266,
+    "number": 371,
     "group": "US local stations",
     "city": "Minneapolis",
     "network": "CBS",
@@ -1024,7 +1561,7 @@
   },
   {
     "name": "Fox 9 Minneapolis (KMSP)",
-    "number": 267,
+    "number": 372,
     "group": "US local stations",
     "city": "Minneapolis",
     "network": "Fox",
@@ -1034,7 +1571,7 @@
   },
   {
     "name": "CBS 8 Missoula (KPAX)",
-    "number": 270,
+    "number": 375,
     "group": "US local stations",
     "city": "Missoula",
     "network": "CBS",
@@ -1044,7 +1581,7 @@
   },
   {
     "name": "CBS 5 Nashville (WTVF)",
-    "number": 275,
+    "number": 380,
     "group": "US local stations",
     "city": "Nashville",
     "network": "CBS",
@@ -1054,7 +1591,7 @@
   },
   {
     "name": "CBS News New York",
-    "number": 280,
+    "number": 385,
     "group": "US local stations",
     "city": "New York",
     "network": "CBS",
@@ -1064,7 +1601,7 @@
   },
   {
     "name": "NBC4 New York (WNBC)",
-    "number": 281,
+    "number": 386,
     "group": "US local stations",
     "city": "New York",
     "network": "NBC",
@@ -1074,7 +1611,7 @@
   },
   {
     "name": "Fox 5 New York (WNYW)",
-    "number": 282,
+    "number": 387,
     "group": "US local stations",
     "city": "New York",
     "network": "Fox",
@@ -1084,7 +1621,7 @@
   },
   {
     "name": "CBS 3 Norfolk (WTKR)",
-    "number": 285,
+    "number": 390,
     "group": "US local stations",
     "city": "Norfolk",
     "network": "CBS",
@@ -1093,8 +1630,18 @@
     "off": false
   },
   {
+    "name": "CBS 9 Oklahoma City (KWTV)",
+    "number": 395,
+    "group": "US local stations",
+    "city": "Oklahoma City",
+    "network": "CBS",
+    "url": "https://fuel-streaming-prod01.fuelmedia.io/v1/sem/e48409e7-672d-42f2-b5e0-ebb6744b0425.m3u8",
+    "desc": "CBS 9 Oklahoma City (KWTV): local channel for Oklahoma City (CBS).",
+    "off": false
+  },
+  {
     "name": "CBS 3 Omaha (KMTV)",
-    "number": 290,
+    "number": 400,
     "group": "US local stations",
     "city": "Omaha",
     "network": "CBS",
@@ -1104,7 +1651,7 @@
   },
   {
     "name": "ABC 9 Orlando (WFTV)",
-    "number": 295,
+    "number": 405,
     "group": "US local stations",
     "city": "Orlando",
     "network": "ABC",
@@ -1114,7 +1661,7 @@
   },
   {
     "name": "Fox 35 Orlando (WOFL)",
-    "number": 296,
+    "number": 406,
     "group": "US local stations",
     "city": "Orlando",
     "network": "Fox",
@@ -1123,8 +1670,18 @@
     "off": false
   },
   {
+    "name": "KPVM-LD 25.1 Palm Springs",
+    "number": 410,
+    "group": "US local stations",
+    "city": "Palm Springs",
+    "network": "Independent",
+    "url": "https://2-fss-1.streamhoster.com/pl_122/206858-4405346-1/playlist.m3u8",
+    "desc": "KPVM-LD 25.1 Palm Springs: local channel for Palm Springs (independent or civic station).",
+    "off": false
+  },
+  {
     "name": "CBS News Philly",
-    "number": 300,
+    "number": 415,
     "group": "US local stations",
     "city": "Philadelphia",
     "network": "CBS",
@@ -1134,7 +1691,7 @@
   },
   {
     "name": "NBC 10 Philadelphia (WCAU)",
-    "number": 301,
+    "number": 416,
     "group": "US local stations",
     "city": "Philadelphia",
     "network": "NBC",
@@ -1144,7 +1701,7 @@
   },
   {
     "name": "Fox 29 Philadelphia (WTXF)",
-    "number": 302,
+    "number": 417,
     "group": "US local stations",
     "city": "Philadelphia",
     "network": "Fox",
@@ -1154,7 +1711,7 @@
   },
   {
     "name": "ABC 15 Phoenix (KNXV)",
-    "number": 305,
+    "number": 420,
     "group": "US local stations",
     "city": "Phoenix",
     "network": "ABC",
@@ -1163,8 +1720,18 @@
     "off": false
   },
   {
+    "name": "ABC 15 Phoenix (KNXV) backup",
+    "number": 421,
+    "group": "US local stations",
+    "city": "Phoenix",
+    "network": "ABC",
+    "url": "https://amg01438-amg01438c7-vizio-us-10930.playouts.now.amagi.tv/playlist.m3u8",
+    "desc": "ABC 15 Phoenix (KNXV) backup: local channel for Phoenix (ABC).",
+    "off": false
+  },
+  {
     "name": "Fox 10 Phoenix (KSAZ)",
-    "number": 306,
+    "number": 422,
     "group": "US local stations",
     "city": "Phoenix",
     "network": "Fox",
@@ -1174,7 +1741,7 @@
   },
   {
     "name": "CBS News Pittsburgh",
-    "number": 310,
+    "number": 425,
     "group": "US local stations",
     "city": "Pittsburgh",
     "network": "CBS",
@@ -1183,8 +1750,18 @@
     "off": true
   },
   {
+    "name": "City of Pompano Beach",
+    "number": 430,
+    "group": "US local stations",
+    "city": "Pompano Beach",
+    "network": "Independent",
+    "url": "https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/pompano/G0765_005/playlist.m3u8",
+    "desc": "City of Pompano Beach: local channel for Pompano Beach (independent or civic station).",
+    "off": false
+  },
+  {
     "name": "NBC 10 Providence (WJAR)",
-    "number": 315,
+    "number": 435,
     "group": "US local stations",
     "city": "Providence",
     "network": "NBC",
@@ -1194,7 +1771,7 @@
   },
   {
     "name": "CBS 6 Richmond (WTVR)",
-    "number": 320,
+    "number": 440,
     "group": "US local stations",
     "city": "Richmond",
     "network": "CBS",
@@ -1204,7 +1781,7 @@
   },
   {
     "name": "NBC 10 Rochester (WHEC)",
-    "number": 325,
+    "number": 445,
     "group": "US local stations",
     "city": "Rochester",
     "network": "NBC",
@@ -1214,7 +1791,7 @@
   },
   {
     "name": "CBS News Sacramento",
-    "number": 330,
+    "number": 450,
     "group": "US local stations",
     "city": "Sacramento",
     "network": "CBS",
@@ -1224,7 +1801,7 @@
   },
   {
     "name": "Fox 13 Salt Lake City (KSTU)",
-    "number": 335,
+    "number": 455,
     "group": "US local stations",
     "city": "Salt Lake City",
     "network": "Fox",
@@ -1234,7 +1811,7 @@
   },
   {
     "name": "ABC 10 San Diego (KGTV)",
-    "number": 340,
+    "number": 460,
     "group": "US local stations",
     "city": "San Diego",
     "network": "ABC",
@@ -1243,8 +1820,18 @@
     "off": false
   },
   {
+    "name": "Scottsdale Channel 11",
+    "number": 465,
+    "group": "US local stations",
+    "city": "Scottsdale",
+    "network": "Independent",
+    "url": "https://cdn3.wowza.com/5/RXJNMFI3VlVkOEFP/scottsdale/G0040_007/chunklist.m3u8",
+    "desc": "Scottsdale Channel 11: local channel for Scottsdale (independent or civic station).",
+    "off": false
+  },
+  {
     "name": "CBS 7 Seattle (KIRO)",
-    "number": 345,
+    "number": 470,
     "group": "US local stations",
     "city": "Seattle",
     "network": "CBS",
@@ -1254,7 +1841,7 @@
   },
   {
     "name": "Fox 13 Seattle (KCPQ)",
-    "number": 346,
+    "number": 471,
     "group": "US local stations",
     "city": "Seattle",
     "network": "Fox",
@@ -1264,7 +1851,7 @@
   },
   {
     "name": "ABC 27 Tallahassee (WTXL)",
-    "number": 350,
+    "number": 475,
     "group": "US local stations",
     "city": "Tallahassee",
     "network": "ABC",
@@ -1274,7 +1861,7 @@
   },
   {
     "name": "ABC Tampa Bay 28 (WFTS)",
-    "number": 355,
+    "number": 480,
     "group": "US local stations",
     "city": "Tampa",
     "network": "ABC",
@@ -1284,7 +1871,7 @@
   },
   {
     "name": "Fox 13 Tampa (WTVT)",
-    "number": 356,
+    "number": 481,
     "group": "US local stations",
     "city": "Tampa",
     "network": "Fox",
@@ -1294,7 +1881,7 @@
   },
   {
     "name": "ABC 9 Tucson (KGUN)",
-    "number": 360,
+    "number": 485,
     "group": "US local stations",
     "city": "Tucson",
     "network": "ABC",
@@ -1304,7 +1891,7 @@
   },
   {
     "name": "NBC 2 Tulsa (KJRH)",
-    "number": 365,
+    "number": 490,
     "group": "US local stations",
     "city": "Tulsa",
     "network": "NBC",
@@ -1314,7 +1901,7 @@
   },
   {
     "name": "ABC 25 Waco (KXXV)",
-    "number": 370,
+    "number": 495,
     "group": "US local stations",
     "city": "Waco",
     "network": "ABC",
@@ -1324,7 +1911,7 @@
   },
   {
     "name": "NBC 4 Washington (WRC)",
-    "number": 375,
+    "number": 500,
     "group": "US local stations",
     "city": "Washington",
     "network": "NBC",
@@ -1334,7 +1921,7 @@
   },
   {
     "name": "Fox 5 Washington (WTTG)",
-    "number": 376,
+    "number": 501,
     "group": "US local stations",
     "city": "Washington",
     "network": "Fox",
@@ -1343,8 +1930,38 @@
     "off": false
   },
   {
+    "name": "Fox 5 Washington (WTTG) (2)",
+    "number": 502,
+    "group": "US local stations",
+    "city": "Washington",
+    "network": "Fox",
+    "url": "https://amg00488-foxdigital-fox5dcwttg-vizious-c0eh0.amagi.tv/playlist/amg00488-foxdigital-fox5dcwttg-vizious/playlist.m3u8",
+    "desc": "Fox 5 Washington (WTTG) (2): local channel for Washington (Fox).",
+    "off": false
+  },
+  {
+    "name": "DC Council Hearing Room 120",
+    "number": 503,
+    "group": "US local stations",
+    "city": "Washington",
+    "network": "Independent",
+    "url": "https://video.oct.dc.gov/out/u/97_12.m3u8",
+    "desc": "DC Council Hearing Room 120: local channel for Washington (independent or civic station).",
+    "off": false
+  },
+  {
+    "name": "WeHoTV",
+    "number": 505,
+    "group": "US local stations",
+    "city": "West Hollywood",
+    "network": "Independent",
+    "url": "https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/weho/G0161_004/playlist.m3u8",
+    "desc": "WeHoTV: local channel for West Hollywood (independent or civic station).",
+    "off": false
+  },
+  {
     "name": "NBC 5 West Palm Beach (WPTV)",
-    "number": 380,
+    "number": 510,
     "group": "US local stations",
     "city": "West Palm Beach",
     "network": "NBC",
@@ -1354,7 +1971,7 @@
   },
   {
     "name": "i24NEWS Arabic",
-    "number": 500,
+    "number": 550,
     "group": "Israel",
     "category": "News",
     "url": "https://i24newsarabic-cdn.encoders.immergo.tv/master.m3u8",
@@ -1363,7 +1980,7 @@
   },
   {
     "name": "i24NEWS French",
-    "number": 501,
+    "number": 551,
     "group": "Israel",
     "category": "News",
     "url": "https://i24newsfrench-cdn.encoders.immergo.tv/master.m3u8",
@@ -1372,7 +1989,7 @@
   },
   {
     "name": "i24",
-    "number": 502,
+    "number": 552,
     "group": "Israel",
     "category": "News",
     "url": "https://i24newsenglish-cdn.encoders.immergo.tv/master.m3u8",
@@ -1381,7 +1998,7 @@
   },
   {
     "name": "i24NEWS Hebrew",
-    "number": 503,
+    "number": 553,
     "group": "Israel",
     "category": "News",
     "url": "https://i24newshebrew-cdn.encoders.immergo.tv/master.m3u8",
@@ -1390,7 +2007,7 @@
   },
   {
     "name": "Now 14 (Israel)",
-    "number": 504,
+    "number": 554,
     "group": "Israel",
     "category": "News",
     "url": "https://r.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8",
@@ -1399,7 +2016,7 @@
   },
   {
     "name": "Kan 11",
-    "number": 505,
+    "number": 555,
     "group": "Israel",
     "category": "News",
     "url": "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/kan11/live.livx/playlist.m3u8",
@@ -1408,7 +2025,7 @@
   },
   {
     "name": "Economy Channel",
-    "number": 510,
+    "number": 560,
     "group": "Israel",
     "category": "Business and finance",
     "url": "https://r.il.cdn-redge.media/livehls/oil/calcala-live/live/channel10/live.livx/playlist.m3u8",
@@ -1417,7 +2034,7 @@
   },
   {
     "name": "5Gold",
-    "number": 515,
+    "number": 565,
     "group": "Israel",
     "category": "Sports",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_gold/live.livx/playlist.m3u8",
@@ -1427,7 +2044,7 @@
   },
   {
     "name": "5Live",
-    "number": 516,
+    "number": 566,
     "group": "Israel",
     "category": "Sports",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_live/live.livx/playlist.m3u8",
@@ -1437,7 +2054,7 @@
   },
   {
     "name": "5Max",
-    "number": 517,
+    "number": 567,
     "group": "Israel",
     "category": "Sports",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_max/live.livx/playlist.m3u8",
@@ -1447,7 +2064,7 @@
   },
   {
     "name": "5Plus",
-    "number": 518,
+    "number": 568,
     "group": "Israel",
     "category": "Sports",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_plus/live.livx/playlist.m3u8",
@@ -1457,7 +2074,7 @@
   },
   {
     "name": "5Sport",
-    "number": 519,
+    "number": 569,
     "group": "Israel",
     "category": "Sports",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5/live.livx/playlist.m3u8",
@@ -1467,7 +2084,7 @@
   },
   {
     "name": "5Sport 4K",
-    "number": 520,
+    "number": 570,
     "group": "Israel",
     "category": "Sports",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_4k_avc/live.livx/playlist.m3u8",
@@ -1477,7 +2094,7 @@
   },
   {
     "name": "5Stars",
-    "number": 521,
+    "number": 571,
     "group": "Israel",
     "category": "Sports",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_starz/live.livx/playlist.m3u8",
@@ -1487,7 +2104,7 @@
   },
   {
     "name": "One",
-    "number": 522,
+    "number": 572,
     "group": "Israel",
     "category": "Sports",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_1/live.livx/playlist.m3u8",
@@ -1497,7 +2114,7 @@
   },
   {
     "name": "One 2",
-    "number": 523,
+    "number": 573,
     "group": "Israel",
     "category": "Sports",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_2/live.livx/playlist.m3u8",
@@ -1507,7 +2124,7 @@
   },
   {
     "name": "One Edge",
-    "number": 524,
+    "number": 574,
     "group": "Israel",
     "category": "Sports",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_edge/live.livx/playlist.m3u8",
@@ -1517,7 +2134,7 @@
   },
   {
     "name": "One Doco",
-    "number": 525,
+    "number": 575,
     "group": "Israel",
     "category": "Documentary and nature",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_doco/live.livx/playlist.m3u8",
@@ -1527,7 +2144,7 @@
   },
   {
     "name": "Channel 9",
-    "number": 530,
+    "number": 580,
     "group": "Israel",
     "category": "Entertainment",
     "url": "https://contact.gostreaming.tv/Con-11/index.m3u8",
@@ -1536,7 +2153,7 @@
   },
   {
     "name": "The Israeli Network",
-    "number": 531,
+    "number": 581,
     "group": "Israel",
     "category": "Entertainment",
     "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/the_israeli_network/live.livx/playlist.m3u8",
@@ -1545,7 +2162,7 @@
   },
   {
     "name": "Viva Istanbul",
-    "number": 532,
+    "number": 582,
     "group": "Israel",
     "category": "Entertainment",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/viva_plus/live.livx/playlist.m3u8",
@@ -1554,7 +2171,7 @@
   },
   {
     "name": "Viva Telenovelas",
-    "number": 533,
+    "number": 583,
     "group": "Israel",
     "category": "Entertainment",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/viva/live.livx/playlist.m3u8",
@@ -1563,7 +2180,7 @@
   },
   {
     "name": "IL13",
-    "number": 534,
+    "number": 584,
     "group": "Israel",
     "category": "Entertainment",
     "url": "https://d2xg1g9o5vns8m.cloudfront.net/out/v1/66d4ac8748ce4a9298b4e40e48d1ae2f/index.m3u8",
@@ -1572,7 +2189,7 @@
   },
   {
     "name": "Channel 16",
-    "number": 535,
+    "number": 585,
     "group": "Israel",
     "category": "Entertainment",
     "url": "https://ch16israel-cdn.encoders.immergo.tv/2/streamPlaylist.m3u8",
@@ -1581,7 +2198,7 @@
   },
   {
     "name": "Comedy Channel",
-    "number": 536,
+    "number": 586,
     "group": "Israel",
     "category": "Entertainment",
     "url": "https://d15ds134q59udk.cloudfront.net/out/v1/fbba879221d045598540ee783b140fe2/index.m3u8",
@@ -1590,7 +2207,7 @@
   },
   {
     "name": "Reality Channel",
-    "number": 537,
+    "number": 587,
     "group": "Israel",
     "category": "Entertainment",
     "url": "https://d2dffl3588mvfk.cloudfront.net/out/v1/d8e15050ca4148aab0ee387a5e2eb46b/index_1.m3u8",
@@ -1599,7 +2216,7 @@
   },
   {
     "name": "Music IL",
-    "number": 540,
+    "number": 590,
     "group": "Israel",
     "category": "Music",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/music_il/live.livx/playlist.m3u8",
@@ -1608,7 +2225,7 @@
   },
   {
     "name": "Junior",
-    "number": 545,
+    "number": 595,
     "group": "Israel",
     "category": "Kids",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/junior/live.livx/playlist.m3u8",
@@ -1617,7 +2234,7 @@
   },
   {
     "name": "Arutz HaYeladim",
-    "number": 546,
+    "number": 596,
     "group": "Israel",
     "category": "Kids",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/kids_channel/live.livx/playlist.m3u8",
@@ -1626,7 +2243,7 @@
   },
   {
     "name": "Vacation Channel",
-    "number": 550,
+    "number": 600,
     "group": "Israel",
     "category": "Lifestyle and travel",
     "url": "https://d1yd8hohnldm33.cloudfront.net/out/v1/19dee23c2cc24f689bd4e1288661ee0c/index_2.m3u8",
@@ -1635,7 +2252,7 @@
   },
   {
     "name": "Foody",
-    "number": 551,
+    "number": 601,
     "group": "Israel",
     "category": "Lifestyle and travel",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/foody/live.livx/playlist.m3u8",
@@ -1644,7 +2261,7 @@
   },
   {
     "name": "Shelanu.TV",
-    "number": 555,
+    "number": 605,
     "group": "Israel",
     "category": "Religious",
     "url": "https://1247634592.rsc.cdn77.org/1247634592/playlist.m3u8",
@@ -1653,7 +2270,7 @@
   },
   {
     "name": "Hidabroot",
-    "number": 556,
+    "number": 606,
     "group": "Israel",
     "category": "Religious",
     "url": "https://cdn.cybercdn.live/HidabrootIL/Live97/playlist.m3u8",
@@ -1662,7 +2279,7 @@
   },
   {
     "name": "Angel TV Hebrew",
-    "number": 557,
+    "number": 607,
     "group": "Israel",
     "category": "Religious",
     "url": "https://janya-digimix.akamaized.net/vglive-sk-150533/hebrew/ngrp:angelhebrew_all/playlist.m3u8",
@@ -1671,7 +2288,7 @@
   },
   {
     "name": "IL13 (backup)",
-    "number": 560,
+    "number": 610,
     "group": "Israel",
     "category": "Backup feeds",
     "url": "https://d2xg1g9o5vns8m.cloudfront.net/out/v1/0855d703f7d5436fae6a9c7ce8ca5075/index.m3u8",
@@ -1679,8 +2296,17 @@
     "off": false
   },
   {
+    "name": "Channel 16 (backup)",
+    "number": 611,
+    "group": "Israel",
+    "category": "Backup feeds",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/channel16/live.livx/playlist.m3u8",
+    "desc": "Second source for Channel 16, already in the list.",
+    "off": false
+  },
+  {
     "name": "Press TV (English)",
-    "number": 570,
+    "number": 620,
     "group": "Iran and Persian",
     "category": "News",
     "url": "https://live.presstv.co.uk/hls/presstv.m3u8",
@@ -1689,7 +2315,7 @@
   },
   {
     "name": "Iran International",
-    "number": 571,
+    "number": 621,
     "group": "Iran and Persian",
     "category": "News",
     "url": "https://hlspackager.akamaized.net/live/DB/IRAN_INTERNATIONAL/HLS/IRAN_INTERNATIONAL.m3u8",
@@ -1698,7 +2324,7 @@
   },
   {
     "name": "Iran National Revolution TV",
-    "number": 572,
+    "number": 622,
     "group": "Iran and Persian",
     "category": "News",
     "url": "https://hls.irannrtv.live/hls/stream.m3u8",
@@ -1707,7 +2333,7 @@
   },
   {
     "name": "IraneFarda TV",
-    "number": 573,
+    "number": 623,
     "group": "Iran and Persian",
     "category": "News",
     "url": "https://iranefardalive.com/stream/live.m3u8",
@@ -1716,7 +2342,7 @@
   },
   {
     "name": "TV ITN",
-    "number": 574,
+    "number": 624,
     "group": "Iran and Persian",
     "category": "News",
     "url": "https://itnhls.wns.live/hls/stream.m3u8",
@@ -1725,7 +2351,7 @@
   },
   {
     "name": "Pars TV",
-    "number": 575,
+    "number": 625,
     "group": "Iran and Persian",
     "category": "Entertainment",
     "url": "https://parshls.wns.live/hls/stream.m3u8",
@@ -1734,7 +2360,7 @@
   },
   {
     "name": "Persiana Travel",
-    "number": 576,
+    "number": 626,
     "group": "Iran and Persian",
     "category": "Entertainment",
     "url": "https://ptravelhls.persiana.live/hls/stream.m3u8",
@@ -1743,7 +2369,7 @@
   },
   {
     "name": "Ava Series",
-    "number": 580,
+    "number": 630,
     "group": "Iran and Persian",
     "category": "Movies and series",
     "url": "https://avaserieshls.wns.live/hls/stream.m3u8",
@@ -1753,7 +2379,7 @@
   },
   {
     "name": "EN | FX2",
-    "number": 581,
+    "number": 631,
     "group": "Iran and Persian",
     "category": "Movies and series",
     "url": "https://toonixhls.wns.live/hls/stream.m3u8",
@@ -1763,7 +2389,7 @@
   },
   {
     "name": "Grand Cinema",
-    "number": 582,
+    "number": 632,
     "group": "Iran and Persian",
     "category": "Movies and series",
     "url": "https://gcinemahls.wns.live/hls/stream.m3u8",
@@ -1773,7 +2399,7 @@
   },
   {
     "name": "SL1",
-    "number": 583,
+    "number": 633,
     "group": "Iran and Persian",
     "category": "Movies and series",
     "url": "https://slonehls.wns.live/hls/stream.m3u8",
@@ -1783,7 +2409,7 @@
   },
   {
     "name": "Afra Film",
-    "number": 584,
+    "number": 634,
     "group": "Iran and Persian",
     "category": "Movies and series",
     "url": "https://afrafhls.wns.live/hls/stream.m3u8",
@@ -1792,8 +2418,17 @@
     "risk": "medium"
   },
   {
+    "name": "iFilm English",
+    "number": 635,
+    "group": "Iran and Persian",
+    "category": "Movies and series",
+    "url": "https://live.presstv.co.uk/hls/ifilmen.m3u8",
+    "desc": "iFilm English, a movies channel from Iran, in English.",
+    "off": false
+  },
+  {
     "name": "4 Kurd",
-    "number": 585,
+    "number": 640,
     "group": "Iran and Persian",
     "category": "Music",
     "url": "https://4kuhls.persiana.live/hls/stream.m3u8",
@@ -1802,7 +2437,7 @@
   },
   {
     "name": "Persiana Folk",
-    "number": 586,
+    "number": 641,
     "group": "Iran and Persian",
     "category": "Music",
     "url": "https://sonhls.persiana.live/hls/stream.m3u8",
@@ -1811,7 +2446,7 @@
   },
   {
     "name": "Persiana Nostalgia",
-    "number": 587,
+    "number": 642,
     "group": "Iran and Persian",
     "category": "Music",
     "url": "https://noshls.persiana.live/hls/stream.m3u8",
@@ -1820,7 +2455,7 @@
   },
   {
     "name": "Persiana Vibe",
-    "number": 588,
+    "number": 643,
     "group": "Iran and Persian",
     "category": "Music",
     "url": "https://raphls.persiana.live/hls/stream.m3u8",
@@ -1829,7 +2464,7 @@
   },
   {
     "name": "4 Music",
-    "number": 589,
+    "number": 644,
     "group": "Iran and Persian",
     "category": "Music",
     "url": "https://musichls.persiana.live/hls/stream.m3u8",
@@ -1838,7 +2473,7 @@
   },
   {
     "name": "Navahang TV",
-    "number": 590,
+    "number": 645,
     "group": "Iran and Persian",
     "category": "Music",
     "url": "https://hls.navahang.live/hls/stream.m3u8",
@@ -1847,7 +2482,7 @@
   },
   {
     "name": "Surena TV",
-    "number": 591,
+    "number": 646,
     "group": "Iran and Persian",
     "category": "Music",
     "url": "https://vs20.live.opencaster.com/surenatv_187f915a/index.m3u8",
@@ -1856,7 +2491,7 @@
   },
   {
     "name": "4U Family",
-    "number": 592,
+    "number": 647,
     "group": "Iran and Persian",
     "category": "Music",
     "url": "https://familyhls.4utv.live/hls/stream.m3u8",
@@ -1865,7 +2500,7 @@
   },
   {
     "name": "PMC",
-    "number": 593,
+    "number": 648,
     "group": "Iran and Persian",
     "category": "Music",
     "url": "https://pmchls.wns.live/hls/stream.m3u8",
@@ -1874,7 +2509,7 @@
   },
   {
     "name": "PMC Royale",
-    "number": 594,
+    "number": 649,
     "group": "Iran and Persian",
     "category": "Music",
     "url": "https://pmcrohls.wns.live/hls/stream.m3u8",
@@ -1883,7 +2518,7 @@
   },
   {
     "name": "RJTV",
-    "number": 595,
+    "number": 650,
     "group": "Iran and Persian",
     "category": "Music",
     "url": "https://rjtvhls.wns.live/hls/stream.m3u8",
@@ -1892,7 +2527,7 @@
   },
   {
     "name": "AFN TV",
-    "number": 596,
+    "number": 651,
     "group": "Iran and Persian",
     "category": "Music",
     "url": "https://bozztv.com/1gbw5/tintv2/tintv2/playlist.m3u8",
@@ -1902,7 +2537,7 @@
   },
   {
     "name": "CBC News Network",
-    "number": 650,
+    "number": 700,
     "group": "Canada",
     "category": "News",
     "url": "https://aka-live1050.delivery.roku.com/0c24a9ef-e9c3-485c-bf68-3f1ae5ef3e85/t2-origin/out/v1/live.m3u8",
@@ -1911,7 +2546,7 @@
   },
   {
     "name": "Global News",
-    "number": 651,
+    "number": 701,
     "group": "Canada",
     "category": "News",
     "url": "https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/.m3u8",
@@ -1920,7 +2555,7 @@
   },
   {
     "name": "BBC News",
-    "number": 670,
+    "number": 720,
     "group": "United Kingdom",
     "category": "News",
     "url": "https://vs-cmaf-pushb-ntham-gcomm-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_world_news_north_america/pc_hd_abr_v2.fmp4.m3u8",
@@ -1929,7 +2564,7 @@
   },
   {
     "name": "GB News",
-    "number": 671,
+    "number": 721,
     "group": "United Kingdom",
     "category": "News",
     "url": "https://amg01076-lightning-amg01076c7-lg-gb-2019.playouts.now.amagi.tv/playlist/amg01076-lightning-gbnews-lggb/playlist.m3u8",
@@ -1937,8 +2572,35 @@
     "off": false
   },
   {
+    "name": "BBC News South Asia",
+    "number": 722,
+    "group": "United Kingdom",
+    "category": "News",
+    "url": "https://mumbai-edge.smartplaytv.in/BBCNews/index.m3u8",
+    "desc": "BBC News South Asia, a news channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "BBC News UK HD",
+    "number": 723,
+    "group": "United Kingdom",
+    "category": "News",
+    "url": "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8",
+    "desc": "BBC News UK HD, a news channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Dunya News UK",
+    "number": 724,
+    "group": "United Kingdom",
+    "category": "News",
+    "url": "https://ukintl.dunyanews.tv/liveuk/ngrp:dunyalive_all/playlist.m3u8",
+    "desc": "Dunya News UK, a news channel from United Kingdom, in English, Urdu.",
+    "off": false
+  },
+  {
     "name": "CNBC UK",
-    "number": 675,
+    "number": 725,
     "group": "United Kingdom",
     "category": "Business and finance",
     "url": "https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8",
@@ -1946,8 +2608,143 @@
     "off": false
   },
   {
+    "name": "CNBC Europe",
+    "number": 726,
+    "group": "United Kingdom",
+    "category": "Business and finance",
+    "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cnbc_europe/live.livx/playlist.m3u8",
+    "desc": "CNBC Europe, a business and finance channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Channel 4",
+    "number": 730,
+    "group": "United Kingdom",
+    "category": "Entertainment",
+    "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/channel_4/live.livx/playlist.m3u8",
+    "desc": "Channel 4, a local and community tv channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "English Club TV",
+    "number": 731,
+    "group": "United Kingdom",
+    "category": "Entertainment",
+    "url": "https://stream8.cinerama.uz/1442/tracks-v1a1/mono.m3u8",
+    "desc": "English Club TV, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Clubbing TV UK",
+    "number": 735,
+    "group": "United Kingdom",
+    "category": "Music",
+    "url": "https://a-cdn.klowdtv.com/live3/clubbingtv_720p/playlist.m3u8",
+    "desc": "Clubbing TV UK, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Now 70s",
+    "number": 736,
+    "group": "United Kingdom",
+    "category": "Music",
+    "url": "https://amg01076-amg01076c1-samsung-gb-6682.playouts.now.amagi.tv/playlist.m3u8",
+    "desc": "Now 70s, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Now 80s",
+    "number": 737,
+    "group": "United Kingdom",
+    "category": "Music",
+    "url": "https://lightning-now80s-rakuten.amagi.tv/playlist.m3u8",
+    "desc": "Now 80s, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "NOW Rock",
+    "number": 738,
+    "group": "United Kingdom",
+    "category": "Music",
+    "url": "https://lightning-now90s-rakuten.amagi.tv/playlist.m3u8",
+    "desc": "NOW Rock, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Trace UK",
+    "number": 739,
+    "group": "United Kingdom",
+    "category": "Music",
+    "url": "https://d2l4tng0wskzvn.cloudfront.net/Trace_GB.m3u8",
+    "desc": "Trace UK, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Vevo '70s & '80s",
+    "number": 740,
+    "group": "United Kingdom",
+    "category": "Music",
+    "url": "https://d38e11bvtr8xdq.cloudfront.net/Vevo70sand80s_GB.m3u8",
+    "desc": "Vevo '70s & '80s, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Vevo '90s & '00s",
+    "number": 741,
+    "group": "United Kingdom",
+    "category": "Music",
+    "url": "https://d1cj21il6keqa2.cloudfront.net/playlist.m3u8",
+    "desc": "Vevo '90s & '00s, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Vevo Hip Hop & R&B",
+    "number": 742,
+    "group": "United Kingdom",
+    "category": "Music",
+    "url": "https://d7i20u8nlyf1b.cloudfront.net/VevoHipHopRB_GB.m3u8",
+    "desc": "Vevo Hip Hop & R&B, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Vevo Hip-Hop & R&B",
+    "number": 743,
+    "group": "United Kingdom",
+    "category": "Music",
+    "url": "https://amg00056-amg00056c26-rakuten-uk-3236.playouts.now.amagi.tv/playlist.m3u8",
+    "desc": "Vevo Hip-Hop & R&B, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Vevo Pop UK",
+    "number": 744,
+    "group": "United Kingdom",
+    "category": "Music",
+    "url": "https://d2n3779oy6efpi.cloudfront.net/playlist.m3u8",
+    "desc": "Vevo Pop UK, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Tiny Pop",
+    "number": 745,
+    "group": "United Kingdom",
+    "category": "Kids",
+    "url": "https://amg01753-narrativeentert-tinypop-samsunguk-hvvb7.amagi.tv/playlist/amg01753-narrativeentert-tinypop-samsunguk/playlist.m3u8",
+    "desc": "Tiny Pop, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
+    "name": "Horse & Country TV",
+    "number": 750,
+    "group": "United Kingdom",
+    "category": "Lifestyle and travel",
+    "url": "https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8",
+    "desc": "Horse & Country TV, a music channel from United Kingdom, in English.",
+    "off": false
+  },
+  {
     "name": "GB News (backup)",
-    "number": 680,
+    "number": 755,
     "group": "United Kingdom",
     "category": "Backup feeds",
     "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-gbnewsnz-samsungnz/playlist.m3u8",
@@ -1956,7 +2753,7 @@
   },
   {
     "name": "DW",
-    "number": 700,
+    "number": 770,
     "group": "Europe",
     "category": "News",
     "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
@@ -1965,7 +2762,7 @@
   },
   {
     "name": "Euronews English",
-    "number": 701,
+    "number": 771,
     "group": "Europe",
     "category": "News",
     "url": "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8",
@@ -1974,7 +2771,7 @@
   },
   {
     "name": "France 24 English",
-    "number": 702,
+    "number": 772,
     "group": "Europe",
     "category": "News",
     "url": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_900.m3u8",
@@ -1983,7 +2780,7 @@
   },
   {
     "name": "RT",
-    "number": 703,
+    "number": 773,
     "group": "Europe",
     "category": "News",
     "url": "https://rt-glb.rttv.com/dvr/rtnews/playlist.m3u8",
@@ -1992,7 +2789,7 @@
   },
   {
     "name": "TVP World",
-    "number": 704,
+    "number": 774,
     "group": "Europe",
     "category": "News",
     "url": "https://dash2.antik.sk/live/test_tvp_world/playlist.m3u8",
@@ -2001,8 +2798,35 @@
     "risk": "medium"
   },
   {
+    "name": "France 24 FAST English",
+    "number": 775,
+    "group": "Europe",
+    "category": "News",
+    "url": "https://amg00106-amg00106c1-rakuten-uk-4654.playouts.now.amagi.tv/playlist/amg00106-france24fast-france24-rakutenuk/playlist.m3u8",
+    "desc": "France 24 FAST English, a news channel from France, in English.",
+    "off": false
+  },
+  {
+    "name": "SRF info",
+    "number": 776,
+    "group": "Europe",
+    "category": "News",
+    "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/srf_info/live.livx/playlist.m3u8",
+    "desc": "SRF info, a news channel from Switzerland, in German, English.",
+    "off": false
+  },
+  {
+    "name": "TV from the Danish Parliament",
+    "number": 777,
+    "group": "Europe",
+    "category": "News",
+    "url": "https://cdnapi.kaltura.com/p/2158211/sp/327418300/playManifest/entryId/1_24gfa7qq/protocol/https/format/applehttp/a.m3u8",
+    "desc": "TV from the Danish Parliament, a news channel from Denmark, in Danish, English.",
+    "off": false
+  },
+  {
     "name": "AntenaPlay Events",
-    "number": 705,
+    "number": 780,
     "group": "Europe",
     "category": "Sports",
     "url": "https://live77cdn2.antenaplay.ro/live2_sport07/live2_sport07_3500k.m3u8",
@@ -2012,7 +2836,7 @@
   },
   {
     "name": "NBA AntenaPlay",
-    "number": 706,
+    "number": 781,
     "group": "Europe",
     "category": "Sports",
     "url": "https://stream1.antenaplay.ro/promo/nba-meci/playlist.m3u8",
@@ -2021,8 +2845,17 @@
     "risk": "high"
   },
   {
+    "name": "Vatican Media",
+    "number": 785,
+    "group": "Europe",
+    "category": "Religious",
+    "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/vatican_media_europa/live.livx/playlist.m3u8",
+    "desc": "Vatican Media, a entertainment channel from Vatican City, in English, French.",
+    "off": false
+  },
+  {
     "name": "Euronews English (backup)",
-    "number": 710,
+    "number": 790,
     "group": "Europe",
     "category": "Backup feeds",
     "url": "https://a-cdn.klowdtv.com/live3/euronews_720p/playlist.m3u8",
@@ -2031,7 +2864,7 @@
   },
   {
     "name": "France 24 English (backup)",
-    "number": 711,
+    "number": 791,
     "group": "Europe",
     "category": "Backup feeds",
     "url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8",
@@ -2040,7 +2873,7 @@
   },
   {
     "name": "RT (backup)",
-    "number": 712,
+    "number": 792,
     "group": "Europe",
     "category": "Backup feeds",
     "url": "https://rt-glb.rttv.com/dvr/rtnews/playlist_4500Kb.m3u8",
@@ -2048,8 +2881,17 @@
     "off": false
   },
   {
+    "name": "France 24 English (backup 2)",
+    "number": 793,
+    "group": "Europe",
+    "category": "Backup feeds",
+    "url": "https://amg00106-amg00106c1-samsung-nz-4151.playouts.now.amagi.tv/playlist.m3u8",
+    "desc": "Second source for France 24 English, already in the list.",
+    "off": false
+  },
+  {
     "name": "Africanews English",
-    "number": 750,
+    "number": 820,
     "group": "Middle East and Africa",
     "category": "News",
     "url": "https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8",
@@ -2058,7 +2900,7 @@
   },
   {
     "name": "Al Arabiya English",
-    "number": 751,
+    "number": 821,
     "group": "Middle East and Africa",
     "category": "News",
     "url": "https://live.alarabiya.net/alarabiapublish/english/playlist_dvr.m3u8",
@@ -2067,7 +2909,7 @@
   },
   {
     "name": "Al Jazeera",
-    "number": 752,
+    "number": 822,
     "group": "Middle East and Africa",
     "category": "News",
     "url": "https://live-hls-web-aje-gcp.thehlive.com/AJE/index.m3u8",
@@ -2076,7 +2918,7 @@
   },
   {
     "name": "TRT World",
-    "number": 753,
+    "number": 823,
     "group": "Middle East and Africa",
     "category": "News",
     "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
@@ -2085,7 +2927,7 @@
   },
   {
     "name": "Africa 24 English",
-    "number": 754,
+    "number": 824,
     "group": "Middle East and Africa",
     "category": "News",
     "url": "https://edge20.vedge.infomaniak.com/livecast/ik:africa24english/manifest.m3u8",
@@ -2093,8 +2935,35 @@
     "off": false
   },
   {
+    "name": "Al Jazeera English",
+    "number": 825,
+    "group": "Middle East and Africa",
+    "category": "News",
+    "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
+    "desc": "Al Jazeera English, a news channel from Qatar, in English.",
+    "off": false
+  },
+  {
+    "name": "AL24 News",
+    "number": 826,
+    "group": "Middle East and Africa",
+    "category": "News",
+    "url": "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8",
+    "desc": "AL24 News, a news channel from Algeria, in Arabic, English.",
+    "off": false
+  },
+  {
+    "name": "Silverbird News 24",
+    "number": 827,
+    "group": "Middle East and Africa",
+    "category": "News",
+    "url": "https://tc1-atunwadigital.streamguys1.com/silverbird/silverbirdtv/playlist.m3u8",
+    "desc": "Silverbird News 24, a news channel from Nigeria, in English.",
+    "off": false
+  },
+  {
     "name": "Ishtar TV",
-    "number": 755,
+    "number": 830,
     "group": "Middle East and Africa",
     "category": "Entertainment",
     "url": "https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8",
@@ -2102,8 +2971,53 @@
     "off": false
   },
   {
+    "name": "FB TV",
+    "number": 831,
+    "group": "Middle East and Africa",
+    "category": "Entertainment",
+    "url": "https://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8",
+    "desc": "FB TV, a entertainment channel from Türkiye, in English, Turkish.",
+    "off": false
+  },
+  {
+    "name": "RTA World",
+    "number": 832,
+    "group": "Middle East and Africa",
+    "category": "Entertainment",
+    "url": "https://rta-tv.akamaized.net/live/SD/RTA-5/RTA/RTA-5.m3u8",
+    "desc": "RTA World, a entertainment channel from Afghanistan, in English.",
+    "off": false
+  },
+  {
+    "name": "StoryChannel TV",
+    "number": 833,
+    "group": "Middle East and Africa",
+    "category": "Entertainment",
+    "url": "https://136044159.r.cdnsun.net/storychannel.m3u8",
+    "desc": "StoryChannel TV, a entertainment channel from Morocco, in Arabic, asp.",
+    "off": false
+  },
+  {
+    "name": "Minika Go",
+    "number": 835,
+    "group": "Middle East and Africa",
+    "category": "Kids",
+    "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8",
+    "desc": "Minika Go, a entertainment channel from Türkiye, in English, Turkish.",
+    "off": false
+  },
+  {
+    "name": "Noursat English",
+    "number": 840,
+    "group": "Middle East and Africa",
+    "category": "Religious",
+    "url": "https://svs.itworkscdn.net/noursatenglive/noursateng.smil/playlist.m3u8",
+    "desc": "Noursat English, a entertainment channel from Lebanon, in English.",
+    "off": false
+  },
+  {
     "name": "Al Jazeera English HD (backup)",
-    "number": 760,
+    "number": 845,
     "group": "Middle East and Africa",
     "category": "Backup feeds",
     "url": "https://dash4.antik.sk/live/test_aljazeera_eng/playlist.m3u8",
@@ -2113,7 +3027,7 @@
   },
   {
     "name": "ABC News Australia",
-    "number": 800,
+    "number": 880,
     "group": "Asia and Pacific",
     "category": "News",
     "url": "https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8",
@@ -2122,7 +3036,7 @@
   },
   {
     "name": "Arirang TV",
-    "number": 801,
+    "number": 881,
     "group": "Asia and Pacific",
     "category": "News",
     "url": "https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8",
@@ -2131,7 +3045,7 @@
   },
   {
     "name": "CGTN",
-    "number": 802,
+    "number": 882,
     "group": "Asia and Pacific",
     "category": "News",
     "url": "https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8",
@@ -2140,7 +3054,7 @@
   },
   {
     "name": "India Today",
-    "number": 803,
+    "number": 883,
     "group": "Asia and Pacific",
     "category": "News",
     "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/d4435039c7d1433d9b9d0b6cdc9dd4ff/index.m3u8",
@@ -2149,7 +3063,7 @@
   },
   {
     "name": "NHK World-Japan",
-    "number": 804,
+    "number": 884,
     "group": "Asia and Pacific",
     "category": "News",
     "url": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
@@ -2158,7 +3072,7 @@
   },
   {
     "name": "WION",
-    "number": 805,
+    "number": 885,
     "group": "Asia and Pacific",
     "category": "News",
     "url": "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-wion/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/20c3c0d9-0256-43fe-bca6-70fdd490b957/main.m3u8",
@@ -2167,7 +3081,7 @@
   },
   {
     "name": "News24 World",
-    "number": 806,
+    "number": 886,
     "group": "Asia and Pacific",
     "category": "News",
     "url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105306/skynewsextra/live_540p.m3u8",
@@ -2176,7 +3090,7 @@
   },
   {
     "name": "CNA International",
-    "number": 807,
+    "number": 887,
     "group": "Asia and Pacific",
     "category": "News",
     "url": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m3u8",
@@ -2184,8 +3098,80 @@
     "off": false
   },
   {
+    "name": "Breaking News by LeadStory (Australia)",
+    "number": 888,
+    "group": "Asia and Pacific",
+    "category": "News",
+    "url": "https://amg02703-leadstory-leadstory-samsungau-rr75f.amagi.tv/playlist/amg02703-leadstory-leadstory-samsungau/playlist.m3u8",
+    "desc": "Breaking News by LeadStory, a news channel from Australia, in English.",
+    "off": false
+  },
+  {
+    "name": "Breaking News by LeadStory (New Zealand)",
+    "number": 889,
+    "group": "Asia and Pacific",
+    "category": "News",
+    "url": "https://amg02703-leadstory-leadstory-samsungnz-vc7nn.amagi.tv/playlist/amg02703-leadstory-leadstory-samsungnz/playlist.m3u8",
+    "desc": "Breaking News by LeadStory, a news channel from New Zealand, in English.",
+    "off": false
+  },
+  {
+    "name": "GoodNews TV",
+    "number": 890,
+    "group": "Asia and Pacific",
+    "category": "News",
+    "url": "https://cdn.pishow.tv/ott/live/1413/master.m3u8",
+    "desc": "GoodNews TV, a news channel from India, in English.",
+    "off": false
+  },
+  {
+    "name": "NBC TV",
+    "number": 891,
+    "group": "Asia and Pacific",
+    "category": "News",
+    "url": "https://205444.global.ssl.fastly.net/64ee8a084b935f9f8a6f8825/live_ab333a6093bc11eeb89fbd81423485b7/index.fmp4.m3u8",
+    "desc": "NBC TV, a news channel from Papua New Guinea, in English, hmo.",
+    "off": false
+  },
+  {
+    "name": "News24",
+    "number": 892,
+    "group": "Asia and Pacific",
+    "category": "News",
+    "url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105299/skynews/live.m3u8",
+    "desc": "News24, a news channel from Australia, in English.",
+    "off": false
+  },
+  {
+    "name": "NewsWorld",
+    "number": 893,
+    "group": "Asia and Pacific",
+    "category": "News",
+    "url": "https://amg01076-lightning-amg01076c5-rakuten-us-1788.playouts.now.amagi.tv/playlist/amg01076-lightning-newsworld-rakutenus/playlist.m3u8",
+    "desc": "NewsWorld, a news channel from Hong Kong, in English.",
+    "off": false
+  },
+  {
+    "name": "NewsX",
+    "number": 894,
+    "group": "Asia and Pacific",
+    "category": "News",
+    "url": "https://mumt01.tangotv.in/O5aw8Zn3NEWSX/index.m3u8",
+    "desc": "NewsX, a news channel from India, in English.",
+    "off": false
+  },
+  {
+    "name": "NewsX World",
+    "number": 895,
+    "group": "Asia and Pacific",
+    "category": "News",
+    "url": "https://samitaorigin.tangotv.in/NEWSXWORLD/SAMITAORIGIN/index.m3u8",
+    "desc": "NewsX World, a news channel from India, in English.",
+    "off": false
+  },
+  {
     "name": "CGTN Global Business",
-    "number": 810,
+    "number": 900,
     "group": "Asia and Pacific",
     "category": "Business and finance",
     "url": "https://fastlive.cctvplus.com/out/v1/2b3d8a0c805d437f9dc85b764c2ac599/index.m3u8",
@@ -2194,7 +3180,7 @@
   },
   {
     "name": "Arirang (backup)",
-    "number": 815,
+    "number": 905,
     "group": "Asia and Pacific",
     "category": "Backup feeds",
     "url": "https://dash3.antik.sk/live/test_arirang/playlist.m3u8",
@@ -2204,7 +3190,7 @@
   },
   {
     "name": "Telesur English",
-    "number": 850,
+    "number": 940,
     "group": "Latin America",
     "category": "News",
     "url": "https://mblenmain01.telesur.ultrabase.net/mblivev3/hd/playlist.m3u8",
@@ -2213,7 +3199,7 @@
   },
   {
     "name": "Telesur English (backup)",
-    "number": 855,
+    "number": 945,
     "group": "Latin America",
     "category": "Backup feeds",
     "url": "https://mblenmain01.telesur.ultrabase.net/mblivev3/480p/playlist.m3u8",
@@ -2222,7 +3208,7 @@
   },
   {
     "name": "CNN International Europe",
-    "number": 875,
+    "number": 965,
     "group": "Global",
     "category": "News",
     "url": "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8",
@@ -2231,7 +3217,7 @@
   },
   {
     "name": "Reuters TV",
-    "number": 876,
+    "number": 966,
     "group": "Global",
     "category": "News",
     "url": "https://amg00453-reuters-amg00453c1-rakuten-uk-2110.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-rakutenuk/playlist.m3u8",
@@ -2240,7 +3226,7 @@
   },
   {
     "name": "CNN International",
-    "number": 877,
+    "number": 967,
     "group": "Global",
     "category": "News",
     "url": "https://tvsen6.aynaott.com/cnn/index.m3u8",
@@ -2250,7 +3236,7 @@
   },
   {
     "name": "Goal TV",
-    "number": 880,
+    "number": 970,
     "group": "Global",
     "category": "Sports",
     "url": "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8",
@@ -2259,7 +3245,7 @@
   },
   {
     "name": "Tennis TV Classics",
-    "number": 881,
+    "number": 971,
     "group": "Global",
     "category": "Sports",
     "url": "https://amg01470-amg01470c1-freelivesports-emea-9021.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg01470-atpmediaoperationsltdfast-tennistvclassics-freelivesportsemea/playlist.m3u8",
@@ -2268,7 +3254,7 @@
   },
   {
     "name": "Tennis+",
-    "number": 882,
+    "number": 972,
     "group": "Global",
     "category": "Sports",
     "url": "https://amg01935-amg01935c1-amgplt0165.playout.now3.amagi.tv/playlist.m3u8",
@@ -2277,7 +3263,7 @@
   },
   {
     "name": "World Billiards",
-    "number": 883,
+    "number": 973,
     "group": "Global",
     "category": "Sports",
     "url": "https://9a81dd4ee3884d0dbcacafaf0d81327a.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/RakutenTV-eu_BilliardsTV/playlist.m3u8",
@@ -2286,7 +3272,7 @@
   },
   {
     "name": "World of Freesports",
-    "number": 884,
+    "number": 974,
     "group": "Global",
     "category": "Sports",
     "url": "https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8",
@@ -2295,7 +3281,7 @@
   },
   {
     "name": "Sports First TV",
-    "number": 885,
+    "number": 975,
     "group": "Global",
     "category": "Sports",
     "url": "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8",
@@ -2305,7 +3291,7 @@
   },
   {
     "name": "Fox Sports 501 HD",
-    "number": 886,
+    "number": 976,
     "group": "Global",
     "category": "Sports",
     "url": "https://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/4748.ts",
@@ -2314,8 +3300,17 @@
     "risk": "high"
   },
   {
+    "name": "Sports First TV (backup)",
+    "number": 980,
+    "group": "Global",
+    "category": "Backup feeds",
+    "url": "https://do5w74cshknmq.cloudfront.net/scheduler/scheduleMaster/442.m3u8",
+    "desc": "Second source for Sports First TV, already in the list.",
+    "off": false
+  },
+  {
     "name": "ABC News Live 1",
-    "number": 900,
+    "number": 1000,
     "group": "Probably bad (off air or not working)",
     "url": "https://abcnews-streams.akamaized.net/hls/live/2023560/abcnewshudson1/master.m3u8",
     "desc": "ABC News Live 1, one of ABC's ten extra event feeds. Shows ABC's placeholder card until ABC puts an event on it.",
@@ -2323,7 +3318,7 @@
   },
   {
     "name": "ABC News Live 2",
-    "number": 901,
+    "number": 1001,
     "group": "Probably bad (off air or not working)",
     "url": "https://abcnews-streams.akamaized.net/hls/live/2023561/abcnewshudson2/master.m3u8",
     "desc": "ABC News Live 2, one of ABC's ten extra event feeds. Shows ABC's placeholder card until ABC puts an event on it.",
@@ -2331,7 +3326,7 @@
   },
   {
     "name": "Bloomberg TV Asia",
-    "number": 902,
+    "number": 1002,
     "group": "Probably bad (off air or not working)",
     "url": "https://bloomberg.com/media-manifest/streams/asia.m3u8",
     "desc": "Bloomberg TV Asia feed, business and markets news.",
@@ -2339,7 +3334,7 @@
   },
   {
     "name": "Bloomberg TV Asia Live Event",
-    "number": 903,
+    "number": 1003,
     "group": "Probably bad (off air or not working)",
     "url": "https://bloomberg.com/media-manifest/streams/asia-event.m3u8",
     "desc": "Bloomberg Asia live event feed. Shows a waiting card until an event is on.",
@@ -2347,7 +3342,7 @@
   },
   {
     "name": "Bloomberg TV Europe",
-    "number": 904,
+    "number": 1004,
     "group": "Probably bad (off air or not working)",
     "url": "https://bloomberg.com/media-manifest/streams/eu.m3u8",
     "desc": "Bloomberg TV Europe feed, business and markets news.",
@@ -2355,7 +3350,7 @@
   },
   {
     "name": "Bloomberg TV Europe Live Event",
-    "number": 905,
+    "number": 1005,
     "group": "Probably bad (off air or not working)",
     "url": "https://bloomberg.com/media-manifest/streams/eu-event.m3u8",
     "desc": "Bloomberg Europe, Middle East and Africa live event feed. Shows a waiting card until an event is on.",
@@ -2363,7 +3358,7 @@
   },
   {
     "name": "i24NEWS English World",
-    "number": 906,
+    "number": 1006,
     "group": "Probably bad (off air or not working)",
     "url": "https://hlspackager.akamaized.net/live/DB/i24_ENGLISH/HLS/i24_ENGLISH.m3u8",
     "desc": "i24NEWS English, second address (the international feed). Israel and Middle East news.",
@@ -2371,7 +3366,7 @@
   },
   {
     "name": "Makan 33 (Kan Arabic)",
-    "number": 907,
+    "number": 1007,
     "group": "Probably bad (off air or not working)",
     "url": "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/makan/live.livx/playlist.m3u8",
     "desc": "Makan 33, Kan's Arabic language channel, Israeli public broadcaster. News in Arabic.",
@@ -2379,7 +3374,7 @@
   },
   {
     "name": "OAN",
-    "number": 908,
+    "number": 1008,
     "group": "Probably bad (off air or not working)",
     "url": "https://a-cdn.klowdtv.com/live1/oan_720p/playlist.m3u8",
     "desc": "One America News, US conservative cable news channel. Showed a still picture, not live news, when tested.",
@@ -2387,7 +3382,7 @@
   },
   {
     "name": "ABC WWAY 3 (Wilmington NC)",
-    "number": 909,
+    "number": 1009,
     "group": "Probably bad (off air or not working)",
     "url": "https://townnews.g-mana.live/media/027a05c7-43b6-49eb-ad10-a0c0f10a0754/main.m3u8",
     "desc": "WWAY ABC 3, local news station in Wilmington, North Carolina. Showed a station slate when tested.",
@@ -2395,7 +3390,7 @@
   },
   {
     "name": "CBN News",
-    "number": 910,
+    "number": 1010,
     "group": "Probably bad (off air or not working)",
     "url": "https://fastly.live.brightcove.com/6380396819112/us-east-1/734546207001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiczFpM3ZpLmVncmVzcy50N2M3emwiLCJhY2NvdW50X2lkIjoiNzM0NTQ2MjA3MDAxIiwiZWhuIjoiZmFzdGx5LmxpdmUuYnJpZ2h0Y292ZS5jb20iLCJpc3MiOiJibGl2ZS1wbGF5YmFjay1zb3VyY2UtYXBpIiwic3ViIjoicGF0aG1hcHRva2VuIiwiYXVkIjpbIjczNDU0NjIwNzAwMSJdLCJqdGkiOiI2MzgwMzk2ODE5MTEyIn0.GDYp4IWtzwPkupEWeeOavnioVknO-Ev3UGlHvM1rE6I/playlist-hls.m3u8",
     "desc": "CBN News, Christian Broadcasting Network news coverage. Showed a talk show, not a news broadcast, when tested.",
@@ -2403,7 +3398,7 @@
   },
   {
     "name": "News of the World USA",
-    "number": 911,
+    "number": 1011,
     "group": "Probably bad (off air or not working)",
     "url": "https://live.nowtelly.com/now_usa/live_usa/playlist.m3u8",
     "desc": "News of the World USA, news channel. (Details not confirmed.) Showed a logo slate when tested.",
@@ -2411,19 +3406,10 @@
   },
   {
     "name": "NFL Network",
-    "number": 912,
+    "number": 1012,
     "group": "Probably bad (off air or not working)",
     "url": "https://ac-009.live.p7s1video.net/e0e064c8/t_004/ran-nflnetwork-de-hd/cenc-default.mpd",
     "desc": "NFL Network, American football, from a German broadcaster host. Encrypted (DRM): will not play in a browser.",
-    "off": true,
-    "risk": "high"
-  },
-  {
-    "name": "Tennis Channel",
-    "number": 913,
-    "group": "Probably bad (off air or not working)",
-    "url": "https://ac-009.live.p7s1video.net/e335a8ac/t_009/tennis-channel-hd/cenc-default.mpd",
-    "desc": "Tennis Channel, tennis matches and shows. Encrypted (DRM): will not play in a browser.",
     "off": true,
     "risk": "high"
   }
