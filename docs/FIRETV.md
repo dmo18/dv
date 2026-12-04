@@ -18,7 +18,8 @@ The page shows "TV RevN · App 1.x" next to the educational note, so you can see
 ## Remote control
 | Button | Does |
 |---|---|
-| Up, Down | next or previous channel (skips off-air channels while Skip off air is lit; in the guide: move through the list) |
+| Up, Down | next or previous channel inside what you are browsing (the bar shows it, for example Music or Miami; off-air channels are skipped while Hide off air is lit). In the guide: move through the list |
+| Left, Right in the guide | Left goes to the browse list (type, country, US city), Right goes back to the channels; Right on a channel stars it as a favorite |
 | Left, Right | move along the bottom buttons (in the guide: switch All / On air) |
 | Select | press the lit button or channel (when the overlay is hidden, the first press only shows it) |
 | Menu | open or close the guide |
