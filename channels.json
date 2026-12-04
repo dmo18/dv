@@ -216,7 +216,7 @@
     "country": "United States",
     "category": "News",
     "url": "https://d4bq78o8d5tf5.cloudfront.net/ABC_2020.m3u8",
-    "desc": "ABC 20/20, a news channel from United States, in English.",
+    "desc": "ABC's 20/20 around the clock: true-crime and investigative news magazine episodes.",
     "off": false
   },
   {
@@ -226,7 +226,7 @@
     "country": "United States",
     "category": "News",
     "url": "https://amg01438-amg01438c28-vizio-us-10893.playouts.now.amagi.tv/playlist.m3u8",
-    "desc": "ABC 25 News Central Texas, a news channel from United States, in English.",
+    "desc": "KXXV ABC 25, local news and weather for Waco and Central Texas.",
     "off": false
   },
   {
@@ -236,7 +236,7 @@
     "country": "United States",
     "category": "News",
     "url": "https://abcnews-livestreams.akamaized.net/out/v1/6a597119dbd5428a82dc11a2f514a1a2/abcn-live-10-cmaf-manifest/abcn-live-10-index.m3u8",
-    "desc": "ABC News Live 10, a news channel from United States, in English.",
+    "desc": "ABC News extra live feed 10, used for events and overflow coverage.",
     "off": false
   },
   {
@@ -246,7 +246,7 @@
     "country": "United States",
     "category": "News",
     "url": "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8",
-    "desc": "CBS News 24/7, a news channel from United States, in English.",
+    "desc": "CBS News 24/7, the network's free streaming news channel (a second source for CBS News).",
     "off": false
   },
   {
@@ -256,7 +256,7 @@
     "country": "United States",
     "category": "News",
     "url": "https://2-fss-2.streamhoster.com/pl_120/206858-4404556-1/playlist.m3u8",
-    "desc": "KPVM Newsmax 2, a news channel from United States, in English.",
+    "desc": "Newsmax 2, conservative US news and talk, carried by KPVM in Pahrump, Nevada.",
     "off": false
   },
   {
@@ -266,7 +266,7 @@
     "country": "United States",
     "category": "News",
     "url": "https://dn7vkzd5khpp3.cloudfront.net/master.m3u8",
-    "desc": "NBCLX, a news channel from United States, in English.",
+    "desc": "NBCLX (LX News), NBC's news channel for younger viewers: longer local stories from around the US.",
     "off": false
   },
   {
@@ -276,7 +276,7 @@
     "country": "United States",
     "category": "News",
     "url": "https://547f72e6652371c3.mediapackage.us-east-1.amazonaws.com/out/v1/e3e6e29095844c4ba7d887f01e44a5ef/index.m3u8",
-    "desc": "Newsy, a news channel from United States, in English.",
+    "desc": "Newsy, now Scripps News: straight US national news, headlines and explainers.",
     "off": false
   },
   {
@@ -286,7 +286,7 @@
     "country": "United States",
     "category": "News",
     "url": "https://a-cdn.herringnetwork.com/affiliate/oane/playlist.m3u8",
-    "desc": "OAN Plus, a news channel from United States, in English.",
+    "desc": "OAN Plus, the free streaming feed of One America News: conservative US news and opinion.",
     "off": false
   },
   {
@@ -296,7 +296,7 @@
     "country": "United States",
     "category": "News",
     "url": "https://2-fss-2.streamhoster.com/pl_118/206858-4404458-1/playlist.m3u8",
-    "desc": "OAN Plus KPVM-LD, a news channel from United States, in English.",
+    "desc": "OAN Plus as carried by KPVM in Pahrump, Nevada: conservative US news and opinion.",
     "off": false
   },
   {
@@ -306,7 +306,7 @@
     "country": "United States",
     "category": "News",
     "url": "https://content.uplynk.com/channel/33c48f602cfd4474b957eb4ad999caf8.m3u8",
-    "desc": "Top Stories by Newsy, a news channel from United States, in English.",
+    "desc": "Top Stories by Newsy: a loop of the day's main US and world news stories.",
     "off": false
   },
   {
@@ -386,7 +386,7 @@
     "country": "United States",
     "category": "Business and finance",
     "url": "https://mumbai-edge.smartplaytv.in/Bloomberg/index.m3u8",
-    "desc": "Bloomberg TV US, a business and finance channel from United States, in English.",
+    "desc": "Bloomberg Television US: live markets, business and finance news.",
     "off": false
   },
   {
@@ -396,7 +396,7 @@
     "country": "United States",
     "category": "Business and finance",
     "url": "https://d3bqd6nz14unwy.cloudfront.net/scheduler/scheduleMaster/468.m3u8",
-    "desc": "My Money, a business and finance channel from United States, in English.",
+    "desc": "My Money: personal finance and business advice shows.",
     "off": false
   },
   {
@@ -538,7 +538,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco.m3u8",
-    "desc": "ACL Cornhole TV, a sports channel from United States, in English.",
+    "desc": "American Cornhole League: cornhole tournaments and matches.",
     "off": false
   },
   {
@@ -548,7 +548,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://wurltripleb.global.transmit.live/hls/6a5fb045d8950f7f33594d53/v1/eleven_bowlingtv_1/vizio_us/latest/main/hls/bowl.m3u8",
-    "desc": "Bowling TV, a sports channel from United States, in English.",
+    "desc": "Bowling TV: ten-pin bowling tournaments and classic matches.",
     "off": false
   },
   {
@@ -558,7 +558,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://a-cdn.klowdtv.com/live3/cowboy_720p/playlist.m3u8",
-    "desc": "Cowboy+ Sports, a sports channel from United States, in English.",
+    "desc": "Cowboy+ Sports: rodeo, bull riding and other western sports.",
     "off": false
   },
   {
@@ -568,7 +568,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://a-cdn.klowdtv.com/live2/echosports_720p/playlist.m3u8",
-    "desc": "EchoSports, a sports channel from United States, in English.",
+    "desc": "EchoSports: outdoor and niche sports events and shows.",
     "off": false
   },
   {
@@ -578,7 +578,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://amg02278-amg02278c1-flosports-worldwide-7592.playouts.now.amagi.tv/playlist.m3u8",
-    "desc": "FloRacing, a sports channel from United States, in English.",
+    "desc": "FloRacing 24/7: dirt track, sprint car and stock car racing.",
     "off": false
   },
   {
@@ -588,7 +588,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://1593604785.rsc.cdn77.org/FTF/FTF_SCTE.m3u8",
-    "desc": "FTF Sports, a sports channel from United States, in English.",
+    "desc": "FTF (For The Fans) Sports: live and replayed combat sports, college and niche sports.",
     "off": false
   },
   {
@@ -598,7 +598,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://wurlfubo.global.transmit.live/hls/67eb094ee3ed1615e41629ae/v1/fubotv_fubo_sports_network_1/vizio_us/latest/main/hls/playlist.m3u8",
-    "desc": "Fubo Sports Network, a sports channel from United States, in English.",
+    "desc": "Fubo Sports Network: free sports channel with live events, talk shows and replays.",
     "off": false
   },
   {
@@ -608,7 +608,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://d2icntm6fhxrry.cloudfront.net/master.m3u8",
-    "desc": "GolfPass, a sports channel from United States, in English.",
+    "desc": "GolfPass: golf lessons, travel shows and classic tournament coverage from NBC's golf service.",
     "off": false
   },
   {
@@ -618,7 +618,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://d3ialx0k0mla2a.cloudfront.net/Roku_Sports_Channel.m3u8",
-    "desc": "Roku Sports Channel, a sports channel from United States, in English.",
+    "desc": "Roku Sports Channel: free sports talk, highlights and some live events.",
     "off": false
   },
   {
@@ -628,7 +628,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://vizioaaaa-sportsgrid-vizio-ugub0.amagi.tv/playlist/vizioAAAA-sportsgrid-vizio/playlist.m3u8",
-    "desc": "SportsGrid, a sports channel from United States, in English.",
+    "desc": "SportsGrid: live sports betting talk, odds and fantasy sports news.",
     "off": false
   },
   {
@@ -638,7 +638,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://wurl120sports.global.transmit.live/hls/6865b0ce3b41686108809e5a/v1/stadium_gracenote/vizio_us/latest/main/hls/playlist.m3u8",
-    "desc": "Stadium, a sports channel from United States, in English.",
+    "desc": "Stadium: US sports network with college games, highlights and studio shows.",
     "off": false
   },
   {
@@ -648,7 +648,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://dr4jwhk0sty71.cloudfront.net/scheduler/scheduleMaster/444.m3u8",
-    "desc": "Surfing+, a sports channel from United States, in English.",
+    "desc": "Surfing+: surf competitions, films and ocean sports.",
     "off": false
   },
   {
@@ -658,7 +658,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://dpltey7dr5q2g.cloudfront.net/TNA_Wrestling.m3u8",
-    "desc": "TNA Wrestling, a sports channel from United States, in English.",
+    "desc": "TNA Wrestling: pro wrestling shows and classic matches around the clock.",
     "off": false
   },
   {
@@ -668,7 +668,7 @@
     "country": "United States",
     "category": "Sports",
     "url": "https://d7vulbd7rxo7j.cloudfront.net/Yahoo_Sports_Network.m3u8",
-    "desc": "Yahoo! Sports Network, a sports channel from United States, in English.",
+    "desc": "Yahoo Sports Network: sports talk, news and highlights.",
     "off": false
   },
   {
@@ -748,7 +748,7 @@
     "country": "United States",
     "category": "Outdoors and lifestyle",
     "url": "https://main.duckhunting.playout.vju.tv/duckhuntingtv/main.m3u8",
-    "desc": "Duck Hunting TV, a sports channel from United States, in English.",
+    "desc": "Duck Hunting TV: waterfowl hunting shows.",
     "off": false
   },
   {
@@ -828,7 +828,7 @@
     "country": "United States",
     "category": "Entertainment",
     "url": "https://d190au8yjmla79.cloudfront.net/playlist.m3u8",
-    "desc": "Hunter x Hunter, a sports channel from United States, in English.",
+    "desc": "Hunter x Hunter: the Japanese anime series, back to back episodes.",
     "off": false
   },
   {
@@ -838,7 +838,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://2-fss-1.streamhoster.com/pl_122/206858-4412960-1/playlist.m3u8",
-    "desc": "ACE Country Radio KPVM-LD, a music channel from United States, in English.",
+    "desc": "ACE Country Radio as carried by KPVM in Pahrump, Nevada: country music.",
     "off": false
   },
   {
@@ -848,7 +848,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://tvsen3.aynaott.com/P2fJzfsg/index.m3u8",
-    "desc": "AXS TV, a music channel from United States, in English.",
+    "desc": "AXS TV: concerts, music documentaries and rock interviews.",
     "off": false
   },
   {
@@ -858,7 +858,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://d2zmd59prfyzho.cloudfront.net/Billboard_TV.m3u8",
-    "desc": "Billboard TV, a music channel from United States, in English.",
+    "desc": "Billboard TV: chart countdowns and hit music videos.",
     "off": false
   },
   {
@@ -868,7 +868,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://cdn3.wowza.com/5/UWpORHhLSEs5SkJs/costamesa/G0075_002/playlist.m3u8",
-    "desc": "CMTV, a music channel from United States, in English.",
+    "desc": "CMTV: music video channel.",
     "off": false
   },
   {
@@ -878,7 +878,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://d2y0xw9ugf4if7.cloudfront.net/scheduler/scheduleMaster/417.m3u8",
-    "desc": "Feva Music, a music channel from United States, in English.",
+    "desc": "Feva Music: Afrobeats, hip hop and R&B music videos.",
     "off": false
   },
   {
@@ -888,7 +888,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://d18fcxaqfnwjhj.cloudfront.net/CDN_Ingest/MCN6_MUSIC.smil/Playlist.m3u8",
-    "desc": "MCN6 Music Channel, a music channel from United States, in English.",
+    "desc": "MCN6 Music Channel: community music video channel from the Twin Cities, Minnesota.",
     "off": false
   },
   {
@@ -898,7 +898,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB17000088V&channel_id=newid_086&tp=samsung_tvplus",
-    "desc": "NEW K-POP, a music channel from United States, in English.",
+    "desc": "NEW K-POP: Korean pop music videos and performances.",
     "off": false
   },
   {
@@ -908,7 +908,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://d39g1vxj2ef6in.cloudfront.net/v1/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/54947915-6504-4548-aaef-eabd451f8607/1.m3u8",
-    "desc": "Stingray Greatest Holiday Hits, a music channel from United States, in English.",
+    "desc": "Stingray Greatest Holiday Hits: Christmas and holiday songs with on-screen artwork.",
     "off": false
   },
   {
@@ -918,7 +918,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://bozztv.com/uni10rtmp/ssstv1-cdn/smil:ssstv1web.smil/playlist.m3u8",
-    "desc": "SUMtv English, a music channel from United States, in English.",
+    "desc": "SUMtv English: Christian music and inspirational programs (Seventh-day Adventist).",
     "off": false
   },
   {
@@ -928,7 +928,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://aegis-cloudfront-1.tubi.video/94121431-038e-4a12-9634-3978765cde03/playlist.m3u8",
-    "desc": "The Breakfast Club on iHeartRadio, a music channel from United States, in English.",
+    "desc": "The Breakfast Club: the hip hop morning radio show from iHeartRadio, on video.",
     "off": false
   },
   {
@@ -938,7 +938,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://amg00600-amg00600c1-thecountrynetwork-us-5497.playouts.now.amagi.tv/playlist.m3u8",
-    "desc": "The Country Network, a music channel from United States, in English.",
+    "desc": "The Country Network: country music videos.",
     "off": false
   },
   {
@@ -948,7 +948,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://amg01131-tracetv-amg01131c5-stirr-us-4389.playouts.now.amagi.tv/playlist.m3u8",
-    "desc": "TRACE UK, a music channel from United States, in English.",
+    "desc": "Trace UK: hip hop, R&B and Afrobeats music videos (feed listed under the US).",
     "off": false
   },
   {
@@ -958,7 +958,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://dtpafgv4jlncv.cloudfront.net/mt/rsu/v1/channel/AZlegsFKILvcvwCBYqT4vQ-V2/index.m3u8",
-    "desc": "Vevo Country Rewind, a music channel from United States, in English.",
+    "desc": "Vevo Country Rewind: classic country music videos.",
     "off": false
   },
   {
@@ -968,7 +968,7 @@
     "country": "United States",
     "category": "Music",
     "url": "https://amg00056-amg00056c6-rakuten-uk-3235.playouts.now.amagi.tv/playlist.m3u8",
-    "desc": "Vevo Pop, a music channel from United States, in English.",
+    "desc": "Vevo Pop: current pop music videos.",
     "off": false
   },
   {
@@ -1128,7 +1128,7 @@
     "city": "Bay Area",
     "network": "Independent",
     "url": "https://kqeddt2.lls.pbs.org/kqeddt2-hls.m3u8",
-    "desc": "KQED-DT2 San Francisco: local channel for Bay Area (independent or civic station).",
+    "desc": "KQED Plus, the second channel of San Francisco's PBS station: documentaries and British shows.",
     "off": false
   },
   {
@@ -1139,7 +1139,7 @@
     "city": "Bay Area",
     "network": "Independent",
     "url": "https://cdn3.wowza.com/5/ZFdxUW9BQWt2UWRL/sanfrancisco/G0051_050/playlist.m3u8",
-    "desc": "SFGovTV2: local channel for Bay Area (independent or civic station).",
+    "desc": "SFGovTV2: San Francisco city government meetings and civic programs.",
     "off": false
   },
   {
@@ -1161,7 +1161,7 @@
     "city": "Biloxi",
     "network": "Fox",
     "url": "https://townnews.g-mana.live/media/c8c354e0-672f-4368-a17d-a862ee98af4a/main.m3u8",
-    "desc": "Fox 25 Biloxi (WXXV): local channel for Biloxi (Fox).",
+    "desc": "WXXV Fox 25, Biloxi and Gulfport, Mississippi: local news and weather.",
     "off": false
   },
   {
@@ -1216,7 +1216,7 @@
     "city": "Cape Girardeau",
     "network": "Fox",
     "url": "https://live.field59.com/kbsi/kbsi1/playlist.m3u8",
-    "desc": "Fox 23 Cape Girardeau (KBSI): local channel for Cape Girardeau (Fox).",
+    "desc": "KBSI Fox 23, Cape Girardeau, Missouri: local news and Fox shows.",
     "off": false
   },
   {
@@ -1238,7 +1238,7 @@
     "city": "Chattanooga",
     "network": "CBS",
     "url": "https://townnews.g-mana.live/media/a54a6409-5e91-46f0-9fee-06904c1fd094/main.m3u8",
-    "desc": "CBS 12 Chattanooga (WDEF): local channel for Chattanooga (CBS).",
+    "desc": "WDEF News 12, the CBS station in Chattanooga, Tennessee: local news and weather.",
     "off": false
   },
   {
@@ -1337,7 +1337,7 @@
     "city": "Columbus, MS",
     "network": "CBS",
     "url": "https://townnews.g-mana.live/media/4efc62fa-ad0b-445c-a839-4d1e7636988e/main.m3u8",
-    "desc": "CBS 4 Columbus MS (WCBI): local channel for Columbus, MS (CBS).",
+    "desc": "WCBI, the CBS station in Columbus, Mississippi: local news and weather.",
     "off": false
   },
   {
@@ -1370,7 +1370,7 @@
     "city": "Dallas",
     "network": "Fox",
     "url": "https://amg00488-foxdigital-fox4dallaskdfw-vizious-g5zvc.amagi.tv/playlist/amg00488-foxdigital-fox4dallaskdfw-vizious/playlist.m3u8",
-    "desc": "Fox 4 Dallas Fort Worth (KDFW): local channel for Dallas (Fox).",
+    "desc": "KDFW Fox 4, Dallas and Fort Worth: local news and weather.",
     "off": false
   },
   {
@@ -1418,14 +1418,14 @@
     "off": false
   },
   {
-    "name": "Fox 2 Detroit (WJBK) (2)",
+    "name": "Fox 2 Detroit (WJBK) backup",
     "number": 267,
     "group": "US local stations",
     "country": "United States",
     "city": "Detroit",
     "network": "Fox",
     "url": "https://amg00488-foxdigital-fox2detroitwjbk-vizious-v1gln.amagi.tv/playlist/amg00488-foxdigital-fox2detroitwjbk-vizious/playlist.m3u8",
-    "desc": "Fox 2 Detroit (WJBK) (2): local channel for Detroit (Fox).",
+    "desc": "Second source for WJBK Fox 2 Detroit: local news and weather.",
     "off": false
   },
   {
@@ -1458,7 +1458,7 @@
     "city": "Fort Pierce",
     "network": "Independent",
     "url": "https://edge-f.swagit.com/live/fortpiercefl/live-1-a/playlist.m3u8",
-    "desc": "City of Fort Pierce: local channel for Fort Pierce (independent or civic station).",
+    "desc": "City of Fort Pierce, Florida: city commission meetings and local information.",
     "off": false
   },
   {
@@ -1491,7 +1491,7 @@
     "city": "Green Bay",
     "network": "NBC",
     "url": "https://content.uplynk.com/channel/1fbfb28ae5044f619f75ae0adb011989.m3u8",
-    "desc": "NBC 26 Green Bay (WGBA): local channel for Green Bay (NBC).",
+    "desc": "WGBA NBC 26, Green Bay, Wisconsin: local news and weather.",
     "off": false
   },
   {
@@ -1502,7 +1502,7 @@
     "city": "Greenville, SC",
     "network": "Independent",
     "url": "https://content.uplynk.com/channel/1f93c13275024afb9e0ead299624073d.m3u8",
-    "desc": "WGGS-DT2 Greenville: local channel for Greenville, SC (independent or civic station).",
+    "desc": "WGGS second channel, Greenville, South Carolina: independent Christian and family station.",
     "off": false
   },
   {
@@ -1594,14 +1594,14 @@
     "off": false
   },
   {
-    "name": "ABC 13 Las Vegas (KTNV) (2)",
+    "name": "ABC 13 Las Vegas (KTNV) backup",
     "number": 336,
     "group": "US local stations",
     "country": "United States",
     "city": "Las Vegas",
     "network": "ABC",
     "url": "https://amg01438-amg01438c18-vizio-us-10901.playouts.now.amagi.tv/playlist.m3u8",
-    "desc": "ABC 13 Las Vegas (KTNV) (2): local channel for Las Vegas (ABC).",
+    "desc": "Second source for KTNV ABC 13 Las Vegas: local news and weather.",
     "off": false
   },
   {
@@ -1612,7 +1612,7 @@
     "city": "Lexington, KY",
     "network": "ABC",
     "url": "https://townnews.g-mana.live/media/14d1fd2c-0548-4803-80ad-6657831a7981/main.m3u8",
-    "desc": "ABC 36 Lexington (WTVQ): local channel for Lexington, KY (ABC).",
+    "desc": "WTVQ ABC 36, Lexington, Kentucky: local news and weather.",
     "off": false
   },
   {
@@ -1656,7 +1656,7 @@
     "city": "Macon",
     "network": "NBC",
     "url": "https://townnews.g-mana.live/media/e6909128-cd42-4690-8340-4b8a49455666/main.m3u8",
-    "desc": "NBC 41 Macon (WMGT): local channel for Macon (NBC).",
+    "desc": "WMGT 41NBC, Macon, Georgia: local news and weather.",
     "off": false
   },
   {
@@ -1667,7 +1667,7 @@
     "city": "Marina, CA",
     "network": "Independent",
     "url": "https://dlttx48mxf9m3.cloudfront.net/vod_clients/amp/live/ch4/video.m3u8",
-    "desc": "The City of Marina: local channel for Marina, CA (independent or civic station).",
+    "desc": "City of Marina, California: city council meetings and local information.",
     "off": false
   },
   {
@@ -1810,7 +1810,7 @@
     "city": "Oklahoma City",
     "network": "CBS",
     "url": "https://fuel-streaming-prod01.fuelmedia.io/v1/sem/e48409e7-672d-42f2-b5e0-ebb6744b0425.m3u8",
-    "desc": "CBS 9 Oklahoma City (KWTV): local channel for Oklahoma City (CBS).",
+    "desc": "KWTV News 9, the CBS station in Oklahoma City: local news and weather.",
     "off": false
   },
   {
@@ -1847,14 +1847,14 @@
     "off": false
   },
   {
-    "name": "KPVM-LD 25.1 Palm Springs",
+    "name": "KPVM-LD 25.1 Pahrump",
     "number": 410,
     "group": "US local stations",
     "country": "United States",
-    "city": "Palm Springs",
+    "city": "Pahrump, NV",
     "network": "Independent",
     "url": "https://2-fss-1.streamhoster.com/pl_122/206858-4405346-1/playlist.m3u8",
-    "desc": "KPVM-LD 25.1 Palm Springs: local channel for Palm Springs (independent or civic station).",
+    "desc": "KPVM 25, an independent local station from Pahrump, Nevada: local news and community programs.",
     "off": false
   },
   {
@@ -1909,7 +1909,7 @@
     "city": "Phoenix",
     "network": "ABC",
     "url": "https://amg01438-amg01438c7-vizio-us-10930.playouts.now.amagi.tv/playlist.m3u8",
-    "desc": "ABC 15 Phoenix (KNXV) backup: local channel for Phoenix (ABC).",
+    "desc": "Second source for KNXV ABC 15 Phoenix: local news and weather.",
     "off": false
   },
   {
@@ -1942,7 +1942,7 @@
     "city": "Pompano Beach",
     "network": "Independent",
     "url": "https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/pompano/G0765_005/playlist.m3u8",
-    "desc": "City of Pompano Beach: local channel for Pompano Beach (independent or civic station).",
+    "desc": "City of Pompano Beach, Florida: commission meetings and local information.",
     "off": false
   },
   {
@@ -2019,7 +2019,7 @@
     "city": "Scottsdale",
     "network": "Independent",
     "url": "https://cdn3.wowza.com/5/RXJNMFI3VlVkOEFP/scottsdale/G0040_007/chunklist.m3u8",
-    "desc": "Scottsdale Channel 11: local channel for Scottsdale (independent or civic station).",
+    "desc": "Scottsdale Channel 11: city council meetings and civic programs for Scottsdale, Arizona.",
     "off": false
   },
   {
@@ -2133,14 +2133,14 @@
     "off": false
   },
   {
-    "name": "Fox 5 Washington (WTTG) (2)",
+    "name": "Fox 5 Washington (WTTG) backup",
     "number": 502,
     "group": "US local stations",
     "country": "United States",
     "city": "Washington",
     "network": "Fox",
     "url": "https://amg00488-foxdigital-fox5dcwttg-vizious-c0eh0.amagi.tv/playlist/amg00488-foxdigital-fox5dcwttg-vizious/playlist.m3u8",
-    "desc": "Fox 5 Washington (WTTG) (2): local channel for Washington (Fox).",
+    "desc": "Second source for WTTG Fox 5 Washington: local news and weather.",
     "off": false
   },
   {
@@ -2151,7 +2151,7 @@
     "city": "Washington",
     "network": "Independent",
     "url": "https://video.oct.dc.gov/out/u/97_12.m3u8",
-    "desc": "DC Council Hearing Room 120: local channel for Washington (independent or civic station).",
+    "desc": "Council of the District of Columbia: live and replayed hearings from room 120.",
     "off": false
   },
   {
@@ -2162,7 +2162,7 @@
     "city": "West Hollywood",
     "network": "Independent",
     "url": "https://cdn3.wowza.com/5/M0lyamVmM2JWcjhQ/weho/G0161_004/playlist.m3u8",
-    "desc": "WeHoTV: local channel for West Hollywood (independent or civic station).",
+    "desc": "WeHoTV: West Hollywood city meetings, arts and community programs.",
     "off": false
   },
   {
@@ -2679,7 +2679,7 @@
     "country": "Iran and Persian",
     "category": "Movies and series",
     "url": "https://live.presstv.co.uk/hls/ifilmen.m3u8",
-    "desc": "iFilm English, a movies channel from Iran, in English.",
+    "desc": "iFilm English: Iranian films and TV series dubbed or subtitled in English (state broadcaster IRIB).",
     "off": false
   },
   {
@@ -2850,7 +2850,7 @@
     "country": "United Kingdom",
     "category": "News",
     "url": "https://mumbai-edge.smartplaytv.in/BBCNews/index.m3u8",
-    "desc": "BBC News South Asia, a news channel from United Kingdom, in English.",
+    "desc": "BBC News, South Asia feed: international news with a regional focus.",
     "off": false
   },
   {
@@ -2860,7 +2860,7 @@
     "country": "United Kingdom",
     "category": "News",
     "url": "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8",
-    "desc": "BBC News UK HD, a news channel from United Kingdom, in English.",
+    "desc": "BBC News, the UK feed in HD: British and world news around the clock.",
     "off": false
   },
   {
@@ -2870,7 +2870,7 @@
     "country": "United Kingdom",
     "category": "News",
     "url": "https://ukintl.dunyanews.tv/liveuk/ngrp:dunyalive_all/playlist.m3u8",
-    "desc": "Dunya News UK, a news channel from United Kingdom, in English, Urdu.",
+    "desc": "Dunya News UK: Pakistani news in Urdu for viewers in Britain.",
     "off": false
   },
   {
@@ -2890,7 +2890,7 @@
     "country": "United Kingdom",
     "category": "Business and finance",
     "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cnbc_europe/live.livx/playlist.m3u8",
-    "desc": "CNBC Europe, a business and finance channel from United Kingdom, in English.",
+    "desc": "CNBC Europe: European markets and business news.",
     "off": false
   },
   {
@@ -2900,7 +2900,7 @@
     "country": "United Kingdom",
     "category": "Entertainment",
     "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/channel_4/live.livx/playlist.m3u8",
-    "desc": "Channel 4, a local and community tv channel from United Kingdom, in English.",
+    "desc": "Channel 4: the British public broadcaster's main channel, with dramas, documentaries and entertainment.",
     "off": false
   },
   {
@@ -2910,7 +2910,7 @@
     "country": "United Kingdom",
     "category": "Entertainment",
     "url": "https://stream8.cinerama.uz/1442/tracks-v1a1/mono.m3u8",
-    "desc": "English Club TV, a music channel from United Kingdom, in English.",
+    "desc": "English Club TV: programs for learning English at every level.",
     "off": false
   },
   {
@@ -2920,7 +2920,7 @@
     "country": "United Kingdom",
     "category": "Music",
     "url": "https://a-cdn.klowdtv.com/live3/clubbingtv_720p/playlist.m3u8",
-    "desc": "Clubbing TV UK, a music channel from United Kingdom, in English.",
+    "desc": "Clubbing TV: electronic dance music, DJ sets and festival coverage.",
     "off": false
   },
   {
@@ -2930,7 +2930,7 @@
     "country": "United Kingdom",
     "category": "Music",
     "url": "https://amg01076-amg01076c1-samsung-gb-6682.playouts.now.amagi.tv/playlist.m3u8",
-    "desc": "Now 70s, a music channel from United Kingdom, in English.",
+    "desc": "Now 70s: music videos and hits from the 1970s.",
     "off": false
   },
   {
@@ -2940,7 +2940,7 @@
     "country": "United Kingdom",
     "category": "Music",
     "url": "https://lightning-now80s-rakuten.amagi.tv/playlist.m3u8",
-    "desc": "Now 80s, a music channel from United Kingdom, in English.",
+    "desc": "Now 80s: music videos and hits from the 1980s.",
     "off": false
   },
   {
@@ -2950,7 +2950,7 @@
     "country": "United Kingdom",
     "category": "Music",
     "url": "https://lightning-now90s-rakuten.amagi.tv/playlist.m3u8",
-    "desc": "NOW Rock, a music channel from United Kingdom, in English.",
+    "desc": "NOW Rock: rock music videos, classic and current.",
     "off": false
   },
   {
@@ -2960,7 +2960,7 @@
     "country": "United Kingdom",
     "category": "Music",
     "url": "https://d2l4tng0wskzvn.cloudfront.net/Trace_GB.m3u8",
-    "desc": "Trace UK, a music channel from United Kingdom, in English.",
+    "desc": "Trace UK: hip hop, R&B and Afrobeats music videos.",
     "off": false
   },
   {
@@ -2970,7 +2970,7 @@
     "country": "United Kingdom",
     "category": "Music",
     "url": "https://d38e11bvtr8xdq.cloudfront.net/Vevo70sand80s_GB.m3u8",
-    "desc": "Vevo '70s & '80s, a music channel from United Kingdom, in English.",
+    "desc": "Vevo 70s and 80s: music videos from those two decades.",
     "off": false
   },
   {
@@ -2980,7 +2980,7 @@
     "country": "United Kingdom",
     "category": "Music",
     "url": "https://d1cj21il6keqa2.cloudfront.net/playlist.m3u8",
-    "desc": "Vevo '90s & '00s, a music channel from United Kingdom, in English.",
+    "desc": "Vevo 90s and 00s: music videos from those two decades.",
     "off": false
   },
   {
@@ -2990,7 +2990,7 @@
     "country": "United Kingdom",
     "category": "Music",
     "url": "https://d7i20u8nlyf1b.cloudfront.net/VevoHipHopRB_GB.m3u8",
-    "desc": "Vevo Hip Hop & R&B, a music channel from United Kingdom, in English.",
+    "desc": "Vevo Hip Hop and R&B: current and classic hip hop and R&B videos.",
     "off": false
   },
   {
@@ -3000,7 +3000,7 @@
     "country": "United Kingdom",
     "category": "Music",
     "url": "https://amg00056-amg00056c26-rakuten-uk-3236.playouts.now.amagi.tv/playlist.m3u8",
-    "desc": "Vevo Hip-Hop & R&B, a music channel from United Kingdom, in English.",
+    "desc": "Vevo Hip-Hop and R&B: a second feed of hip hop and R&B videos.",
     "off": false
   },
   {
@@ -3010,7 +3010,7 @@
     "country": "United Kingdom",
     "category": "Music",
     "url": "https://d2n3779oy6efpi.cloudfront.net/playlist.m3u8",
-    "desc": "Vevo Pop UK, a music channel from United Kingdom, in English.",
+    "desc": "Vevo Pop UK: current pop music videos.",
     "off": false
   },
   {
@@ -3020,7 +3020,7 @@
     "country": "United Kingdom",
     "category": "Kids",
     "url": "https://amg01753-narrativeentert-tinypop-samsunguk-hvvb7.amagi.tv/playlist/amg01753-narrativeentert-tinypop-samsunguk/playlist.m3u8",
-    "desc": "Tiny Pop, a music channel from United Kingdom, in English.",
+    "desc": "Tiny Pop: British cartoon channel for young children.",
     "off": false
   },
   {
@@ -3030,7 +3030,7 @@
     "country": "United Kingdom",
     "category": "Lifestyle and travel",
     "url": "https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8",
-    "desc": "Horse & Country TV, a music channel from United Kingdom, in English.",
+    "desc": "Horse & Country TV: equestrian sport, horse care and country life.",
     "off": false
   },
   {
@@ -3101,7 +3101,7 @@
     "country": "France",
     "category": "News",
     "url": "https://amg00106-amg00106c1-rakuten-uk-4654.playouts.now.amagi.tv/playlist/amg00106-france24fast-france24-rakutenuk/playlist.m3u8",
-    "desc": "France 24 FAST English, a news channel from France, in English.",
+    "desc": "France 24 in English, the free streaming version: international news from Paris.",
     "off": false
   },
   {
@@ -3111,7 +3111,7 @@
     "country": "Switzerland",
     "category": "News",
     "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/srf_info/live.livx/playlist.m3u8",
-    "desc": "SRF info, a news channel from Switzerland, in German, English.",
+    "desc": "SRF info: Swiss public news and information channel, in German.",
     "off": false
   },
   {
@@ -3121,7 +3121,7 @@
     "country": "Denmark",
     "category": "News",
     "url": "https://cdnapi.kaltura.com/p/2158211/sp/327418300/playManifest/entryId/1_24gfa7qq/protocol/https/format/applehttp/a.m3u8",
-    "desc": "TV from the Danish Parliament, a news channel from Denmark, in Danish, English.",
+    "desc": "Folketinget TV: live debates and committee meetings from the Danish Parliament, in Danish.",
     "off": false
   },
   {
@@ -3153,7 +3153,7 @@
     "country": "Vatican City",
     "category": "Religious",
     "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/vatican_media_europa/live.livx/playlist.m3u8",
-    "desc": "Vatican Media, a entertainment channel from Vatican City, in English, French.",
+    "desc": "Vatican Media: live papal events, masses and coverage from the Vatican.",
     "off": false
   },
   {
@@ -3253,7 +3253,7 @@
     "country": "Qatar",
     "category": "News",
     "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
-    "desc": "Al Jazeera English, a news channel from Qatar, in English.",
+    "desc": "Al Jazeera English: international news from Doha, Qatar (a second source).",
     "off": false
   },
   {
@@ -3263,7 +3263,7 @@
     "country": "Algeria",
     "category": "News",
     "url": "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8",
-    "desc": "AL24 News, a news channel from Algeria, in Arabic, English.",
+    "desc": "AL24 News: Algeria's international news channel.",
     "off": false
   },
   {
@@ -3273,7 +3273,7 @@
     "country": "Nigeria",
     "category": "News",
     "url": "https://tc1-atunwadigital.streamguys1.com/silverbird/silverbirdtv/playlist.m3u8",
-    "desc": "Silverbird News 24, a news channel from Nigeria, in English.",
+    "desc": "Silverbird News 24: Nigerian news channel from Lagos.",
     "off": false
   },
   {
@@ -3293,7 +3293,7 @@
     "country": "Türkiye",
     "category": "Entertainment",
     "url": "https://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8",
-    "desc": "FB TV, a entertainment channel from Türkiye, in English, Turkish.",
+    "desc": "FB TV: the club channel of Fenerbahce, the Istanbul football club, in Turkish.",
     "off": false
   },
   {
@@ -3303,7 +3303,7 @@
     "country": "Afghanistan",
     "category": "Entertainment",
     "url": "https://rta-tv.akamaized.net/live/SD/RTA-5/RTA/RTA-5.m3u8",
-    "desc": "RTA World, a entertainment channel from Afghanistan, in English.",
+    "desc": "RTA World: Afghanistan's national broadcaster for viewers abroad.",
     "off": false
   },
   {
@@ -3313,7 +3313,7 @@
     "country": "Morocco",
     "category": "Entertainment",
     "url": "https://136044159.r.cdnsun.net/storychannel.m3u8",
-    "desc": "StoryChannel TV, a entertainment channel from Morocco, in Arabic, asp.",
+    "desc": "StoryChannel TV: Moroccan channel of stories, series and entertainment.",
     "off": false
   },
   {
@@ -3323,7 +3323,7 @@
     "country": "Türkiye",
     "category": "Kids",
     "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8",
-    "desc": "Minika Go, a entertainment channel from Türkiye, in English, Turkish.",
+    "desc": "Minika Go: Turkish cartoon channel for children.",
     "off": false
   },
   {
@@ -3333,7 +3333,7 @@
     "country": "Lebanon",
     "category": "Religious",
     "url": "https://svs.itworkscdn.net/noursatenglive/noursateng.smil/playlist.m3u8",
-    "desc": "Noursat English, a entertainment channel from Lebanon, in English.",
+    "desc": "Noursat English (Tele Lumiere): Lebanese Christian channel in English.",
     "off": false
   },
   {
@@ -3434,7 +3434,7 @@
     "country": "Australia",
     "category": "News",
     "url": "https://amg02703-leadstory-leadstory-samsungau-rr75f.amagi.tv/playlist/amg02703-leadstory-leadstory-samsungau/playlist.m3u8",
-    "desc": "Breaking News by LeadStory, a news channel from Australia, in English.",
+    "desc": "Breaking News by LeadStory: short news clips from many publishers, Australian feed.",
     "off": false
   },
   {
@@ -3444,7 +3444,7 @@
     "country": "New Zealand",
     "category": "News",
     "url": "https://amg02703-leadstory-leadstory-samsungnz-vc7nn.amagi.tv/playlist/amg02703-leadstory-leadstory-samsungnz/playlist.m3u8",
-    "desc": "Breaking News by LeadStory, a news channel from New Zealand, in English.",
+    "desc": "Breaking News by LeadStory: short news clips from many publishers, New Zealand feed.",
     "off": false
   },
   {
@@ -3454,7 +3454,7 @@
     "country": "India",
     "category": "News",
     "url": "https://cdn.pishow.tv/ott/live/1413/master.m3u8",
-    "desc": "GoodNews TV, a news channel from India, in English.",
+    "desc": "GoodNews TV: Indian Christian channel with news and faith programs.",
     "off": false
   },
   {
@@ -3464,7 +3464,7 @@
     "country": "Papua New Guinea",
     "category": "News",
     "url": "https://205444.global.ssl.fastly.net/64ee8a084b935f9f8a6f8825/live_ab333a6093bc11eeb89fbd81423485b7/index.fmp4.m3u8",
-    "desc": "NBC TV, a news channel from Papua New Guinea, in English, hmo.",
+    "desc": "NBC TV: the National Broadcasting Corporation of Papua New Guinea, news and local programs.",
     "off": false
   },
   {
@@ -3474,7 +3474,7 @@
     "country": "Australia",
     "category": "News",
     "url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105299/skynews/live.m3u8",
-    "desc": "News24, a news channel from Australia, in English.",
+    "desc": "News24: news channel listed under Australia.",
     "off": false
   },
   {
@@ -3484,7 +3484,7 @@
     "country": "Hong Kong",
     "category": "News",
     "url": "https://amg01076-lightning-amg01076c5-rakuten-us-1788.playouts.now.amagi.tv/playlist/amg01076-lightning-newsworld-rakutenus/playlist.m3u8",
-    "desc": "NewsWorld, a news channel from Hong Kong, in English.",
+    "desc": "NewsWorld: international news channel listed under Hong Kong.",
     "off": false
   },
   {
@@ -3494,7 +3494,7 @@
     "country": "India",
     "category": "News",
     "url": "https://mumt01.tangotv.in/O5aw8Zn3NEWSX/index.m3u8",
-    "desc": "NewsX, a news channel from India, in English.",
+    "desc": "NewsX: Indian news channel in English.",
     "off": false
   },
   {
@@ -3504,7 +3504,7 @@
     "country": "India",
     "category": "News",
     "url": "https://samitaorigin.tangotv.in/NEWSXWORLD/SAMITAORIGIN/index.m3u8",
-    "desc": "NewsX World, a news channel from India, in English.",
+    "desc": "NewsX World: the international feed of India's NewsX.",
     "off": false
   },
   {

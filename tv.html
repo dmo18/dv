@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Red Macho Devil TV Rev32</title>
+<title>Red Macho Devil TV Rev33</title>
 <!--
   RED MACHO DEVIL TV (framework). Full-screen channel changer built on player.html.
+  Rev33 2026-12-04  The control bar always stays on one row on a TV or PC (it wrapped at some window widths): the Vol - and
+                    Vol + buttons are gone (use the slider, or the + and - keys) and the buttons tighten to fit. Phone: the bar
+                    is a tidy grid of three rows.
   Rev32 2026-12-04  New look and new guide. The guide is a side panel with a browse list on the left: All channels, Favorites,
                     then by type (News, Sports, Music, Local stations ...), by country and by US city. Left and Right move between
                     the browse list and the channels; Right on a channel stars it. Picking one shows only
@@ -165,14 +168,16 @@ body.app .volctl, body.app .noapp { display:none !important; }
 #osd .now { color:var(--good); font-weight:600; font-size:.88rem; margin-top:.3rem; }
 #osd .surf { color:var(--faint); font-size:.76rem; margin-top:.35rem; }
 
-#bar { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; max-width:100%; padding:.4rem .5rem; border-radius:1.15rem;
+#bar { display:flex; flex-wrap:nowrap; justify-content:center; align-items:center; max-width:100%; padding:.4rem .5rem; border-radius:1.15rem;
   background:var(--panel); border:1px solid var(--line); box-shadow:var(--hi),var(--lift); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
-#bar > * { margin:.18rem; }
-#bar .sep { width:1px; height:1.6rem; background:var(--line); margin:0 .35rem; }
-#bar .ch { min-width:3.6rem; text-align:center; font-weight:700; font-size:1.15rem; font-variant-numeric:tabular-nums; }
+#bar > * { margin:.18rem; flex:0 1 auto; min-width:0; }
+#bar .btn { padding:0 .7rem; overflow:hidden; text-overflow:ellipsis; }
+#volDown, #volUp { display:none !important; }
+#bar .sep { width:1px; height:1.6rem; background:var(--line); margin:0 .3rem; flex:none; }
+#bar .ch { flex:none; min-width:3.4rem; text-align:center; font-weight:700; font-size:1.15rem; font-variant-numeric:tabular-nums; }
 #bar .ch small { display:block; font-size:.6rem; font-weight:600; color:var(--faint); letter-spacing:.1em; }
 #scopeBtn { max-width:11rem; overflow:hidden; text-overflow:ellipsis; color:var(--gold); }
-#bar input[type=range] { width:5.5rem; accent-color:var(--accent); }
+#bar input[type=range] { width:5rem; flex:0 2 5rem; min-width:2.5rem; accent-color:var(--accent); }
 .foot { display:flex; justify-content:space-between; align-self:stretch; margin-top:.35rem; font-size:.66rem; color:var(--faint); }
 
 /* guide: filter rail on the left, channels on the right */
@@ -237,12 +242,15 @@ body.app .volctl, body.app .noapp { display:none !important; }
   #guide.pick #rail { display:block; }
   #guide.pick #list { display:none; }
   #q { width:4.6rem; }
-  #bar input[type=range] { width:3.6rem; }
-  #bar > * { margin:.14rem; }
-  #volDown, #volUp { display:none; }
+
   .btn { height:2.35rem; padding:0 .6rem; }
   .row .meta { display:none; }
   #bar .sep { display:none; }
+  #bar { display:grid; grid-template-columns:repeat(5,1fr); grid-gap:.35rem; width:100%; box-sizing:border-box; padding:.5rem; }
+  #bar > * { margin:0; min-width:0; }
+  #bar .btn { padding:0 .2rem; overflow:hidden; text-overflow:ellipsis; }
+  #bar .volctl { display:none; }
+  #scopeBtn { max-width:none; }
   #exportGuide { display:none; }
 }
 </style>
@@ -368,7 +376,7 @@ function showAt(ch, offset) {
 
 const $ = (id) => document.getElementById(id);
 const screen_ = $("screen"), osd = $("osd"), guide = $("guide"), list = $("list"), rail = $("rail");
-const VERSION = "Rev32";
+const VERSION = "Rev33";
 const PAGE = "tv.html";
 const APP = (navigator.userAgent.match(/RMTV\/([0-9.]+)/) || [])[1] || "";
 const KEY = "tv.lastName", CC_KEY = "tv.cc", SKIP_KEY = "tv.skipOff", FAV_KEY = "tv.favs", FILTER_KEY = "tv.filter";
@@ -718,7 +726,7 @@ function railFind(kind, value) {
 }
 function showScope() {
   const label = filterLabel();
-  $("scopeBtn").textContent = label; $("filterBtn").textContent = label + " ▾"; $("scopeTtl").textContent = search ? "Search" : label;
+  $("scopeBtn").textContent = filter.kind === "all" && window.innerWidth <= 720 ? "All" : label; $("filterBtn").textContent = label + " ▾"; $("scopeTtl").textContent = search ? "Search" : label;
 }
 function setFilter(kind, value, quiet) {
   filter = { kind: kind, value: value || "" };
@@ -860,6 +868,7 @@ $("mute").addEventListener("click", toggleMute);
 $("info").addEventListener("click", toggleBanner);
 $("volDown").addEventListener("click", () => setVolume(volume - 0.1));
 $("volUp").addEventListener("click", () => setVolume(volume + 0.1));
+window.addEventListener("resize", showScope);
 $("vol").addEventListener("input", (e) => setVolume(parseFloat(e.target.value)));
 $("guideBtn").addEventListener("click", () => (guideOpen() ? closeGuide() : openGuide("list")));
 $("scopeBtn").addEventListener("click", () => openGuide("rail"));
