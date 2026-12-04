@@ -3,9 +3,17 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Red Macho Devil TV Rev31</title>
+<title>Red Macho Devil TV Rev32</title>
 <!--
   RED MACHO DEVIL TV (framework). Full-screen channel changer built on player.html.
+  Rev32 2026-12-04  New look and new guide. The guide is a side panel with a browse list on the left: All channels, Favorites,
+                    then by type (News, Sports, Music, Local stations ...), by country and by US city. Left and Right move between
+                    the browse list and the channels; Right on a channel stars it. Picking one shows only
+                    those channels, and CH + and CH - then stay inside it (the bar shows what you are browsing). The banner
+                    shows where a channel sits (type, country, city, network). The guide opens with the highlight on the
+                    channel you are watching, so the arrows start from there instead of jumping to the top; refreshing the
+                    guide keeps its place. Search box in the guide. Hide off air replaces the On air tab and the Skip off
+                    button (same saved setting). Slimmer rounded control bar. Needs the country field in channels.json.
   Rev31 2026-12-01  Bookmark a channel: tv.html?ch=<name or number> opens on that channel (the address bar follows the channel you
                     watch, and the Link button copies it). Favorites: star on each guide row, Fav button and H key for the channel on
                     screen, a Favorites tab in the guide (CH up and down then step through favorites only). Menu or H on a focused
@@ -80,118 +88,166 @@
   Rule: every address here must also be in encoder.html (see CLAUDE.md).
 -->
 <style>
-:root { --bg:#000; --panel:#0c0606; --fg:#fff3f0; --dim:#c9a7a2; --red:#e10600; --red2:#7a0000; --gold:#ffb000; --good:#3ddc84; --warn:#ffb000; --bad:#ff4d4d; }
-html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow:hidden; }
-button { font-family:inherit; }
+/* Design: dark soft UI. Translucent layered panels, raised controls with a fine highlight, one red accent.
+   Sizes are in rem and the root size follows the screen width, so the same layout works on a TV, a PC and a phone.
+   Old web views (Chrome 83): no "inset", no flex "gap", no :focus-visible in selector lists. */
+:root { --bg:#000; --ink:#f3f5f8; --dim:#a4acb8; --faint:#6d7684; --line:rgba(255,255,255,.08);
+  --panel:rgba(17,20,26,.90); --panel2:rgba(28,32,40,.92); --well:rgba(8,10,13,.55);
+  --accent:#e5383b; --accent2:#b3261e; --gold:#f2b84b; --good:#3ddc97; --warn:#f2b84b; --bad:#ff6b6b;
+  --hi:inset 0 1px 0 rgba(255,255,255,.09); --lift:0 .5rem 1.4rem rgba(0,0,0,.45); }
+html { font-size:13px; font-size:clamp(13px,1.25vw,22px); }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden;
+  font-family:system-ui,-apple-system,"Segoe UI Variable","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+button, input { font-family:inherit; color:inherit; }
 #screen { position:fixed; top:0; right:0; bottom:0; left:0; width:100%; height:100%; border:0; background:#000; }
-/* transparent layer over the picture: it takes the clicks and taps that the picture would otherwise swallow */
 #shield { position:fixed; top:0; right:0; bottom:0; left:0; z-index:2; background:transparent; cursor:pointer; }
-body.hideui #shield { cursor:none; }
-#flame { position:fixed; left:0; right:0; top:0; height:8px; z-index:3; pointer-events:none;
-  background:linear-gradient(90deg,#7a0000,#e10600,#ff4d00,#ffb000,#e10600,#7a0000,#e10600,#ff4d00,#7a0000);
-  background-size:200% 100%; animation:flow 2.5s linear infinite; box-shadow:0 0 18px #e10600; }
-@keyframes flow { to { background-position:-200% 0; } }
+body.hideui, body.hideui #shield { cursor:none; }
 
-/* top bar: brand, clock, status light. Shows with the info banner and on any key or tap. */
-#top { position:fixed; left:0; right:0; top:8px; z-index:4; display:flex; align-items:center; gap:12px; padding:8px 14px;
-  background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0)); transition:opacity .4s ease; }
-#top.hide { opacity:0; pointer-events:none; }
-/* whole overlay hidden after 15 s without input (class set on body) */
-#dock, #top, #flame { transition:opacity .5s ease; }
-body.hideui #dock, body.hideui #top, body.hideui #flame { opacity:0 !important; pointer-events:none; }
-body.hideui { cursor:none; }
-#top .devil { width:38px; height:38px; flex:none; filter:drop-shadow(0 0 8px var(--red)); }
-#brand { font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:.04em; font-size:clamp(14px,2vw,20px); text-shadow:0 2px 0 var(--red2); }
-#brand span { color:var(--red); }
-#stats { flex:1 1 auto; min-width:0; font:600 10px/1.3 ui-monospace,Consolas,monospace; color:var(--dim);
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-#toast { position:fixed; left:50%; bottom:40%; transform:translateX(-50%); z-index:9; padding:12px 20px; border-radius:8px;
-  background:rgba(0,0,0,.85); border:2px solid var(--red); color:var(--fg); font-weight:900; font-size:18px; display:none; }
+/* raised control */
+.btn { height:2.5rem; padding:0 .8rem; border-radius:.7rem; border:1px solid var(--line); cursor:pointer; white-space:nowrap;
+  font-size:.92rem; font-weight:600; letter-spacing:.01em; color:var(--ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.035)); box-shadow:var(--hi),0 .2rem .5rem rgba(0,0,0,.35);
+  transition:background .15s ease, box-shadow .15s ease, transform .08s ease; }
+.btn:hover { background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06)); }
+.btn:active { transform:translateY(1px); box-shadow:inset 0 .15rem .4rem rgba(0,0,0,.6); }
+.btn:focus { outline:none; border-color:transparent; box-shadow:0 0 0 .16rem var(--gold),0 .3rem .8rem rgba(0,0,0,.5); }
+.btn.on { background:linear-gradient(180deg,#f04e50,var(--accent2)); border-color:transparent; }
+.btn.quiet { background:transparent; box-shadow:none; color:var(--dim); }
+.btn.quiet:hover { color:var(--ink); background:rgba(255,255,255,.07); }
+
+/* top bar */
+#top { position:fixed; left:0; right:0; top:0; z-index:4; display:flex; align-items:center; padding:.8rem 1.1rem 1.6rem;
+  background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0)); transition:opacity .4s ease; }
+#top > * { margin-right:.8rem; } #top > *:last-child { margin-right:0; }
+#dock, #top { transition:opacity .4s ease; }
+body.hideui #dock, body.hideui #top, body.guiding #dock { opacity:0 !important; pointer-events:none; }
+#top .devil { width:2rem; height:2rem; flex:none; }
+#brand { font-weight:700; font-size:1rem; letter-spacing:.02em; white-space:nowrap; flex:none; }
+#brand span { color:var(--accent); }
+#status { display:flex; align-items:center; padding:.3rem .7rem; border-radius:99px; background:var(--well); border:1px solid var(--line);
+  font-size:.78rem; font-weight:600; white-space:nowrap; flex:none; }
+#status i { width:.55rem; height:.55rem; border-radius:50%; background:var(--warn); display:inline-block; margin-right:.45rem; }
+#status.live i { background:var(--good); box-shadow:0 0 .5rem var(--good); }
+#status.paused i, #status.off i { background:var(--gold); }
+#status.nosig i { background:var(--bad); }
+#stats { flex:1 1 auto; min-width:0; font:500 .72rem/1.3 ui-monospace,Consolas,monospace; color:var(--faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#clock { margin-left:auto; text-align:right; font-variant-numeric:tabular-nums; font-weight:600; font-size:1.05rem; white-space:nowrap; flex:none; }
+#clock small { display:block; font-size:.72rem; font-weight:500; color:var(--dim); }
+#entry { position:fixed; right:1.2rem; top:4.2rem; z-index:6; font-size:2.6rem; font-weight:700; color:var(--ink); text-shadow:0 .15rem .6rem #000; font-variant-numeric:tabular-nums; }
+#toast { position:fixed; left:50%; bottom:38%; transform:translateX(-50%); z-index:9; max-width:86%; padding:.7rem 1.1rem; border-radius:.9rem;
+  background:var(--panel2); border:1px solid var(--line); box-shadow:var(--hi),var(--lift); font-weight:600; font-size:1rem; display:none; text-align:center; }
 #toast.show { display:block; }
-#bar input[type=range] { width:clamp(70px,10vw,130px); accent-color:var(--red); }
-body.app .volctl { display:none !important; }
-#brand, #clock, #status { white-space:nowrap; flex:none; }
-#clock { margin-left:auto; font-variant-numeric:tabular-nums; font-weight:800; font-size:clamp(14px,2vw,20px); }
-#clock small { display:block; font-size:11px; font-weight:600; color:var(--dim); text-align:right; }
-#status { display:flex; align-items:center; gap:6px; padding:5px 10px; border-radius:6px; background:#000; border:1px solid #3a0a0a;
-  font-size:12px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
-#status i { width:10px; height:10px; border-radius:50%; background:var(--warn); display:inline-block; }
-#status.live i { background:var(--good); box-shadow:0 0 8px var(--good); }
-#status.paused i { background:var(--gold); }
-#status.nosig i, #status.off i { background:var(--bad); }
-#status.off i { background:var(--gold); }
+body.app .volctl, body.app .noapp { display:none !important; }
 
 /* start screen */
-#start { position:fixed; top:0; right:0; bottom:0; left:0; width:100%; height:100%; z-index:9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
-  background:radial-gradient(circle at center,rgba(122,0,0,.85) 0%,#000 70%); border:0; color:var(--fg); cursor:pointer; }
-#start .devil { width:clamp(120px,22vw,220px); filter:drop-shadow(0 0 22px var(--red)); animation:pulse 1.4s ease-in-out infinite; }
-#start .big { font-size:clamp(28px,6vw,64px); font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:.03em; text-shadow:0 4px 0 var(--red2); }
-#start .sub { font-size:clamp(13px,2vw,18px); color:var(--dim); text-transform:uppercase; letter-spacing:.2em; }
-@keyframes pulse { 50% { transform:scale(1.07); } }
+#start { position:fixed; top:0; right:0; bottom:0; left:0; width:100%; height:100%; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 50% 42%,#2a1214 0%,#0b0d10 62%); border:0; color:var(--ink); cursor:pointer; }
+#start .devil { width:9rem; filter:drop-shadow(0 .6rem 1.6rem rgba(229,56,59,.45)); }
+#start .big { margin-top:1.2rem; font-size:2rem; font-weight:700; letter-spacing:.01em; }
+#start .sub { margin-top:.4rem; font-size:.95rem; color:var(--dim); letter-spacing:.14em; text-transform:uppercase; }
 
-/* bottom panel: the channel banner above one row of buttons, then the note and version */
-#dock { position:fixed; left:0; right:0; bottom:0; z-index:5; display:flex; flex-direction:column; gap:6px;
-  padding:10px 10px calc(6px + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(0deg,rgba(0,0,0,.95) 55%,rgba(0,0,0,0)); }
-#osd { display:none; align-self:flex-start; max-width:min(720px,100%); padding:8px 14px 8px 12px;
-  border-left:6px solid var(--red); background:linear-gradient(90deg,rgba(122,0,0,.92),rgba(0,0,0,.78)); }
+/* bottom: where-am-I card above one slim control bar */
+#dock { position:fixed; left:0; right:0; bottom:0; z-index:5; display:flex; flex-direction:column; align-items:center;
+  padding:2.5rem .9rem .5rem; padding-bottom:calc(.5rem + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(0deg,rgba(0,0,0,.82) 35%,rgba(0,0,0,0)); }
+#osd { display:none; align-self:flex-start; max-width:38rem; margin-bottom:.7rem; padding:.8rem 1rem; border-radius:1rem;
+  background:var(--panel); border:1px solid var(--line); box-shadow:var(--hi),var(--lift); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
 #osd.show { display:block; }
-#osd .head { font-weight:900; text-transform:uppercase; font-size:clamp(15px,2.2vw,22px); }
-#osd .num { color:var(--gold); font-style:italic; margin-right:10px; }
-#osd .off { color:var(--gold); font-size:12px; letter-spacing:.1em; margin-left:8px; }
-#osd .desc { color:var(--dim); font-size:13px; margin-top:3px; line-height:1.35; }
-#osd .now { color:#ff8a80; font-weight:700; font-size:13px; margin-top:3px; }
-#entry { position:fixed; right:14px; top:84px; z-index:4; font-size:clamp(28px,4vw,48px); font-weight:900; font-style:italic; color:var(--gold);
-  text-shadow:0 3px 0 #000; font-variant-numeric:tabular-nums; }
+#osd .head { display:flex; align-items:baseline; }
+#osd .num { font-size:1.7rem; font-weight:700; font-variant-numeric:tabular-nums; margin-right:.7rem; color:var(--ink); }
+#osd .nm { font-size:1.25rem; font-weight:700; min-width:0; }
+#osd .offtag { margin-left:.6rem; font-size:.72rem; font-weight:700; color:var(--gold); letter-spacing:.08em; }
+#osd .crumbs { margin-top:.35rem; }
+.chip { display:inline-block; margin:0 .35rem .25rem 0; padding:.16rem .6rem; border-radius:99px; font-size:.76rem; font-weight:600; color:var(--ink);
+  background:rgba(255,255,255,.08); border:1px solid var(--line); }
+.chip.acc { background:rgba(229,56,59,.2); border-color:rgba(229,56,59,.45); }
+#osd .desc { color:var(--dim); font-size:.88rem; margin-top:.3rem; line-height:1.4; }
+#osd .now { color:var(--good); font-weight:600; font-size:.88rem; margin-top:.3rem; }
+#osd .surf { color:var(--faint); font-size:.76rem; margin-top:.35rem; }
 
-#bar { display:flex; flex-wrap:nowrap; justify-content:center; align-items:center; gap:.4vw; padding-top:6px; border-top:3px solid var(--red); }
-#bar button { min-height:2.9vw; min-width:0; padding:0 .6vw; font-size:1.05vw; white-space:nowrap; border:0; border-radius:6px; background:#2a0606; color:var(--fg);
-  font-weight:900; cursor:pointer; text-transform:uppercase; letter-spacing:.03em; }
-#bar button:hover { background:#5a0000; }
-#bar button:focus, #guide header button:focus { background:#5a0000; outline:3px solid var(--gold); outline-offset:2px; }
-#bar button.on { background:var(--red); color:#fff; }
-#bar .ch { font-weight:900; font-style:italic; font-variant-numeric:tabular-nums; color:var(--gold); padding:0 4px; min-width:56px; text-align:center; }
-#bar .gap { flex:1 1 auto; }
-.foot { display:flex; justify-content:space-between; gap:12px; font-size:10px; color:#8a8a8a; }
+#bar { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; max-width:100%; padding:.4rem .5rem; border-radius:1.15rem;
+  background:var(--panel); border:1px solid var(--line); box-shadow:var(--hi),var(--lift); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
+#bar > * { margin:.18rem; }
+#bar .sep { width:1px; height:1.6rem; background:var(--line); margin:0 .35rem; }
+#bar .ch { min-width:3.6rem; text-align:center; font-weight:700; font-size:1.15rem; font-variant-numeric:tabular-nums; }
+#bar .ch small { display:block; font-size:.6rem; font-weight:600; color:var(--faint); letter-spacing:.1em; }
+#scopeBtn { max-width:11rem; overflow:hidden; text-overflow:ellipsis; color:var(--gold); }
+#bar input[type=range] { width:5.5rem; accent-color:var(--accent); }
+.foot { display:flex; justify-content:space-between; align-self:stretch; margin-top:.35rem; font-size:.66rem; color:var(--faint); }
 
-/* guide */
-#guide { position:fixed; left:0; right:0; bottom:0; z-index:8; max-height:70vh; display:flex; flex-direction:column;
-  background:var(--panel); border-top:5px solid var(--red); box-shadow:0 -10px 40px rgba(225,6,0,.45);
-  transform:translateY(100%); transition:transform .3s ease, visibility .3s; visibility:hidden; }
-#guide.open { transform:translateY(0); visibility:visible; }
-#guide header { display:flex; align-items:center; gap:8px; padding:10px 14px; background:linear-gradient(90deg,#e10600,#7a0000); flex-wrap:wrap; }
-#guide header b { font-size:18px; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:.05em; margin-right:auto; }
-#guide header button { min-height:38px; padding:0 12px; border:2px solid #000; border-radius:6px; background:#000; color:var(--fg); font-weight:800; font-size:13px; text-transform:uppercase; cursor:pointer; }
-#guide header button.on { background:var(--gold); color:#000; }
-#list { overflow-y:auto; -webkit-overflow-scrolling:touch; padding:4px 0 14px; }
-.row { display:grid; grid-template-columns:56px 1fr auto; gap:2px 12px; padding:10px 14px; border:0; border-bottom:1px solid #2a0c0c; width:100%; text-align:left;
-  background:none; color:var(--fg); cursor:pointer; }
-.grp { padding:14px 14px 6px; color:var(--gold); font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; border-bottom:1px solid #5c0000; }
-.grp.city, .grp.cat { padding:8px 14px 2px; font-size:11px; color:#d6d6d6; letter-spacing:.06em; border-bottom:0; }
-.grp.cat { color:#b8b8b8; }
-.row .star { display:inline-block; min-width:26px; font-size:18px; line-height:1; color:#7a5b5b; cursor:pointer; text-transform:none; }
+/* guide: filter rail on the left, channels on the right */
+#dim { position:fixed; top:0; right:0; bottom:0; left:0; z-index:7; background:rgba(0,0,0,.45); opacity:0; visibility:hidden; transition:opacity .25s ease, visibility .25s; }
+#dim.open { opacity:1; visibility:visible; }
+#guide { position:fixed; left:0; top:0; bottom:0; z-index:8; width:62rem; max-width:100%; display:flex; flex-direction:column;
+  background:var(--panel); border-right:1px solid var(--line); box-shadow:1rem 0 3rem rgba(0,0,0,.55); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px);
+  transform:translateX(-102%); transition:transform .28s ease, visibility .28s; visibility:hidden; }
+#guide.open { transform:translateX(0); visibility:visible; }
+.ghead { display:flex; align-items:center; padding:.75rem 1rem; border-bottom:1px solid var(--line); flex:none; }
+.ghead > * { margin-right:.5rem; } .ghead > *:last-child { margin-right:0; }
+.ghead .ttl { margin-right:auto; min-width:0; }
+.ghead .ttl b { display:block; font-size:1.15rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ghead .ttl span { display:block; font-size:.78rem; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#q { height:2.3rem; width:11rem; min-width:0; padding:0 .8rem; border-radius:.7rem; border:1px solid var(--line); background:var(--well); font-size:.9rem;
+  box-shadow:inset 0 .12rem .35rem rgba(0,0,0,.5); }
+#q:focus { outline:none; border-color:var(--gold); }
+#q::placeholder { color:var(--faint); }
+#filterBtn { display:none; }
+.gbody { flex:1 1 auto; min-height:0; display:flex; }
+#rail { flex:none; width:14.5rem; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:.5rem .5rem 1.5rem; border-right:1px solid var(--line); background:rgba(0,0,0,.18); }
+#rail h3 { margin:.9rem .6rem .3rem; font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); }
+.fi { display:flex; align-items:center; width:100%; padding:.5rem .65rem; margin:1px 0; border:0; border-radius:.6rem; background:none; text-align:left; cursor:pointer;
+  font-size:.92rem; font-weight:500; color:var(--dim); }
+.fi span { flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fi em { flex:none; margin-left:.5rem; font-style:normal; font-size:.74rem; color:var(--faint); font-variant-numeric:tabular-nums; }
+.fi:hover { background:rgba(255,255,255,.06); color:var(--ink); }
+.fi.on { background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06)); color:var(--ink); font-weight:700; box-shadow:var(--hi),inset .2rem 0 0 var(--accent); }
+.fi:focus { outline:none; color:var(--ink); box-shadow:0 0 0 .14rem var(--gold); }
+#list { flex:1 1 auto; min-width:0; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:0 .5rem 1.5rem; }
+.grp { position:sticky; top:0; z-index:1; margin:0 -.5rem; padding:.7rem 1.1rem .4rem; font-size:.74rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold);
+  background:rgba(17,20,26,.96); }
+.grp.sub { position:static; padding:.55rem 1.1rem .2rem; color:var(--faint); background:none; letter-spacing:.08em; font-size:.68rem; }
+.row { display:flex; align-items:center; width:100%; padding:.5rem .6rem; margin:1px 0; border:0; border-radius:.7rem; background:none; text-align:left; cursor:pointer; color:var(--ink); }
+.row .n { flex:none; width:3.2rem; font-size:1.05rem; font-weight:700; font-variant-numeric:tabular-nums; color:var(--dim); }
+.row .main { flex:1 1 auto; min-width:0; }
+.row .t { display:block; font-size:.98rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.row .d { display:block; font-size:.78rem; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:.1rem; }
+.row .d b { color:var(--good); font-weight:600; }
+.row .meta { flex:none; max-width:11rem; margin-left:.7rem; font-size:.72rem; color:var(--faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:right; }
+.row .dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-left:.6rem; background:var(--good); }
+.row .dot.off { background:var(--gold); }
+.row .star { flex:none; margin-left:.4rem; width:1.8rem; height:1.8rem; line-height:1.8rem; text-align:center; font-size:1.1rem; color:var(--faint); border-radius:50%; }
 .row .star.on { color:var(--gold); }
-.emptyfav { padding:24px 14px; color:var(--dim); font-size:14px; }
-.row:hover { background:#1f0505; outline:none; box-shadow:inset 6px 0 0 var(--red); }
-.row:focus { background:#6b0a0a; outline:none; box-shadow:inset 8px 0 0 var(--gold), inset 0 0 0 2px var(--red); }
-.row.on { background:linear-gradient(90deg,#5c0000,#1a0404); box-shadow:inset 6px 0 0 var(--gold); }
-.row .n { grid-row:span 2; font-weight:900; font-style:italic; color:var(--gold); font-size:20px; padding-top:2px; font-variant-numeric:tabular-nums; }
-.row .t { font-size:15px; font-weight:800; text-transform:uppercase; letter-spacing:.02em; }
-.row .d { grid-column:2 / 4; font-size:13px; color:var(--dim); line-height:1.35; }
-.row .s { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; align-self:center; }
-.s.on { color:var(--good); } .s.off { color:var(--gold); }
-.now { color:#7fe0a8; font-weight:700; }
+.row .star:hover { background:rgba(255,255,255,.1); }
+.row:hover { background:rgba(255,255,255,.05); }
+.row.on { background:linear-gradient(180deg,rgba(229,56,59,.26),rgba(229,56,59,.14)); box-shadow:var(--hi); }
+.row.on .n { color:var(--ink); }
+.row:focus { outline:none; background:rgba(255,255,255,.10); box-shadow:0 0 0 .14rem var(--gold); }
+.row.on:focus { background:linear-gradient(180deg,rgba(229,56,59,.32),rgba(229,56,59,.18)); }
+.empty { padding:2rem 1rem; color:var(--dim); font-size:.92rem; line-height:1.5; }
+#rail::-webkit-scrollbar, #list::-webkit-scrollbar { width:.4rem; }
+#rail::-webkit-scrollbar-thumb, #list::-webkit-scrollbar-thumb { background:rgba(255,255,255,.14); border-radius:99px; }
 
-@media (max-width:620px) {
-  #bar { flex-wrap:wrap; }
-  #bar .gap { display:none; }
-  #bar button { min-width:36px; padding:0 8px; }
-  #entry { top:70px; }
+@media (max-width:720px) {
+  html { font-size:15px; }
+  #stats { display:none; }
+  #guide { width:100%; }
+  .ghead .ttl { display:none; }
+  #filterBtn { display:inline-block; flex:1 1 auto; min-width:0; text-align:left; overflow:hidden; text-overflow:ellipsis; color:var(--gold); }
+  #rail { display:none; width:auto; flex:1 1 auto; border-right:0; padding:.5rem .7rem 1.5rem; }
+  #guide.pick #rail { display:block; }
+  #guide.pick #list { display:none; }
+  #q { width:4.6rem; }
+  #bar input[type=range] { width:3.6rem; }
+  #bar > * { margin:.14rem; }
+  #volDown, #volUp { display:none; }
+  .btn { height:2.35rem; padding:0 .6rem; }
+  .row .meta { display:none; }
+  #bar .sep { display:none; }
+  #exportGuide { display:none; }
 }
 </style>
 </head>
 <body>
-<div id="flame" aria-hidden="true"></div>
 <iframe id="screen" allow="autoplay; fullscreen" title="Channel" tabindex="-1"></iframe>
 <div id="shield" aria-hidden="true"></div>
 
@@ -240,39 +296,45 @@ body.app .volctl { display:none !important; }
 <div id="dock">
   <div id="osd" aria-live="polite"></div>
   <div id="bar">
-    <button id="chDown" type="button" aria-label="Channel down">&#9664; CH</button>
-    <span class="ch" id="chNum">CH 1</span>
-    <button id="chUp" type="button" aria-label="Channel up">CH &#9654;</button>
-    <button id="skipOff" type="button" aria-pressed="false" aria-label="Skip off-air channels">Skip off</button>
-    <button id="last" type="button" aria-label="Last channel">Last</button>
-    <button id="pauseBtn" type="button" aria-label="Pause or play">Pause</button>
-    <button id="backBtn" type="button" aria-label="Back 30 seconds">&#9664; 30s</button>
-    <button id="liveBtn" type="button" aria-label="Live">Live</button>
-    <button id="favBtn" type="button" aria-pressed="false" aria-label="Add or remove favorite">&#9734; Fav</button>
-    <button id="linkBtn" type="button" aria-label="Copy a link to this channel">Link</button>
-    <span class="gap"></span>
-    <button id="cc" type="button" aria-pressed="true">CC</button>
-    <button id="mute" type="button">Mute</button>
-    <button id="volDown" class="volctl" type="button" aria-label="Volume down">Vol -</button>
+    <button class="btn" id="chDown" type="button" aria-label="Channel down">CH &minus;</button>
+    <span class="ch" id="chNum"><small>CH</small>1</span>
+    <button class="btn" id="chUp" type="button" aria-label="Channel up">CH +</button>
+    <button class="btn" id="last" type="button" aria-label="Last channel">Last</button>
+    <span class="sep"></span>
+    <button class="btn" id="guideBtn" type="button">Guide</button>
+    <button class="btn" id="scopeBtn" type="button" aria-label="Choose what to browse">All channels</button>
+    <button class="btn" id="favBtn" type="button" aria-pressed="false" aria-label="Add or remove favorite">&#9734; Fav</button>
+    <span class="sep"></span>
+    <button class="btn" id="pauseBtn" type="button" aria-label="Pause or play">Pause</button>
+    <button class="btn" id="backBtn" type="button" aria-label="Back 30 seconds">&minus;30s</button>
+    <button class="btn" id="liveBtn" type="button" aria-label="Live">Live</button>
+    <span class="sep"></span>
+    <button class="btn" id="cc" type="button" aria-pressed="true">CC</button>
+    <button class="btn" id="mute" type="button">Mute</button>
+    <button class="btn volctl" id="volDown" type="button" aria-label="Volume down">Vol &minus;</button>
     <input id="vol" class="volctl" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" tabindex="-1" />
-    <button id="volUp" class="volctl" type="button" aria-label="Volume up">Vol +</button>
-    <button id="info" type="button">Info</button>
-    <button id="guideBtn" type="button">Guide</button>
-    <button id="full" type="button" aria-label="Full screen">Full</button>
+    <button class="btn volctl" id="volUp" type="button" aria-label="Volume up">Vol +</button>
+    <button class="btn" id="info" type="button">Info</button>
+    <button class="btn noapp" id="linkBtn" type="button" aria-label="Copy a link to this channel">Link</button>
+    <button class="btn noapp" id="full" type="button" aria-label="Full screen">Full</button>
   </div>
   <div class="foot"><span class="edu-note">For educational purposes only.</span><span id="ver"></span></div>
 </div>
 
+<div id="dim" aria-hidden="true"></div>
 <section id="guide" aria-label="Channel guide">
-  <header>
-    <b>Red Macho Devil TV</b>
-    <button id="tabAll" type="button" class="on">All</button>
-    <button id="tabOn" type="button">On air</button>
-    <button id="tabFav" type="button">Favorites</button>
-    <button id="exportGuide" type="button" aria-label="Export the channel list as a CSV file">Export</button>
-    <button id="closeGuide" type="button">Close</button>
-  </header>
-  <div id="list"></div>
+  <div class="ghead">
+    <div class="ttl"><b id="scopeTtl">All channels</b><span id="scopeTxt"></span></div>
+    <button class="btn" id="filterBtn" type="button" aria-label="Choose what to browse">Browse</button>
+    <input id="q" type="search" placeholder="Search" aria-label="Search channels" autocomplete="off" tabindex="-1" />
+    <button class="btn" id="hideOff" type="button" aria-pressed="false" aria-label="Hide channels that are off air">Hide off air</button>
+    <button class="btn quiet" id="exportGuide" type="button" aria-label="Export the channel list as a CSV file">Export</button>
+    <button class="btn quiet" id="closeGuide" type="button">Close</button>
+  </div>
+  <div class="gbody">
+    <nav id="rail" aria-label="Browse by"></nav>
+    <div id="list"></div>
+  </div>
 </section>
 
 <script>
@@ -292,7 +354,7 @@ function loadEpg() {
   fetch(epgUrl(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
     if (!d || !d.channels || Date.now() / 1000 - d.generated > 3 * 3600) { EPG = {}; return; }   /* stale: show nothing */
     EPG = d.channels;
-    buildGuide();
+    buildGuide(true);
   }).catch(() => {});
 }
 function showAt(ch, offset) {
@@ -305,15 +367,15 @@ function showAt(ch, offset) {
 }
 
 const $ = (id) => document.getElementById(id);
-const screen_ = $("screen"), osd = $("osd"), guide = $("guide"), list = $("list");
-const VERSION = "Rev31";
+const screen_ = $("screen"), osd = $("osd"), guide = $("guide"), list = $("list"), rail = $("rail");
+const VERSION = "Rev32";
+const PAGE = "tv.html";
 const APP = (navigator.userAgent.match(/RMTV\/([0-9.]+)/) || [])[1] || "";
-const KEY = "tv.lastName", CC_KEY = "tv.cc", SKIP_KEY = "tv.skipOff", FAV_KEY = "tv.favs";
+const KEY = "tv.lastName", CC_KEY = "tv.cc", SKIP_KEY = "tv.skipOff", FAV_KEY = "tv.favs", FILTER_KEY = "tv.filter";
 /* the channel number shown to the viewer: the number field of channels.json, else the place in the list */
 const numOf = (ch, i) => (ch && ch.number) || (i + 1);
 /* a short web-address name for a channel: "Al Jazeera" becomes al-jazeera */
 const slugOf = (name) => String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-/* find a channel from a bookmark: a number, or a name (any spelling of the slug) */
 function findChannel(q) {
   q = String(q || "").trim();
   if (!q) return -1;
@@ -321,6 +383,40 @@ function findChannel(q) {
   const s = slugOf(q);
   return CHANNELS.findIndex((c) => slugOf(c.name) === s);
 }
+
+/* What a channel is (type) and where it is from (country, city). The guide filters and the banner use these. */
+const TYPE_LABEL = { "Business and finance": "Business", "Documentary and nature": "Documentary", "Outdoors and lifestyle": "Lifestyle",
+  "Lifestyle and travel": "Lifestyle", "Movies and series": "Movies", "Backup feeds": "Backups", "Event feeds": "Events" };
+const TYPE_ORDER = ["News", "Business", "Weather", "Sports", "Entertainment", "Movies", "Music", "Kids", "Documentary", "Lifestyle", "Religious",
+  "Local stations", "Events", "Backups", "Not working"];
+const isBad = (ch) => /^Probably bad/.test(ch.group || "");
+function typeOf(ch) {
+  if (isBad(ch)) return "Not working";
+  if (ch.city) return "Local stations";
+  return TYPE_LABEL[ch.category] || ch.category || "Other";
+}
+const countryOf = (ch) => ch.country || ch.group || "Other";
+const groupLabel = (ch) => (isBad(ch) ? "Not working" : ch.group || "Other");
+
+/* The filter chosen in the guide. CH up and down stay inside it. kind: all, fav, type, country, city */
+let filter = { kind: "all", value: "" };
+try { const f = JSON.parse(localStorage.getItem(FILTER_KEY) || "null"); if (f && f.kind) filter = { kind: String(f.kind), value: String(f.value || "") }; } catch (e) {}
+let hideOff = false, search = "";
+function matches(ch) {
+  if (filter.kind === "fav") return isFav(ch);
+  if (filter.kind === "type") return typeOf(ch) === filter.value;
+  if (filter.kind === "country") return countryOf(ch) === filter.value;
+  if (filter.kind === "city") return ch.city === filter.value;
+  return true;
+}
+function filterLabel() { return filter.kind === "all" ? "All channels" : filter.kind === "fav" ? "Favorites" : filter.value; }
+/* the channels CH up and down step through: the filter, minus off-air ones when Hide off air is lit */
+function scopeIdx() {
+  const out = [];
+  CHANNELS.forEach((c, i) => { if (matches(c) && !(hideOff && c.off)) out.push(i); });
+  return out;
+}
+
 /* favorites are kept by channel name (numbers can move) in this browser */
 let favs = [];
 try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); if (!Array.isArray(favs)) favs = []; } catch (e) { favs = []; }
@@ -336,7 +432,7 @@ function toggleFav(ch) {
   const at = favs.indexOf(ch.name);
   if (at === -1) favs.push(ch.name); else favs.splice(at, 1);
   saveFavs(); showFav();
-  const keep = list.scrollTop; buildGuide(); list.scrollTop = keep;
+  buildRail(); buildGuide(true);
   toast((at === -1 ? "Added to favorites: " : "Removed from favorites: ") + ch.name, 2200);
   wake();
 }
@@ -352,14 +448,13 @@ function copyLink() {
 /* tune to a typed channel number; true if there is such a channel */
 function tuneNumber(n) {
   const i = CHANNELS.findIndex((c) => c.number === n);
-  if (i < 0) return false;
+  if (i < 0) { toast("No channel " + n, 2000); return false; }
   tune(i);
   return true;
 }
-let current = 0, previous = 0, typed = "", typeTimer = null, osdTimer = null, topTimer = null;
-let started = false, volume = 1, muted = false, ccOn = true, onAirOnly = false, favOnly = false;
-let skipOn = false;
-try { ccOn = localStorage.getItem(CC_KEY) !== "0"; skipOn = localStorage.getItem(SKIP_KEY) === "1"; } catch (e) {}
+let current = 0, previous = 0, typed = "", typeTimer = null;
+let started = false, volume = 1, muted = false, ccOn = true;
+try { ccOn = localStorage.getItem(CC_KEY) !== "0"; hideOff = localStorage.getItem(SKIP_KEY) === "1"; } catch (e) {}
 
 function playerUrl(ch) {
   const p = new URLSearchParams({ ID: ch.name.replace(/\s+/g, ""), src: ch.url, fit: "contain", muted: "0", controls: "0", cc: ccOn ? "1" : "0", reload: "0", v: VERSION });
@@ -385,23 +480,34 @@ function togglePause() {
   toast(tvPaused ? "Paused" : "Playing", 1500);
   wake();
 }
-function backThirty() {
-  if (!started) return;
-  sendScreen("back");
-  toast("Back 30 seconds", 1500);
-  wake();
-}
-function goLive() {
-  if (!started) return;
-  tvPaused = false;
-  sendScreen("live");
-  showPause();
-  toast("Live", 1500);
-  wake();
-}
+function backThirty() { if (!started) return; sendScreen("back"); toast("Back 30 seconds", 1500); wake(); }
+function goLive() { if (!started) return; tvPaused = false; sendScreen("live"); showPause(); toast("Live", 1500); wake(); }
 
-let lastDir = 1;
-function tune(i, { quiet = false, keepSrc = false } = {}) {
+function el(tag, cls, text) { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+/* the banner: number, name, then where the channel sits (country, city or type, network) */
+function drawBanner() {
+  const ch = CHANNELS[current]; if (!ch) return;
+  osd.innerHTML = "";
+  const head = el("div", "head");
+  head.appendChild(el("span", "num", numOf(ch, current)));
+  head.appendChild(el("span", "nm", ch.name));
+  if (ch.off) head.appendChild(el("span", "offtag", "OFF AIR"));
+  osd.appendChild(head);
+  const crumbs = el("div", "crumbs");
+  crumbs.appendChild(el("span", "chip acc", typeOf(ch)));
+  crumbs.appendChild(el("span", "chip", countryOf(ch)));
+  if (ch.city) crumbs.appendChild(el("span", "chip", ch.city));
+  if (ch.network) crumbs.appendChild(el("span", "chip", ch.network));
+  osd.appendChild(crumbs);
+  if (ch.desc) osd.appendChild(el("div", "desc", ch.desc));
+  const n = nowText(ch);
+  if (n) { const nx = nextText(ch); osd.appendChild(el("div", "now", "Now: " + n + (nx && nx !== n ? "  ·  Next: " + nx : ""))); }
+  if (filter.kind !== "all") {
+    const s = scopeIdx(), at = s.indexOf(current);
+    osd.appendChild(el("div", "surf", "CH + and CH − stay in " + filterLabel() + (at >= 0 ? " (" + (at + 1) + " of " + s.length + ")" : " (" + s.length + " channels)")));
+  }
+}
+function tune(i, { quiet = false } = {}) {
   if (!CHANNELS.length) return;
   const next = ((i % CHANNELS.length) + CHANNELS.length) % CHANNELS.length;
   if (next !== current) previous = current;
@@ -413,19 +519,8 @@ function tune(i, { quiet = false, keepSrc = false } = {}) {
   try { localStorage.setItem(KEY, ch.name); } catch (e) {}
   try { history.replaceState(null, "", location.pathname + "?ch=" + slugOf(ch.name)); } catch (e) {}
   showFav();
-  $("chNum").textContent = "CH " + numOf(ch, current);
-  osd.innerHTML = '<div class="head"><span class="num"></span><span class="nm"></span></div>';
-  osd.querySelector(".num").textContent = numOf(ch, current);
-  osd.querySelector(".nm").textContent = ch.name;
-  if (ch.off) { const o = document.createElement("span"); o.className = "off"; o.textContent = "OFF AIR"; osd.querySelector(".head").appendChild(o); }
-  const d = document.createElement("div"); d.className = "desc"; d.textContent = ch.desc; osd.appendChild(d);
-  const n = nowText(ch);
-  if (n) {
-    const x = document.createElement("div"); x.className = "now";
-    const nx = nextText(ch);
-    x.textContent = "Now: " + n + (nx && nx !== n ? "  \u00b7  Next: " + nx : "");
-    osd.appendChild(x);
-  }
+  $("chNum").innerHTML = "<small>CH</small>" + numOf(ch, current);
+  drawBanner();
   document.title = numOf(ch, current) + " " + ch.name + " | Red Macho Devil TV";
   $("cc").classList.toggle("on", ccOn); $("cc").setAttribute("aria-pressed", String(ccOn));
   if (!quiet) showBanner();
@@ -434,16 +529,16 @@ function tune(i, { quiet = false, keepSrc = false } = {}) {
   applyVolume();
 }
 
-/* Overlay: any input wakes it; 15 s later it hides again (not while the guide is open). */
+/* Overlay: any input wakes it; 5 s later it hides again (not while the guide is open). */
 const HIDE_MS = 5000;
 let hideTimer = null, bannerOn = false;
 function uiHidden() { return document.body.classList.contains("hideui"); }
+const guideOpen = () => guide.classList.contains("open");
 function wake() {
   document.body.classList.remove("hideui");
-  $("top").classList.remove("hide");
   clearTimeout(hideTimer);
   hideTimer = setTimeout(() => {
-    if (!started || guide.classList.contains("open")) return wake();
+    if (!started || guideOpen()) return wake();
     document.body.classList.add("hideui");
     osd.classList.remove("show"); bannerOn = false;
   }, HIDE_MS);
@@ -452,10 +547,9 @@ function showBanner() { bannerOn = true; osd.classList.add("show"); wake(); }
 function toggleBanner() { if (bannerOn && !uiHidden()) { bannerOn = false; osd.classList.remove("show"); wake(); } else showBanner(); }
 
 /* Remote control focus: Left and Right step through these buttons in order. */
-const BAR_IDS = ["chDown", "chUp", "skipOff", "last", "pauseBtn", "backBtn", "liveBtn", "favBtn", "linkBtn", "cc", "mute", "volDown", "volUp", "info", "guideBtn", "full"];
-/* only the buttons that are shown (the volume buttons are hidden inside the Fire TV app) */
-function barIds() { return BAR_IDS.filter((id) => { const el = $(id); return el && el.offsetParent !== null; }); }
-let barAt = 1;
+const BAR_IDS = ["chDown", "chUp", "last", "guideBtn", "scopeBtn", "favBtn", "pauseBtn", "backBtn", "liveBtn", "cc", "mute", "volDown", "volUp", "info", "linkBtn", "full"];
+function barIds() { return BAR_IDS.filter((id) => { const b = $(id); return b && b.offsetParent !== null; }); }
+let barAt = 3;
 function focusBar(i) {
   const ids = barIds();
   barAt = (i + ids.length) % ids.length;
@@ -473,11 +567,7 @@ function playerInfo() {
     return { card: !!card && getComputedStyle(card).display === "flex", playing: !!v && !v.paused && v.currentTime > 0 };
   } catch (e) { return null; }
 }
-function setStatus(text, cls) {
-  const s = $("status");
-  s.className = cls;
-  s.querySelector("span").textContent = text;
-}
+function setStatus(text, cls) { const s = $("status"); s.className = cls; s.querySelector("span").textContent = text; }
 function refreshStatus() {
   if (!started) return;
   const info = playerInfo();
@@ -485,10 +575,7 @@ function refreshStatus() {
   if (tvPaused) return setStatus("Paused", "paused");
   if (!info) return setStatus("Connecting", "");
   if (info.playing) return setStatus("Live", "live");
-  if (info.card) {
-    setStatus(ch.off ? "Off air" : "No signal", ch.off ? "off" : "nosig");
-    return;
-  }
+  if (info.card) return setStatus(ch.off ? "Off air" : "No signal", ch.off ? "off" : "nosig");
   setStatus("Connecting", "");
 }
 
@@ -501,7 +588,6 @@ function applyVolume() {
   $("mute").classList.toggle("on", muted);
   $("mute").textContent = muted ? "Unmute" : "Mute";
 }
-
 function toggleMute() { muted = !muted; applyVolume(); wake(); }
 function setVolume(v) {
   volume = Math.min(1, Math.max(0, Math.round(v * 20) / 20));
@@ -518,7 +604,7 @@ function streamStats() {
     if (!w || !d) return "";
     const v = Array.from(d.querySelectorAll("video")).find((x) => x.readyState >= 2);
     const parts = [];
-    if (v && v.videoHeight) parts.push(v.videoWidth + "\u00d7" + v.videoHeight);
+    if (v && v.videoHeight) parts.push(v.videoWidth + "×" + v.videoHeight);
     let rate = 0, link = 0;
     const players = w.videojs && w.videojs.getPlayers ? Object.values(w.videojs.getPlayers()).filter(Boolean) : [];
     players.forEach((p) => {
@@ -536,7 +622,7 @@ function streamStats() {
     if (v && v.getVideoPlaybackQuality) { const q = v.getVideoPlaybackQuality(); if (q.totalVideoFrames) parts.push(q.droppedVideoFrames + " dropped"); }
     const c = navigator.connection;
     if (c && (c.effectiveType || c.downlink)) parts.push("net " + [c.effectiveType, c.downlink ? c.downlink + " Mb/s" : ""].filter(Boolean).join(" "));
-    return parts.join(" \u00b7 ");
+    return parts.join(" · ");
   } catch (e) { return ""; }
 }
 function refreshStats() { if (started && !uiHidden()) $("stats").textContent = streamStats(); }
@@ -545,164 +631,210 @@ setInterval(refreshStats, 1000);
 /* short message in the middle of the screen */
 let toastTimer = null;
 function toast(text, ms) {
-  const el = $("toast");
-  el.textContent = text;
-  el.classList.add("show");
+  const t = $("toast");
+  t.textContent = text;
+  t.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), ms || 3000);
+  toastTimer = setTimeout(() => t.classList.remove("show"), ms || 3000);
 }
 function toggleCC() {
   ccOn = !ccOn;
   try { localStorage.setItem(CC_KEY, ccOn ? "1" : "0"); } catch (e) {}
   tune(current, { quiet: true });
 }
-function nextOnAir(from, dir) {
-  for (let k = 1; k <= CHANNELS.length; k++) {
-    const idx = (from + dir * k + CHANNELS.length * 2) % CHANNELS.length;
-    if (!CHANNELS[idx].off) return idx;
-  }
-  return from;
-}
-/* Skip off air is a setting: while it is lit, channel up and down jump over off-air channels. */
-function showSkip() { $("skipOff").classList.toggle("on", skipOn); $("skipOff").setAttribute("aria-pressed", String(skipOn)); }
-function toggleSkip() {
-  skipOn = !skipOn;
-  try { localStorage.setItem(SKIP_KEY, skipOn ? "1" : "0"); } catch (e) {}
-  showSkip();
-  if (skipOn && CHANNELS[current] && CHANNELS[current].off) tune(nextOnAir(current, 1));
+/* Hide off air is a setting: off-air channels leave the guide and CH + / CH - jump over them. */
+function showHideOff() { $("hideOff").classList.toggle("on", hideOff); $("hideOff").setAttribute("aria-pressed", String(hideOff)); }
+function toggleHideOff() {
+  hideOff = !hideOff;
+  try { localStorage.setItem(SKIP_KEY, hideOff ? "1" : "0"); } catch (e) {}
+  showHideOff(); buildRail(); buildGuide(true); drawBanner();
+  toast(hideOff ? "Off-air channels hidden" : "Off-air channels shown", 1800);
   wake();
 }
-function stepFav(dir) {
-  const idx = [];
-  CHANNELS.forEach((c, i) => { if (isFav(c)) idx.push(i); });
-  if (!idx.length) return tune(current + dir);
+/* channel up and down: the next channel inside the chosen filter, in number order, wrapping round */
+function step(dir) {
+  const s = scopeIdx();
+  if (!s.length) return tune(current + dir);
   let k;
-  if (dir > 0) { k = idx.filter((i) => i > current)[0]; if (k === undefined) k = idx[0]; }
-  else { const lower = idx.filter((i) => i < current); k = lower.length ? lower[lower.length - 1] : idx[idx.length - 1]; }
+  if (dir > 0) { k = s.filter((i) => i > current)[0]; if (k === undefined) k = s[0]; }
+  else { const lower = s.filter((i) => i < current); k = lower.length ? lower[lower.length - 1] : s[s.length - 1]; }
   tune(k);
 }
-function step(dir) { lastDir = dir; if (favOnly) return stepFav(dir); tune(skipOn ? nextOnAir(current, dir) : current + dir); }
 
 /* Back (the Fire TV app calls this): close the guide, else hide the overlay; false means leave the app. */
 function hideNow() { clearTimeout(hideTimer); document.body.classList.add("hideui"); osd.classList.remove("show"); bannerOn = false; }
 let exitArmedAt = 0;
 window.rmtvBack = function () {
-  if (guide.classList.contains("open")) { closeGuide(); wake(); return true; }
+  if (guideOpen()) {
+    if (guide.classList.contains("pick")) { guide.classList.remove("pick"); focusList(); return true; }
+    closeGuide(); wake(); return true;
+  }
   if (started && !uiHidden()) { hideNow(); return true; }
   if (!APP) return false;
-  /* leaving takes a second Back within 4 seconds */
-  if (Date.now() - exitArmedAt < 4000) return false;
+  if (Date.now() - exitArmedAt < 4000) return false;   /* leaving takes a second Back within 4 seconds */
   exitArmedAt = Date.now();
   toast("Press Back again to exit", 4000);
   return true;
 };
 function lastChannel() { tune(previous); }
 function toggleFull() {
-  const el = document.documentElement;
+  const d = document.documentElement;
   try {
-    if (!document.fullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
+    if (!document.fullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d);
     else (document.exitFullscreen || (() => {})).call(document);
   } catch (e) {}
 }
 
-/* guide */
-function markGuide() {
-  document.querySelectorAll(".row").forEach((r) => r.classList.toggle("on", Number(r.dataset.i) === current));
+/* ---------- guide ---------- */
+function count(test) { let n = 0; CHANNELS.forEach((c) => { if (test(c) && !(hideOff && c.off)) n++; }); return n; }
+function railItem(kind, value, label, n) {
+  const b = el("button", "fi" + (filter.kind === kind && filter.value === value ? " on" : ""));
+  b.type = "button"; b.dataset.kind = kind; b.dataset.value = value;
+  b.appendChild(el("span", "", label)); b.appendChild(el("em", "", n));
+  return b;
 }
-function buildGuide() {
-  list.innerHTML = "";
-  let lastGroup = "", lastCity = "", lastCat = "", shown = 0;
-  CHANNELS.forEach((ch, i) => {
-    if (onAirOnly && ch.off) return;
-    if (favOnly && !isFav(ch)) return;
-    if (!favOnly) {
-      if (ch.group && ch.group !== lastGroup) {
-        lastGroup = ch.group;
-        const h = document.createElement("div");
-        h.className = "grp";
-        h.textContent = ch.group;
-        list.appendChild(h);
-        lastCity = ""; lastCat = "";
-      }
-      if (ch.city) {
-        if (ch.city !== lastCity) {
-          lastCity = ch.city;
-          const c = document.createElement("div");
-          c.className = "grp city";
-          c.textContent = ch.city;
-          list.appendChild(c);
-        }
-      } else if (ch.category && ch.category !== lastCat) {
-        lastCat = ch.category;
-        const c = document.createElement("div");
-        c.className = "grp cat";
-        c.textContent = ch.category;
-        list.appendChild(c);
-      }
-    }
-    shown++;
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "row";
-    b.dataset.i = i;
-    const n = document.createElement("span"); n.className = "n"; n.textContent = numOf(ch, i);
-    const t = document.createElement("span"); t.className = "t";
-    const star = document.createElement("span"); star.className = "star" + (isFav(ch) ? " on" : ""); star.textContent = isFav(ch) ? "\u2605" : "\u2606";
-    star.setAttribute("aria-label", isFav(ch) ? "Remove from favorites" : "Add to favorites");
-    star.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(ch); });
-    t.appendChild(star); t.appendChild(document.createTextNode(ch.name));
-    const s = document.createElement("span"); s.className = "s " + (ch.off ? "off" : "on"); s.textContent = ch.off ? "Off air" : "On air";
-    const d = document.createElement("span"); d.className = "d";
-    const now = nowText(ch);
-    d.textContent = (now ? "Now: " + now + ". " : "") + ch.desc;
-    b.append(n, t, s, d);
-    b.addEventListener("click", () => { tune(i); closeGuide(); });
-    list.appendChild(b);
+/* the left rail: everything, favorites, then by type, by country and by US city */
+function buildRail() {
+  const keepTop = rail.scrollTop, had = document.activeElement && rail.contains(document.activeElement) ? document.activeElement.dataset : null;
+  rail.innerHTML = "";
+  rail.appendChild(railItem("all", "", "All channels", count(() => true)));
+  rail.appendChild(railItem("fav", "", "★ Favorites", count(isFav)));
+  rail.appendChild(el("h3", "", "Type"));
+  const types = {}; CHANNELS.forEach((c) => { types[typeOf(c)] = 1; });
+  TYPE_ORDER.concat(Object.keys(types).filter((t) => TYPE_ORDER.indexOf(t) === -1)).forEach((t) => {
+    if (types[t]) rail.appendChild(railItem("type", t, t, count((c) => typeOf(c) === t)));
   });
-  if (favOnly && !shown) {
-    const e = document.createElement("div");
-    e.className = "emptyfav";
-    e.textContent = "No favorites yet. Tap the star beside a channel in the All tab, press H or Menu on a highlighted channel, or use the Fav button while watching.";
-    list.appendChild(e);
-  }
-  markGuide();
+  rail.appendChild(el("h3", "", "Country"));
+  const cc = {}; CHANNELS.forEach((c) => { cc[countryOf(c)] = (cc[countryOf(c)] || 0) + 1; });
+  Object.keys(cc).sort((a, b) => cc[b] - cc[a] || a.localeCompare(b)).forEach((k) => rail.appendChild(railItem("country", k, k, count((c) => countryOf(c) === k))));
+  rail.appendChild(el("h3", "", "US city"));
+  const cities = {}; CHANNELS.forEach((c) => { if (c.city) cities[c.city] = 1; });
+  Object.keys(cities).sort((a, b) => a.localeCompare(b)).forEach((k) => rail.appendChild(railItem("city", k, k, count((c) => c.city === k))));
+  rail.scrollTop = keepTop;
+  if (had) { const again = railFind(had.kind, had.value); if (again) again.focus(); }
 }
-function openGuide() { guide.classList.add("open"); const on = list.querySelector(".row.on"); if (on) on.scrollIntoView({ block: "center" }); }
-/* Export the whole channel list (not just the tab shown) as CSV: number, name, location, category, description, status, favorite. */
+function railFind(kind, value) {
+  return Array.from(rail.querySelectorAll(".fi")).filter((b) => b.dataset.kind === kind && b.dataset.value === value)[0] || null;
+}
+function showScope() {
+  const label = filterLabel();
+  $("scopeBtn").textContent = label; $("filterBtn").textContent = label + " ▾"; $("scopeTtl").textContent = search ? "Search" : label;
+}
+function setFilter(kind, value, quiet) {
+  filter = { kind: kind, value: value || "" };
+  try { localStorage.setItem(FILTER_KEY, JSON.stringify(filter)); } catch (e) {}
+  if (search) { search = ""; $("q").value = ""; }
+  Array.from(rail.querySelectorAll(".fi")).forEach((b) => b.classList.toggle("on", b.dataset.kind === filter.kind && b.dataset.value === filter.value));
+  showScope(); buildGuide(false); drawBanner();
+  if (!quiet) toast(filter.kind === "all" ? "Browsing all channels" : "Browsing " + filterLabel() + ": CH + and CH − stay here", 2600);
+}
+function markGuide() {
+  Array.from(list.querySelectorAll(".row")).forEach((r) => r.classList.toggle("on", Number(r.dataset.i) === current));
+}
+function rowFor(ch, i, heads) {
+  const b = el("button", "row"); b.type = "button"; b.dataset.i = i;
+  b.appendChild(el("span", "n", numOf(ch, i)));
+  const main = el("span", "main");
+  main.appendChild(el("span", "t", ch.name));
+  const d = el("span", "d"), now = nowText(ch);
+  if (now) { d.appendChild(el("b", "", "Now: " + now)); d.appendChild(document.createTextNode("  ·  " + (ch.desc || ""))); } else d.textContent = ch.desc || "";
+  main.appendChild(d); b.appendChild(main);
+  /* place and type, leaving out whatever the heading or the filter already says */
+  const said = [filter.value].concat(heads || []);
+  const meta = (ch.city ? [ch.city, ch.network || ""] : [countryOf(ch), typeOf(ch)]).filter((x) => x && said.indexOf(x) === -1 && !(ch.city && x === "Independent")).join(" · ");
+  if (meta) b.appendChild(el("span", "meta", meta));
+  const dot = el("span", "dot" + (ch.off ? " off" : "")); dot.title = ch.off ? "Off air" : "On air"; b.appendChild(dot);
+  const star = el("span", "star" + (isFav(ch) ? " on" : ""), isFav(ch) ? "★" : "☆");
+  star.setAttribute("aria-label", isFav(ch) ? "Remove from favorites" : "Add to favorites");
+  star.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(ch); });
+  b.appendChild(star);
+  b.addEventListener("click", () => { tune(i); closeGuide(); });
+  return b;
+}
+/* headings depend on the filter: all = place then type; a type = by country; a country = by type; a city = none */
+function headsFor(ch) {
+  if (search || filter.kind === "fav" || filter.kind === "city") return ["", ""];
+  if (filter.kind === "type") return [filter.value === "Local stations" ? ch.city : countryOf(ch), ""];
+  if (filter.kind === "country") return [typeOf(ch), ch.city || ""];
+  return [groupLabel(ch), isBad(ch) ? "" : ch.city || typeOf(ch)];
+}
+function buildGuide(keep) {
+  const keepTop = list.scrollTop, focused = document.activeElement && list.contains(document.activeElement) ? document.activeElement.dataset.i : null;
+  const q = search.trim().toLowerCase();
+  const rows = [];
+  CHANNELS.forEach((ch, i) => {
+    if (hideOff && ch.off) return;
+    if (q) { if ((ch.name + " " + (ch.desc || "") + " " + countryOf(ch) + " " + (ch.city || "") + " " + typeOf(ch) + " " + numOf(ch, i)).toLowerCase().indexOf(q) === -1) return; }
+    else if (!matches(ch)) return;
+    rows.push({ ch: ch, i: i, h: headsFor(ch) });
+  });
+  /* keep each heading together, in the order it first appears (types follow the usual type order) */
+  const order = [], by = {};
+  rows.forEach((r) => { if (!by[r.h[0]]) { by[r.h[0]] = []; order.push(r.h[0]); } by[r.h[0]].push(r); });
+  if (!search && filter.kind === "country") order.sort((a, b) => TYPE_ORDER.indexOf(a) - TYPE_ORDER.indexOf(b));
+  list.innerHTML = "";
+  order.forEach((h) => {
+    if (h) list.appendChild(el("div", "grp", h + "  ·  " + by[h].length));
+    let sub = "";
+    by[h].forEach((r) => {
+      if (r.h[1] && r.h[1] !== sub) { sub = r.h[1]; list.appendChild(el("div", "grp sub", sub)); }
+      list.appendChild(rowFor(r.ch, r.i, search ? [] : r.h.concat(filter.kind === "all" && !r.ch.city ? [countryOf(r.ch) === r.h[0] ? r.h[0] : ""] : [])));
+    });
+  });
+  if (!rows.length) {
+    list.appendChild(el("div", "empty", q ? "No channel matches “" + search.trim() + "”." :
+      filter.kind === "fav" ? "No favorites yet. Tap the star beside a channel, press Right on a highlighted channel in the guide, or use the Fav button while watching." :
+      "No channels here" + (hideOff ? " while Hide off air is on." : ".")));
+  }
+  $("scopeTxt").textContent = rows.length + (rows.length === 1 ? " channel" : " channels") + (hideOff ? ", off air hidden" : "") + (q ? " found in all channels" : "");
+  $("scopeTtl").textContent = q ? "Search" : filterLabel();
+  markGuide();
+  if (keep) {
+    list.scrollTop = keepTop;
+    if (focused != null) { const again = list.querySelector('.row[data-i="' + focused + '"]'); if (again) again.focus(); }
+  } else {
+    const on = list.querySelector(".row.on");
+    if (on) on.scrollIntoView({ block: "center" }); else list.scrollTop = 0;
+  }
+}
+/* put the highlight on the channel being watched (or the first row), so the arrows start from there */
+function focusList() {
+  const r = list.querySelector(".row.on") || list.querySelector(".row");
+  if (r) { r.focus(); r.scrollIntoView({ block: "center" }); }
+}
+function focusRail() {
+  const r = rail.querySelector(".fi.on") || rail.querySelector(".fi");
+  if (r) { r.focus(); r.scrollIntoView({ block: "center" }); }
+}
+function openGuide(where) {
+  guide.classList.add("open"); $("dim").classList.add("open"); document.body.classList.add("guiding");
+  guide.classList.toggle("pick", where === "rail");
+  buildGuide(false);
+  setTimeout(() => { if (where === "rail") focusRail(); else focusList(); }, 60);
+  wake();
+}
+function closeGuide() {
+  guide.classList.remove("open", "pick"); $("dim").classList.remove("open"); document.body.classList.remove("guiding");
+  if (document.activeElement && guide.contains(document.activeElement)) document.activeElement.blur();
+  if (search) { search = ""; $("q").value = ""; }
+}
+/* Export the whole channel list as CSV. */
 function exportGuide() {
   const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
-  const lines = ["Number,Name,Location,Category,Description,Status,Favorite"];
+  const lines = ["Number,Name,Type,Country,City,Network,Description,Status,Favorite"];
   CHANNELS.forEach((ch, i) => {
-    lines.push([numOf(ch, i), ch.name, ch.city ? ch.city + " (US local)" : ch.group, ch.city ? ch.network : ch.category, ch.desc, ch.off ? "Off air" : "On air", isFav(ch) ? "Yes" : ""].map(esc).join(","));
+    lines.push([numOf(ch, i), ch.name, typeOf(ch), countryOf(ch), ch.city || "", ch.network || "", ch.desc, ch.off ? "Off air" : "On air", isFav(ch) ? "Yes" : ""].map(esc).join(","));
   });
   try {
-    const blob = new Blob(["\uFEFF" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+    const blob = new Blob(["﻿" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url; a.download = "red-macho-devil-tv-channels.csv";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     toast("Channel list exported (" + CHANNELS.length + " channels)", 3000);
-  } catch (e) {
-    toast("This screen cannot download files", 4000);
-  }
+  } catch (e) { toast("This screen cannot download files", 4000); }
   wake();
-}
-function closeGuide() {
-  guide.classList.remove("open");
-  if (document.activeElement && guide.contains(document.activeElement)) document.activeElement.blur();
-}
-const TABS = ["all", "on", "fav"];
-let tabMode = "all";
-function setTab(mode) {
-  if (mode === true) mode = "on"; else if (mode === false) mode = "all";
-  tabMode = mode;
-  onAirOnly = mode === "on"; favOnly = mode === "fav";
-  $("tabAll").classList.toggle("on", mode === "all");
-  $("tabOn").classList.toggle("on", mode === "on");
-  $("tabFav").classList.toggle("on", mode === "fav");
-  buildGuide();
-  if (favOnly) toast("Favorites: CH up and down now step through your favorites", 3500);
 }
 
 /* clock */
@@ -719,7 +851,6 @@ setInterval(applyVolume, 1500);
 $("start").addEventListener("click", () => { started = true; $("start").style.display = "none"; tune(current); wake(); });
 $("chUp").addEventListener("click", () => step(1));
 $("chDown").addEventListener("click", () => step(-1));
-$("skipOff").addEventListener("click", toggleSkip);
 $("last").addEventListener("click", lastChannel);
 $("pauseBtn").addEventListener("click", togglePause);
 $("backBtn").addEventListener("click", backThirty);
@@ -730,75 +861,122 @@ $("info").addEventListener("click", toggleBanner);
 $("volDown").addEventListener("click", () => setVolume(volume - 0.1));
 $("volUp").addEventListener("click", () => setVolume(volume + 0.1));
 $("vol").addEventListener("input", (e) => setVolume(parseFloat(e.target.value)));
-$("guideBtn").addEventListener("click", () => (guide.classList.contains("open") ? closeGuide() : openGuide()));
+$("guideBtn").addEventListener("click", () => (guideOpen() ? closeGuide() : openGuide("list")));
+$("scopeBtn").addEventListener("click", () => openGuide("rail"));
+$("filterBtn").addEventListener("click", () => { guide.classList.toggle("pick"); if (guide.classList.contains("pick")) focusRail(); else focusList(); });
+$("hideOff").addEventListener("click", toggleHideOff);
 $("exportGuide").addEventListener("click", exportGuide);
 $("full").addEventListener("click", toggleFull);
 $("closeGuide").addEventListener("click", closeGuide);
-$("tabAll").addEventListener("click", () => setTab("all"));
-$("tabOn").addEventListener("click", () => setTab("on"));
-$("tabFav").addEventListener("click", () => setTab("fav"));
+$("dim").addEventListener("click", closeGuide);
 $("favBtn").addEventListener("click", () => toggleFav(CHANNELS[current]));
 $("linkBtn").addEventListener("click", copyLink);
+$("q").addEventListener("input", (e) => { search = e.target.value; guide.classList.remove("pick"); buildGuide(false); });
+/* the rail: a click picks the filter and shows its channels; moving the highlight with a remote previews it */
+let railTimer = null;
+rail.addEventListener("click", (e) => {
+  const b = e.target.closest ? e.target.closest(".fi") : null; if (!b) return;
+  setFilter(b.dataset.kind, b.dataset.value);
+  guide.classList.remove("pick"); focusList();
+});
+rail.addEventListener("focusin", (e) => {
+  const b = e.target; if (!b.classList || !b.classList.contains("fi")) return;
+  clearTimeout(railTimer);
+  railTimer = setTimeout(() => { if (document.activeElement === b && (filter.kind !== b.dataset.kind || filter.value !== b.dataset.value)) setFilter(b.dataset.kind, b.dataset.value, true); }, 220);
+});
 screen_.addEventListener("load", applyVolume);
 ["pointermove", "pointerdown", "touchstart"].forEach((ev) => document.addEventListener(ev, () => { if (started) wake(); }, { passive: true }));
 /* a click or tap on the picture brings the controls up (and gives the page the keyboard back) */
 $("shield").addEventListener("click", () => { if (started) { wake(); document.activeElement && document.activeElement.blur && document.activeElement.blur(); } });
 $("shield").addEventListener("touchend", (e) => { if (started && uiHidden()) { e.preventDefault(); wake(); } }, { passive: false });
 
-/* keys */
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { window.rmtvBack(); e.preventDefault(); return; }
-  const guideOpen = guide.classList.contains("open");
-  const wasHidden = uiHidden();
-  if (started) wake();
-  const isSelect = e.key === "Enter" || e.keyCode === 13 || e.keyCode === 23;
-  if (guideOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
-    const at = TABS.indexOf(tabMode);
-    setTab(TABS[(at + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length]);
-    e.preventDefault(); return;
-  }
-  if (guideOpen && (e.key === "h" || e.key === "H" || e.key === "ContextMenu" || e.keyCode === 82)) {
-    const el = document.activeElement;
-    if (el && el.classList && el.classList.contains("row")) toggleFav(CHANNELS[Number(el.dataset.i)]);
-    e.preventDefault(); return;
-  }
-  if (guideOpen && isSelect) {
-    const el = document.activeElement;
-    if (el && guide.contains(el)) { el.click(); e.preventDefault(); }
+/* ---------- keys ---------- */
+function moveIn(box, sel, dir) {
+  const items = Array.from(box.querySelectorAll(sel));
+  const at = items.indexOf(document.activeElement);
+  if (at === -1) return false;
+  const next = items[at + dir];
+  if (!next) return "edge";
+  next.focus(); next.scrollIntoView({ block: "nearest" });
+  return true;
+}
+const HEAD_IDS = ["filterBtn", "hideOff", "exportGuide", "closeGuide"];
+function headIds() { return HEAD_IDS.filter((id) => $(id).offsetParent !== null); }
+function guideKeys(e) {
+  const a = document.activeElement, k = e.key;
+  const inList = a && list.contains(a), inRail = a && rail.contains(a), inHead = a && HEAD_IDS.indexOf(a.id) !== -1;
+  const isSelect = k === "Enter" || e.keyCode === 13 || e.keyCode === 23;
+  if (a && a.id === "q") {                       /* typing in the search box: only Down and Escape are ours */
+    if (k === "ArrowDown" || k === "Enter") { focusList(); e.preventDefault(); }
     return;
   }
-  if (!guideOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+  if (k === "h" || k === "H" || k === "ContextMenu" || e.keyCode === 82) {
+    if (inList) toggleFav(CHANNELS[Number(a.dataset.i)]);
+    e.preventDefault(); return;
+  }
+  if (k === "g" || k === "G") { closeGuide(); e.preventDefault(); return; }
+  if (isSelect) {
+    if (inRail) { setFilter(a.dataset.kind, a.dataset.value, true); guide.classList.remove("pick"); focusList(); }
+    else if (a && guide.contains(a)) a.click();
+    else focusList();
+    e.preventDefault(); return;
+  }
+  if (k === "ArrowUp" || k === "ArrowDown") {
+    const dir = k === "ArrowDown" ? 1 : -1;
+    if (inHead) { if (dir > 0) { if (guide.classList.contains("pick")) focusRail(); else focusList(); } }
+    else if (inRail) { if (moveIn(rail, ".fi", dir) === "edge" && dir < 0) $(headIds()[0]).focus(); }
+    else if (inList) { if (moveIn(list, ".row", dir) === "edge" && dir < 0) $(headIds()[0]).focus(); }
+    else focusList();
+    e.preventDefault(); return;
+  }
+  if (k === "ArrowLeft" || k === "ArrowRight") {
+    const dir = k === "ArrowRight" ? 1 : -1;
+    if (inHead) { const ids = headIds(), at = ids.indexOf(a.id); $(ids[Math.min(ids.length - 1, Math.max(0, at + dir))]).focus(); }
+    else if (inList && dir < 0) { if (rail.offsetParent === null) guide.classList.add("pick"); focusRail(); }
+    else if (inRail && dir > 0) { guide.classList.remove("pick"); focusList(); }
+    else if (inList && dir > 0) toggleFav(CHANNELS[Number(a.dataset.i)]);   /* Right on a channel: star it */
+    else if (!inList && !inRail) focusList();
+    e.preventDefault(); return;
+  }
+  if (k === "PageUp" || k === "PageDown") {
+    const box = inRail ? rail : list;
+    box.scrollTop += (k === "PageDown" ? 1 : -1) * box.clientHeight * 0.85;
+    e.preventDefault();
+  }
+}
+function typeDigit(d) {
+  typed = (typed + d).slice(-4);
+  $("entry").textContent = typed;
+  clearTimeout(typeTimer);
+  typeTimer = setTimeout(() => { const n = parseInt(typed, 10); typed = ""; $("entry").textContent = ""; tuneNumber(n); }, 1800);
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { window.rmtvBack(); e.preventDefault(); return; }
+  const wasHidden = uiHidden();
+  if (started) wake();
+  if (guideOpen()) { guideKeys(e); return; }
+  const isSelect = e.key === "Enter" || e.keyCode === 13 || e.keyCode === 23;
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
     /* first press only brings the overlay back; after that it moves along the buttons */
     const onBar = barIds().indexOf(document.activeElement && document.activeElement.id);
     if (wasHidden || onBar === -1) focusBar(barAt);
     else focusBar(onBar + (e.key === "ArrowRight" ? 1 : -1));
-    e.preventDefault();
-    return;
+    e.preventDefault(); return;
   }
-  if (!guideOpen && isSelect && !typed) {
+  if (isSelect && !typed) {
     const onBar = barIds().indexOf(document.activeElement && document.activeElement.id);
     if (wasHidden || onBar === -1) focusBar(barAt);          /* show the bar, light the last used button */
     else { barAt = onBar; document.activeElement.click(); }
-    e.preventDefault();
-    return;
-  }
-  if (guideOpen && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
-    /* in the guide the arrows move through the list (the browser moves the focus between rows) */
-    const rows = Array.from(list.querySelectorAll(".row"));
-    const at = rows.indexOf(document.activeElement);
-    const next = rows[at === -1 ? 0 : Math.min(rows.length - 1, Math.max(0, at + (e.key === "ArrowDown" ? 1 : -1)))];
-    if (next) next.focus();
-    e.preventDefault();
-    return;
+    e.preventDefault(); return;
   }
   if (e.key === "ArrowUp" || e.key === "PageUp") { step(1); e.preventDefault(); }
   else if (e.key === "ArrowDown" || e.key === "PageDown") { step(-1); e.preventDefault(); }
-  else if (e.key === "g" || e.key === "G") { guide.classList.contains("open") ? closeGuide() : openGuide(); }
+  else if (e.key === "g" || e.key === "G") { openGuide("list"); }
   else if (e.key === "m" || e.key === "M") { toggleMute(); }
   else if (e.key === "i" || e.key === "I") { toggleBanner(); }
   else if (!APP && (e.key === "+" || e.key === "=")) { setVolume(volume + 0.1); }
   else if (!APP && e.key === "-") { setVolume(volume - 0.1); }
-  else if (e.key === "s" || e.key === "S") { toggleSkip(); }
+  else if (e.key === "s" || e.key === "S") { toggleHideOff(); }
   else if (e.key === "l" || e.key === "L") { lastChannel(); }
   else if (e.key === "c" || e.key === "C") { toggleCC(); }
   else if (e.key === "p" || e.key === "P") { togglePause(); }
@@ -806,20 +984,15 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "x" || e.key === "X") { goLive(); }
   else if (e.key === "f" || e.key === "F") { toggleFull(); }
   else if (e.key === "h" || e.key === "H") { toggleFav(CHANNELS[current]); }
-  else if (e.key === "Enter" && typed) { const n = parseInt(typed, 10); typed = ""; $("entry").textContent = ""; tuneNumber(n); }
-  else if (/^[0-9]$/.test(e.key)) {
-    typed = (typed + e.key).slice(-3);
-    $("entry").textContent = typed;
-    clearTimeout(typeTimer);
-    typeTimer = setTimeout(() => { const n = parseInt(typed, 10); typed = ""; $("entry").textContent = ""; tuneNumber(n); }, 1800);
-  }
+  else if (e.key === "Enter" && typed) { clearTimeout(typeTimer); const n = parseInt(typed, 10); typed = ""; $("entry").textContent = ""; tuneNumber(n); }
+  else if (/^[0-9]$/.test(e.key)) { typeDigit(e.key); }
 });
 
 /* swipe up or down on a phone to change channel */
 let touchY = null;
 document.addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
 document.addEventListener("touchend", (e) => {
-  if (touchY === null || guide.classList.contains("open")) return;
+  if (touchY === null || guideOpen()) return;
   const dy = e.changedTouches[0].clientY - touchY;
   if (Math.abs(dy) > 60) step(dy < 0 ? 1 : -1);
   touchY = null;
@@ -830,20 +1003,22 @@ document.addEventListener("touchend", (e) => {
   const versionOf = (text) => (text.match(/<title>[^<]*\bRev(\d+)/i) || [])[1];
   const running = versionOf("<title>" + document.title + "</title>");
   setInterval(() => {
-    fetch("tv.html?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).then((text) => {
+    fetch(PAGE + "?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).then((text) => {
       const latest = versionOf(text);
-      if (latest && running && latest !== running) location.replace(location.pathname + "?ch=" + slugOf((CHANNELS[current] || {}).name) + "&t=" + Date.now());
+      if (latest && running && latest !== running && !guideOpen()) location.replace(location.pathname + "?ch=" + slugOf((CHANNELS[current] || {}).name) + "&t=" + Date.now());
     }).catch(() => {});
   }, 5 * 60 * 1000);
 })();
 
-/* start: last channel on this device, else the first. Sound waits for a tap. */
+/* start: the bookmarked channel, else the last channel on this device, else the first. Sound waits for a tap. */
 (function init() {
   if (APP) document.body.classList.add("app");
-  $("ver").textContent = "TV " + VERSION + (APP ? " \u00b7 App " + APP : "");
-  showSkip();
+  $("ver").textContent = "TV " + VERSION + (APP ? " · App " + APP : "");
+  showHideOff();
   fetch("channels.json", { cache: "no-store" }).then((r) => r.json()).then((listed) => {
     CHANNELS = listed;
+    /* a saved filter that no longer exists (a renamed city, say) falls back to everything */
+    if (filter.kind !== "all" && filter.kind !== "fav" && !CHANNELS.some(matches)) filter = { kind: "all", value: "" };
     let start = 0, wanted = "";
     try { wanted = new URLSearchParams(location.search).get("ch") || ""; } catch (e) {}
     if (wanted) {
@@ -853,7 +1028,7 @@ document.addEventListener("touchend", (e) => {
       try { const f = findChannel(localStorage.getItem(KEY)); if (f >= 0) start = f; } catch (e) {}
     }
     current = start; previous = start;
-    buildGuide();
+    buildRail(); showScope(); buildGuide(false);
     tune(start, { quiet: !started });
     loadEpg();
     setInterval(loadEpg, 10 * 60 * 1000);
