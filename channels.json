@@ -171,8 +171,17 @@
     "off": false
   },
   {
-    "name": "ABC News Live",
+    "name": "CBS News Miami",
     "number": 20,
+    "group": "United States",
+    "category": "News",
+    "url": "https://lineup.cbsivideo.com/playout/8796731e-7ce7-4bcf-bb04-41ef5a969c62/master.m3u8",
+    "desc": "CBS News Miami, CBS's local news stream for that city. Shows a CBS placeholder card when no local newscast is on.",
+    "off": false
+  },
+  {
+    "name": "ABC News Live",
+    "number": 21,
     "group": "United States",
     "category": "News",
     "url": "https://pb-0n3n2ej0w8pl9.akamaized.net/ABCNewsLive_Disney.m3u8",
@@ -2305,16 +2314,8 @@
     "risk": "high"
   },
   {
-    "name": "CBS News Miami",
-    "number": 900,
-    "group": "Probably bad (off air or not working)",
-    "url": "https://cbsn-mia.cbsnstream.cbsnews.com/out/v1/ac174b7938264d24ae27e56f6584bca0/master.m3u8",
-    "desc": "CBS News Miami, CBS's local news stream for that city. Shows a CBS placeholder card when no local newscast is on.",
-    "off": false
-  },
-  {
     "name": "ABC News Live 1",
-    "number": 901,
+    "number": 900,
     "group": "Probably bad (off air or not working)",
     "url": "https://abcnews-streams.akamaized.net/hls/live/2023560/abcnewshudson1/master.m3u8",
     "desc": "ABC News Live 1, one of ABC's ten extra event feeds. Shows ABC's placeholder card until ABC puts an event on it.",
@@ -2322,7 +2323,7 @@
   },
   {
     "name": "ABC News Live 2",
-    "number": 902,
+    "number": 901,
     "group": "Probably bad (off air or not working)",
     "url": "https://abcnews-streams.akamaized.net/hls/live/2023561/abcnewshudson2/master.m3u8",
     "desc": "ABC News Live 2, one of ABC's ten extra event feeds. Shows ABC's placeholder card until ABC puts an event on it.",
@@ -2330,7 +2331,7 @@
   },
   {
     "name": "Bloomberg TV Asia",
-    "number": 903,
+    "number": 902,
     "group": "Probably bad (off air or not working)",
     "url": "https://bloomberg.com/media-manifest/streams/asia.m3u8",
     "desc": "Bloomberg TV Asia feed, business and markets news.",
@@ -2338,7 +2339,7 @@
   },
   {
     "name": "Bloomberg TV Asia Live Event",
-    "number": 904,
+    "number": 903,
     "group": "Probably bad (off air or not working)",
     "url": "https://bloomberg.com/media-manifest/streams/asia-event.m3u8",
     "desc": "Bloomberg Asia live event feed. Shows a waiting card until an event is on.",
@@ -2346,7 +2347,7 @@
   },
   {
     "name": "Bloomberg TV Europe",
-    "number": 905,
+    "number": 904,
     "group": "Probably bad (off air or not working)",
     "url": "https://bloomberg.com/media-manifest/streams/eu.m3u8",
     "desc": "Bloomberg TV Europe feed, business and markets news.",
@@ -2354,7 +2355,7 @@
   },
   {
     "name": "Bloomberg TV Europe Live Event",
-    "number": 906,
+    "number": 905,
     "group": "Probably bad (off air or not working)",
     "url": "https://bloomberg.com/media-manifest/streams/eu-event.m3u8",
     "desc": "Bloomberg Europe, Middle East and Africa live event feed. Shows a waiting card until an event is on.",
@@ -2362,7 +2363,7 @@
   },
   {
     "name": "i24NEWS English World",
-    "number": 907,
+    "number": 906,
     "group": "Probably bad (off air or not working)",
     "url": "https://hlspackager.akamaized.net/live/DB/i24_ENGLISH/HLS/i24_ENGLISH.m3u8",
     "desc": "i24NEWS English, second address (the international feed). Israel and Middle East news.",
@@ -2370,7 +2371,7 @@
   },
   {
     "name": "Makan 33 (Kan Arabic)",
-    "number": 908,
+    "number": 907,
     "group": "Probably bad (off air or not working)",
     "url": "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/makan/live.livx/playlist.m3u8",
     "desc": "Makan 33, Kan's Arabic language channel, Israeli public broadcaster. News in Arabic.",
@@ -2378,7 +2379,7 @@
   },
   {
     "name": "OAN",
-    "number": 909,
+    "number": 908,
     "group": "Probably bad (off air or not working)",
     "url": "https://a-cdn.klowdtv.com/live1/oan_720p/playlist.m3u8",
     "desc": "One America News, US conservative cable news channel. Showed a still picture, not live news, when tested.",
@@ -2386,7 +2387,7 @@
   },
   {
     "name": "ABC WWAY 3 (Wilmington NC)",
-    "number": 910,
+    "number": 909,
     "group": "Probably bad (off air or not working)",
     "url": "https://townnews.g-mana.live/media/027a05c7-43b6-49eb-ad10-a0c0f10a0754/main.m3u8",
     "desc": "WWAY ABC 3, local news station in Wilmington, North Carolina. Showed a station slate when tested.",
@@ -2394,7 +2395,7 @@
   },
   {
     "name": "CBN News",
-    "number": 911,
+    "number": 910,
     "group": "Probably bad (off air or not working)",
     "url": "https://fastly.live.brightcove.com/6380396819112/us-east-1/734546207001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiczFpM3ZpLmVncmVzcy50N2M3emwiLCJhY2NvdW50X2lkIjoiNzM0NTQ2MjA3MDAxIiwiZWhuIjoiZmFzdGx5LmxpdmUuYnJpZ2h0Y292ZS5jb20iLCJpc3MiOiJibGl2ZS1wbGF5YmFjay1zb3VyY2UtYXBpIiwic3ViIjoicGF0aG1hcHRva2VuIiwiYXVkIjpbIjczNDU0NjIwNzAwMSJdLCJqdGkiOiI2MzgwMzk2ODE5MTEyIn0.GDYp4IWtzwPkupEWeeOavnioVknO-Ev3UGlHvM1rE6I/playlist-hls.m3u8",
     "desc": "CBN News, Christian Broadcasting Network news coverage. Showed a talk show, not a news broadcast, when tested.",
@@ -2402,7 +2403,7 @@
   },
   {
     "name": "News of the World USA",
-    "number": 912,
+    "number": 911,
     "group": "Probably bad (off air or not working)",
     "url": "https://live.nowtelly.com/now_usa/live_usa/playlist.m3u8",
     "desc": "News of the World USA, news channel. (Details not confirmed.) Showed a logo slate when tested.",
@@ -2410,7 +2411,7 @@
   },
   {
     "name": "NFL Network",
-    "number": 913,
+    "number": 912,
     "group": "Probably bad (off air or not working)",
     "url": "https://ac-009.live.p7s1video.net/e0e064c8/t_004/ran-nflnetwork-de-hd/cenc-default.mpd",
     "desc": "NFL Network, American football, from a German broadcaster host. Encrypted (DRM): will not play in a browser.",
@@ -2419,7 +2420,7 @@
   },
   {
     "name": "Tennis Channel",
-    "number": 914,
+    "number": 913,
     "group": "Probably bad (off air or not working)",
     "url": "https://ac-009.live.p7s1video.net/e335a8ac/t_009/tennis-channel-hd/cenc-default.mpd",
     "desc": "Tennis Channel, tennis matches and shows. Encrypted (DRM): will not play in a browser.",
