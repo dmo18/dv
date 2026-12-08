@@ -1046,8 +1046,20 @@
     "off": false
   },
   {
-    "name": "Fox 10 Phoenix (KSAZ)",
+    "name": "CBS 3 Phoenix (KTVK)",
     "number": 162,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Arizona",
+    "city": "Phoenix",
+    "network": "CBS",
+    "url": "https://amg00312-amg00312c59-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c59-amgplt0022/playlist.m3u8",
+    "desc": "CBS 3 Phoenix (KTVK): Arizona local news and weather.",
+    "off": false
+  },
+  {
+    "name": "Fox 10 Phoenix (KSAZ)",
+    "number": 163,
     "group": "US local stations",
     "country": "United States",
     "state": "Arizona",
@@ -1059,7 +1071,7 @@
   },
   {
     "name": "Scottsdale Channel 11",
-    "number": 163,
+    "number": 164,
     "group": "US local stations",
     "country": "United States",
     "state": "Arizona",
@@ -1071,7 +1083,7 @@
   },
   {
     "name": "ABC 9 Tucson (KGUN)",
-    "number": 164,
+    "number": 165,
     "group": "US local stations",
     "country": "United States",
     "state": "Arizona",
@@ -1083,7 +1095,7 @@
   },
   {
     "name": "ABC 23 Bakersfield (KERO)",
-    "number": 165,
+    "number": 170,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1095,7 +1107,7 @@
   },
   {
     "name": "CBS News Bay Area",
-    "number": 166,
+    "number": 171,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1107,7 +1119,7 @@
   },
   {
     "name": "NBC Bay Area (KNTV)",
-    "number": 167,
+    "number": 172,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1119,7 +1131,7 @@
   },
   {
     "name": "Fox 2 San Francisco (KTVU)",
-    "number": 168,
+    "number": 173,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1131,7 +1143,7 @@
   },
   {
     "name": "KQED-DT2 San Francisco",
-    "number": 169,
+    "number": 174,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1143,7 +1155,7 @@
   },
   {
     "name": "SFGovTV2",
-    "number": 170,
+    "number": 175,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1155,7 +1167,7 @@
   },
   {
     "name": "CBS News Los Angeles",
-    "number": 171,
+    "number": 176,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1167,7 +1179,7 @@
   },
   {
     "name": "Fox 11 Los Angeles (KTTV)",
-    "number": 172,
+    "number": 177,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1179,7 +1191,7 @@
   },
   {
     "name": "WeHoTV",
-    "number": 173,
+    "number": 178,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1191,7 +1203,7 @@
   },
   {
     "name": "The City of Marina",
-    "number": 174,
+    "number": 179,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1203,7 +1215,7 @@
   },
   {
     "name": "CBS News Sacramento",
-    "number": 175,
+    "number": 180,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1215,7 +1227,7 @@
   },
   {
     "name": "ABC 10 San Diego (KGTV)",
-    "number": 176,
+    "number": 181,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1226,8 +1238,20 @@
     "off": false
   },
   {
+    "name": "NBC 7 San Diego (KNSD)",
+    "number": 182,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "California",
+    "city": "San Diego",
+    "network": "NBC",
+    "url": "https://d368vp0qqzvkid.cloudfront.net/11603/88889712/hls/master.m3u8?ads.xumo_channelId=88889712a&ads.xumo_ifaType=&ads.xumo_providerId=3820&ads.xumo_providerName=NBCNSD",
+    "desc": "NBC 7 San Diego (KNSD): local news and weather for San Diego.",
+    "off": false
+  },
+  {
     "name": "NBC 5 Colorado Springs (KOAA)",
-    "number": 180,
+    "number": 185,
     "group": "US local stations",
     "country": "United States",
     "state": "Colorado",
@@ -1239,7 +1263,7 @@
   },
   {
     "name": "ABC 7 Denver (KMGH)",
-    "number": 181,
+    "number": 186,
     "group": "US local stations",
     "country": "United States",
     "state": "Colorado",
@@ -1251,7 +1275,7 @@
   },
   {
     "name": "CBS News Colorado",
-    "number": 182,
+    "number": 187,
     "group": "US local stations",
     "country": "United States",
     "state": "Colorado",
@@ -1263,7 +1287,7 @@
   },
   {
     "name": "NBC Connecticut (WVIT)",
-    "number": 185,
+    "number": 190,
     "group": "US local stations",
     "country": "United States",
     "state": "Connecticut",
@@ -1275,7 +1299,7 @@
   },
   {
     "name": "NBC 4 Washington (WRC)",
-    "number": 190,
+    "number": 195,
     "group": "US local stations",
     "country": "United States",
     "state": "District of Columbia",
@@ -1287,7 +1311,7 @@
   },
   {
     "name": "Fox 5 Washington (WTTG)",
-    "number": 191,
+    "number": 196,
     "group": "US local stations",
     "country": "United States",
     "state": "District of Columbia",
@@ -1299,7 +1323,7 @@
   },
   {
     "name": "Fox 5 Washington (WTTG) backup",
-    "number": 192,
+    "number": 197,
     "group": "US local stations",
     "country": "United States",
     "state": "District of Columbia",
@@ -1311,7 +1335,7 @@
   },
   {
     "name": "DC Council Hearing Room 120",
-    "number": 193,
+    "number": 198,
     "group": "US local stations",
     "country": "United States",
     "state": "District of Columbia",
@@ -1323,7 +1347,7 @@
   },
   {
     "name": "Fox 4 Fort Myers (WFTX)",
-    "number": 195,
+    "number": 200,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1335,7 +1359,7 @@
   },
   {
     "name": "CBS 47 Jacksonville (WJAX)",
-    "number": 196,
+    "number": 201,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1347,7 +1371,7 @@
   },
   {
     "name": "News4JAX Jacksonville (WJXT)",
-    "number": 197,
+    "number": 202,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1358,8 +1382,32 @@
     "off": false
   },
   {
+    "name": "ABC 10 Miami (WPLG Local 10)",
+    "number": 203,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Florida",
+    "city": "Miami",
+    "network": "ABC",
+    "url": "https://d2jy668awuauer.cloudfront.net/v1/master/77872db67918a151b697b5fbc23151e5765767dc/wplginc_PROD_wplg_9a735077-eccb-4adb-9630-34d51840431c_LE/live/out/wplginc-wplgott-hls-v7/live.m3u8",
+    "desc": "Local 10 News 24/7 from WPLG, Miami and South Florida (ABC channel 10). Live news, weather and traffic.",
+    "off": false
+  },
+  {
+    "name": "CBS 4 Miami (WFOR)",
+    "number": 204,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Florida",
+    "city": "Miami",
+    "network": "CBS",
+    "url": "https://lineup.cbsivideo.com/playout/8796731e-7ce7-4bcf-bb04-41ef5a969c62/master.m3u8",
+    "desc": "CBS News Miami (WFOR channel 4): South Florida local news, weather and sports.",
+    "off": false
+  },
+  {
     "name": "NBC 6 Miami (WTVJ)",
-    "number": 198,
+    "number": 205,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1371,7 +1419,7 @@
   },
   {
     "name": "NBC 6 Miami (WTVJ) backup",
-    "number": 199,
+    "number": 206,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1383,7 +1431,7 @@
   },
   {
     "name": "WSVN 7News",
-    "number": 200,
+    "number": 207,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1395,7 +1443,7 @@
   },
   {
     "name": "City of Pompano Beach",
-    "number": 201,
+    "number": 208,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1407,7 +1455,7 @@
   },
   {
     "name": "ABC 9 Orlando (WFTV)",
-    "number": 202,
+    "number": 209,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1419,7 +1467,7 @@
   },
   {
     "name": "Fox 35 Orlando (WOFL)",
-    "number": 203,
+    "number": 210,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1431,7 +1479,7 @@
   },
   {
     "name": "ABC 27 Tallahassee (WTXL)",
-    "number": 204,
+    "number": 211,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1443,7 +1491,7 @@
   },
   {
     "name": "ABC Tampa Bay 28 (WFTS)",
-    "number": 205,
+    "number": 212,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1455,7 +1503,7 @@
   },
   {
     "name": "Fox 13 Tampa (WTVT)",
-    "number": 206,
+    "number": 213,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1467,7 +1515,7 @@
   },
   {
     "name": "NBC 5 West Palm Beach (WPTV)",
-    "number": 207,
+    "number": 214,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1479,7 +1527,7 @@
   },
   {
     "name": "City of Fort Pierce",
-    "number": 208,
+    "number": 215,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1491,7 +1539,7 @@
   },
   {
     "name": "ABC 2 Atlanta (WSB)",
-    "number": 210,
+    "number": 220,
     "group": "US local stations",
     "country": "United States",
     "state": "Georgia",
@@ -1502,8 +1550,32 @@
     "off": false
   },
   {
+    "name": "CBS 46 Atlanta (WANF)",
+    "number": 221,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Georgia",
+    "city": "Atlanta",
+    "network": "CBS",
+    "url": "https://amg00312-amg00312c28-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c28-amgplt0022/playlist.m3u8",
+    "desc": "CBS 46 Atlanta (WANF): Atlanta local news and weather.",
+    "off": false
+  },
+  {
+    "name": "Fox 5 Atlanta (WAGA)",
+    "number": 222,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Georgia",
+    "city": "Atlanta",
+    "network": "Fox",
+    "url": "https://amg00488-foxdigital-fox5atlantawaga-vizious-3m41r.amagi.tv/playlist/amg00488-foxdigital-fox5atlantawaga-vizious/playlist.m3u8",
+    "desc": "Fox 5 Atlanta (WAGA): Atlanta local news and weather. Low resolution (384x216).",
+    "off": false
+  },
+  {
     "name": "NBC 41 Macon (WMGT)",
-    "number": 211,
+    "number": 223,
     "group": "US local stations",
     "country": "United States",
     "state": "Georgia",
@@ -1515,7 +1587,7 @@
   },
   {
     "name": "ABC 6 Boise (KIVI)",
-    "number": 215,
+    "number": 225,
     "group": "US local stations",
     "country": "United States",
     "state": "Idaho",
@@ -1527,7 +1599,7 @@
   },
   {
     "name": "ABC7 Chicago (WLS)",
-    "number": 220,
+    "number": 230,
     "group": "US local stations",
     "country": "United States",
     "state": "Illinois",
@@ -1539,7 +1611,7 @@
   },
   {
     "name": "CBS News Chicago",
-    "number": 221,
+    "number": 231,
     "group": "US local stations",
     "country": "United States",
     "state": "Illinois",
@@ -1551,7 +1623,7 @@
   },
   {
     "name": "NBC 5 Chicago (WMAQ)",
-    "number": 222,
+    "number": 232,
     "group": "US local stations",
     "country": "United States",
     "state": "Illinois",
@@ -1563,7 +1635,7 @@
   },
   {
     "name": "Fox 32 Chicago (WFLD)",
-    "number": 223,
+    "number": 233,
     "group": "US local stations",
     "country": "United States",
     "state": "Illinois",
@@ -1575,7 +1647,7 @@
   },
   {
     "name": "ABC 36 Lexington (WTVQ)",
-    "number": 225,
+    "number": 235,
     "group": "US local stations",
     "country": "United States",
     "state": "Kentucky",
@@ -1587,7 +1659,7 @@
   },
   {
     "name": "NBC 18 Lexington (WLEX)",
-    "number": 226,
+    "number": 236,
     "group": "US local stations",
     "country": "United States",
     "state": "Kentucky",
@@ -1599,7 +1671,7 @@
   },
   {
     "name": "ABC 3 Lafayette (KATC)",
-    "number": 230,
+    "number": 240,
     "group": "US local stations",
     "country": "United States",
     "state": "Louisiana",
@@ -1611,7 +1683,7 @@
   },
   {
     "name": "ABC 2 Baltimore (WMAR)",
-    "number": 235,
+    "number": 245,
     "group": "US local stations",
     "country": "United States",
     "state": "Maryland",
@@ -1623,7 +1695,7 @@
   },
   {
     "name": "CBS News Baltimore",
-    "number": 236,
+    "number": 246,
     "group": "US local stations",
     "country": "United States",
     "state": "Maryland",
@@ -1635,7 +1707,7 @@
   },
   {
     "name": "CBS News Boston",
-    "number": 240,
+    "number": 250,
     "group": "US local stations",
     "country": "United States",
     "state": "Massachusetts",
@@ -1647,7 +1719,7 @@
   },
   {
     "name": "NBC10 Boston (WBTS)",
-    "number": 241,
+    "number": 251,
     "group": "US local stations",
     "country": "United States",
     "state": "Massachusetts",
@@ -1658,8 +1730,20 @@
     "off": false
   },
   {
+    "name": "Fox 25 Boston (WFXT)",
+    "number": 252,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Massachusetts",
+    "city": "Boston",
+    "network": "Fox",
+    "url": "https://amg00327-coxmediagroup-wfxtbreakingnews-vizious-bu33h.amagi.tv/ts-eu-w1-n2/playlist/amg00327-coxmediagroup-wfxtbreakingnews-vizious/playlist.m3u8",
+    "desc": "Fox 25 Boston (WFXT): Boston local news and weather. Low resolution.",
+    "off": false
+  },
+  {
     "name": "CBS News Detroit",
-    "number": 245,
+    "number": 255,
     "group": "US local stations",
     "country": "United States",
     "state": "Michigan",
@@ -1671,7 +1755,7 @@
   },
   {
     "name": "Fox 2 Detroit (WJBK)",
-    "number": 246,
+    "number": 256,
     "group": "US local stations",
     "country": "United States",
     "state": "Michigan",
@@ -1683,7 +1767,7 @@
   },
   {
     "name": "Fox 2 Detroit (WJBK) backup",
-    "number": 247,
+    "number": 257,
     "group": "US local stations",
     "country": "United States",
     "state": "Michigan",
@@ -1695,7 +1779,7 @@
   },
   {
     "name": "Fox 17 Grand Rapids (WXMI)",
-    "number": 248,
+    "number": 258,
     "group": "US local stations",
     "country": "United States",
     "state": "Michigan",
@@ -1707,7 +1791,7 @@
   },
   {
     "name": "ABC 6 Austin MN (KAAL)",
-    "number": 250,
+    "number": 260,
     "group": "US local stations",
     "country": "United States",
     "state": "Minnesota",
@@ -1719,7 +1803,7 @@
   },
   {
     "name": "ABC 10 Duluth (WDIO)",
-    "number": 251,
+    "number": 261,
     "group": "US local stations",
     "country": "United States",
     "state": "Minnesota",
@@ -1731,7 +1815,7 @@
   },
   {
     "name": "ABC 5 Minneapolis (KSTP)",
-    "number": 252,
+    "number": 262,
     "group": "US local stations",
     "country": "United States",
     "state": "Minnesota",
@@ -1743,7 +1827,7 @@
   },
   {
     "name": "CBS News Minnesota",
-    "number": 253,
+    "number": 263,
     "group": "US local stations",
     "country": "United States",
     "state": "Minnesota",
@@ -1755,7 +1839,7 @@
   },
   {
     "name": "Fox 9 Minneapolis (KMSP)",
-    "number": 254,
+    "number": 264,
     "group": "US local stations",
     "country": "United States",
     "state": "Minnesota",
@@ -1767,7 +1851,7 @@
   },
   {
     "name": "Fox 25 Biloxi (WXXV)",
-    "number": 255,
+    "number": 265,
     "group": "US local stations",
     "country": "United States",
     "state": "Mississippi",
@@ -1779,7 +1863,7 @@
   },
   {
     "name": "CBS 4 Columbus MS (WCBI)",
-    "number": 256,
+    "number": 266,
     "group": "US local stations",
     "country": "United States",
     "state": "Mississippi",
@@ -1791,7 +1875,7 @@
   },
   {
     "name": "Fox 23 Cape Girardeau (KBSI)",
-    "number": 260,
+    "number": 270,
     "group": "US local stations",
     "country": "United States",
     "state": "Missouri",
@@ -1802,8 +1886,20 @@
     "off": false
   },
   {
+    "name": "CBS 5 Kansas City (KCTV)",
+    "number": 271,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Missouri",
+    "city": "Kansas City",
+    "network": "CBS",
+    "url": "https://amg00312-amg00312c41-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c41-amgplt0022/playlist.m3u8",
+    "desc": "CBS 5 Kansas City (KCTV): local news and weather.",
+    "off": false
+  },
+  {
     "name": "NBC 41 Kansas City (KSHB)",
-    "number": 261,
+    "number": 272,
     "group": "US local stations",
     "country": "United States",
     "state": "Missouri",
@@ -1814,8 +1910,20 @@
     "off": false
   },
   {
+    "name": "CBS 4 St. Louis (KMOV)",
+    "number": 273,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Missouri",
+    "city": "St. Louis",
+    "network": "CBS",
+    "url": "https://amg00312-amg00312c44-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c44-amgplt0022/playlist.m3u8",
+    "desc": "CBS 4 St. Louis (KMOV): local news and weather.",
+    "off": false
+  },
+  {
     "name": "CBS 2 Billings (KTVQ)",
-    "number": 265,
+    "number": 275,
     "group": "US local stations",
     "country": "United States",
     "state": "Montana",
@@ -1827,7 +1935,7 @@
   },
   {
     "name": "CBS 7 Bozeman (KBZK)",
-    "number": 266,
+    "number": 276,
     "group": "US local stations",
     "country": "United States",
     "state": "Montana",
@@ -1839,7 +1947,7 @@
   },
   {
     "name": "CBS 3 Great Falls (KRTV)",
-    "number": 267,
+    "number": 277,
     "group": "US local stations",
     "country": "United States",
     "state": "Montana",
@@ -1851,7 +1959,7 @@
   },
   {
     "name": "NBC 12 Helena (KTVH)",
-    "number": 268,
+    "number": 278,
     "group": "US local stations",
     "country": "United States",
     "state": "Montana",
@@ -1863,7 +1971,7 @@
   },
   {
     "name": "CBS 8 Missoula (KPAX)",
-    "number": 269,
+    "number": 279,
     "group": "US local stations",
     "country": "United States",
     "state": "Montana",
@@ -1875,7 +1983,7 @@
   },
   {
     "name": "CBS 3 Omaha (KMTV)",
-    "number": 270,
+    "number": 280,
     "group": "US local stations",
     "country": "United States",
     "state": "Nebraska",
@@ -1887,7 +1995,7 @@
   },
   {
     "name": "ABC 13 Las Vegas (KTNV)",
-    "number": 275,
+    "number": 285,
     "group": "US local stations",
     "country": "United States",
     "state": "Nevada",
@@ -1899,7 +2007,7 @@
   },
   {
     "name": "ABC 13 Las Vegas (KTNV) backup",
-    "number": 276,
+    "number": 286,
     "group": "US local stations",
     "country": "United States",
     "state": "Nevada",
@@ -1911,7 +2019,7 @@
   },
   {
     "name": "KPVM-LD 25.1 Pahrump",
-    "number": 277,
+    "number": 287,
     "group": "US local stations",
     "country": "United States",
     "state": "Nevada",
@@ -1923,7 +2031,7 @@
   },
   {
     "name": "NBC 4 Albuquerque (KOB)",
-    "number": 280,
+    "number": 290,
     "group": "US local stations",
     "country": "United States",
     "state": "New Mexico",
@@ -1935,7 +2043,7 @@
   },
   {
     "name": "CBS News New York",
-    "number": 285,
+    "number": 295,
     "group": "US local stations",
     "country": "United States",
     "state": "New York",
@@ -1947,7 +2055,7 @@
   },
   {
     "name": "NBC4 New York (WNBC)",
-    "number": 286,
+    "number": 296,
     "group": "US local stations",
     "country": "United States",
     "state": "New York",
@@ -1959,7 +2067,7 @@
   },
   {
     "name": "Fox 5 New York (WNYW)",
-    "number": 287,
+    "number": 297,
     "group": "US local stations",
     "country": "United States",
     "state": "New York",
@@ -1971,7 +2079,7 @@
   },
   {
     "name": "NBC 10 Rochester (WHEC)",
-    "number": 288,
+    "number": 298,
     "group": "US local stations",
     "country": "United States",
     "state": "New York",
@@ -1983,7 +2091,7 @@
   },
   {
     "name": "ABC 9 Charlotte (WSOC)",
-    "number": 290,
+    "number": 300,
     "group": "US local stations",
     "country": "United States",
     "state": "North Carolina",
@@ -1995,7 +2103,7 @@
   },
   {
     "name": "ABC 9 Cincinnati (WCPO)",
-    "number": 295,
+    "number": 305,
     "group": "US local stations",
     "country": "United States",
     "state": "Ohio",
@@ -2007,7 +2115,7 @@
   },
   {
     "name": "ABC 5 Cleveland (WEWS)",
-    "number": 296,
+    "number": 306,
     "group": "US local stations",
     "country": "United States",
     "state": "Ohio",
@@ -2019,7 +2127,7 @@
   },
   {
     "name": "NBC 3 Cleveland (WKYC)",
-    "number": 297,
+    "number": 307,
     "group": "US local stations",
     "country": "United States",
     "state": "Ohio",
@@ -2031,7 +2139,7 @@
   },
   {
     "name": "CBS 9 Oklahoma City (KWTV)",
-    "number": 300,
+    "number": 310,
     "group": "US local stations",
     "country": "United States",
     "state": "Oklahoma",
@@ -2043,7 +2151,7 @@
   },
   {
     "name": "NBC 2 Tulsa (KJRH)",
-    "number": 301,
+    "number": 311,
     "group": "US local stations",
     "country": "United States",
     "state": "Oklahoma",
@@ -2054,8 +2162,20 @@
     "off": false
   },
   {
+    "name": "Fox 12 Portland (KPTV)",
+    "number": 315,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Oregon",
+    "city": "Portland",
+    "network": "Fox",
+    "url": "https://amg00312-amg00312c43-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c43-amgplt0022/playlist.m3u8",
+    "desc": "Fox 12 Portland (KPTV): Oregon local news and weather.",
+    "off": false
+  },
+  {
     "name": "CBS News Philly",
-    "number": 305,
+    "number": 320,
     "group": "US local stations",
     "country": "United States",
     "state": "Pennsylvania",
@@ -2067,7 +2187,7 @@
   },
   {
     "name": "NBC 10 Philadelphia (WCAU)",
-    "number": 306,
+    "number": 321,
     "group": "US local stations",
     "country": "United States",
     "state": "Pennsylvania",
@@ -2079,7 +2199,7 @@
   },
   {
     "name": "Fox 29 Philadelphia (WTXF)",
-    "number": 307,
+    "number": 322,
     "group": "US local stations",
     "country": "United States",
     "state": "Pennsylvania",
@@ -2091,7 +2211,7 @@
   },
   {
     "name": "CBS News Pittsburgh",
-    "number": 308,
+    "number": 323,
     "group": "US local stations",
     "country": "United States",
     "state": "Pennsylvania",
@@ -2103,7 +2223,7 @@
   },
   {
     "name": "NBC 10 Providence (WJAR)",
-    "number": 310,
+    "number": 325,
     "group": "US local stations",
     "country": "United States",
     "state": "Rhode Island",
@@ -2115,7 +2235,7 @@
   },
   {
     "name": "WGGS-DT2 Greenville",
-    "number": 315,
+    "number": 330,
     "group": "US local stations",
     "country": "United States",
     "state": "South Carolina",
@@ -2127,7 +2247,7 @@
   },
   {
     "name": "CBS 12 Chattanooga (WDEF)",
-    "number": 320,
+    "number": 335,
     "group": "US local stations",
     "country": "United States",
     "state": "Tennessee",
@@ -2139,7 +2259,7 @@
   },
   {
     "name": "CBS 5 Nashville (WTVF)",
-    "number": 321,
+    "number": 336,
     "group": "US local stations",
     "country": "United States",
     "state": "Tennessee",
@@ -2151,7 +2271,7 @@
   },
   {
     "name": "NBC 5 Dallas (KXAS)",
-    "number": 325,
+    "number": 340,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2163,7 +2283,7 @@
   },
   {
     "name": "Fox 4 Dallas (KDFW)",
-    "number": 326,
+    "number": 341,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2175,7 +2295,7 @@
   },
   {
     "name": "Fox 4 Dallas Fort Worth (KDFW)",
-    "number": 327,
+    "number": 342,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2187,7 +2307,7 @@
   },
   {
     "name": "Fox 26 Houston (KRIV)",
-    "number": 328,
+    "number": 343,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2199,7 +2319,7 @@
   },
   {
     "name": "ABC 25 Waco (KXXV)",
-    "number": 329,
+    "number": 344,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2211,7 +2331,7 @@
   },
   {
     "name": "Fox 13 Salt Lake City (KSTU)",
-    "number": 330,
+    "number": 345,
     "group": "US local stations",
     "country": "United States",
     "state": "Utah",
@@ -2223,7 +2343,7 @@
   },
   {
     "name": "CBS 3 Norfolk (WTKR)",
-    "number": 335,
+    "number": 350,
     "group": "US local stations",
     "country": "United States",
     "state": "Virginia",
@@ -2235,7 +2355,7 @@
   },
   {
     "name": "CBS 6 Richmond (WTVR)",
-    "number": 336,
+    "number": 351,
     "group": "US local stations",
     "country": "United States",
     "state": "Virginia",
@@ -2247,7 +2367,7 @@
   },
   {
     "name": "CBS 7 Seattle (KIRO)",
-    "number": 340,
+    "number": 355,
     "group": "US local stations",
     "country": "United States",
     "state": "Washington",
@@ -2259,7 +2379,7 @@
   },
   {
     "name": "Fox 13 Seattle (KCPQ)",
-    "number": 341,
+    "number": 356,
     "group": "US local stations",
     "country": "United States",
     "state": "Washington",
@@ -2271,7 +2391,7 @@
   },
   {
     "name": "NBC 26 Green Bay (WGBA)",
-    "number": 345,
+    "number": 360,
     "group": "US local stations",
     "country": "United States",
     "state": "Wisconsin",
@@ -2283,7 +2403,7 @@
   },
   {
     "name": "NBC 4 Milwaukee (WTMJ)",
-    "number": 346,
+    "number": 361,
     "group": "US local stations",
     "country": "United States",
     "state": "Wisconsin",
