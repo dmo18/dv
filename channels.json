@@ -1365,13 +1365,25 @@
     "state": "Florida",
     "city": "Miami",
     "network": "NBC",
+    "url": "https://d368vp0qqzvkid.cloudfront.net/11603/88889702/hls/master.m3u8?ads.xumo_channelId=88889702a&ads.xumo_ifaType=&ads.xumo_providerId=3820&ads.xumo_providerName=NBCNMIA",
+    "desc": "NBC 6 South Florida News, the station's free 24/7 news channel (Xumo): Miami and South Florida local news, weather and traffic.",
+    "off": false
+  },
+  {
+    "name": "NBC 6 Miami (WTVJ) backup",
+    "number": 199,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Florida",
+    "city": "Miami",
+    "network": "NBC",
     "url": "https://nbculocallive.akamaized.net/hls/live/2037498/miami/stream1/master.m3u8",
-    "desc": "NBC Miami's local station (channel 6): Miami and South Florida local news, weather and traffic. 1080p.",
+    "desc": "Second source for WTVJ NBC 6 Miami (the station's own feed). Often stalls and switches picture size, so use the main NBC 6 Miami channel first.",
     "off": false
   },
   {
     "name": "WSVN 7News",
-    "number": 199,
+    "number": 200,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1383,7 +1395,7 @@
   },
   {
     "name": "City of Pompano Beach",
-    "number": 200,
+    "number": 201,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1395,7 +1407,7 @@
   },
   {
     "name": "ABC 9 Orlando (WFTV)",
-    "number": 201,
+    "number": 202,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1407,7 +1419,7 @@
   },
   {
     "name": "Fox 35 Orlando (WOFL)",
-    "number": 202,
+    "number": 203,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1419,7 +1431,7 @@
   },
   {
     "name": "ABC 27 Tallahassee (WTXL)",
-    "number": 203,
+    "number": 204,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1431,7 +1443,7 @@
   },
   {
     "name": "ABC Tampa Bay 28 (WFTS)",
-    "number": 204,
+    "number": 205,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1443,7 +1455,7 @@
   },
   {
     "name": "Fox 13 Tampa (WTVT)",
-    "number": 205,
+    "number": 206,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1455,7 +1467,7 @@
   },
   {
     "name": "NBC 5 West Palm Beach (WPTV)",
-    "number": 206,
+    "number": 207,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1467,7 +1479,7 @@
   },
   {
     "name": "City of Fort Pierce",
-    "number": 207,
+    "number": 208,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
