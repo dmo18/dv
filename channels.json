@@ -56,8 +56,8 @@
     "country": "United States",
     "category": "News",
     "url": "https://tvsen6.aynaott.com/foxnews/index.m3u8",
-    "desc": "Fox News Channel with sound (third-party relay, about a minute behind; checked against Fox's own preview feed).",
-    "off": false
+    "desc": "Fox News Channel with sound (third-party relay, about a minute behind; checked against Fox's own preview feed). Address stopped working on 2026-12-08 (reseller feed returns \"not found\").",
+    "off": true
   },
   {
     "name": "LiveNOW Fox",
@@ -76,8 +76,8 @@
     "country": "United States",
     "category": "News",
     "url": "https://tvsen6.aynaott.com/msnbc/index.m3u8",
-    "desc": "MS NOW (formerly MSNBC), US cable news. Lower quality (432p) and served by a reseller host, not the network, so it may drop.",
-    "off": false
+    "desc": "MS NOW (formerly MSNBC), US cable news. Lower quality (432p) and served by a reseller host, not the network, so it may drop. Address stopped working on 2026-12-08 (reseller feed returns \"not found\").",
+    "off": true
   },
   {
     "name": "NBC News NOW",
@@ -356,8 +356,8 @@
     "country": "United States",
     "category": "Business and finance",
     "url": "https://tvsen6.aynaott.com/foxbusiness/index.m3u8",
-    "desc": "Fox Business Network, US markets and business news with breaking news banners. Served by a reseller host.",
-    "off": false
+    "desc": "Fox Business Network, US markets and business news with breaking news banners. Served by a reseller host. Address stopped working on 2026-12-08 (reseller feed returns \"not found\").",
+    "off": true
   },
   {
     "name": "Yahoo Finance",
@@ -5016,8 +5016,8 @@
     "country": "International",
     "category": "News",
     "url": "https://tvsen6.aynaott.com/cnn/index.m3u8",
-    "desc": "Stream labelled CNN International, global news channel. Pay-TV reseller feed, likely unauthorized.",
-    "off": false,
+    "desc": "Stream labelled CNN International, global news channel. Pay-TV reseller feed, likely unauthorized. Address stopped working on 2026-12-08 (reseller feed returns \"not found\").",
+    "off": true,
     "risk": "high"
   },
   {
