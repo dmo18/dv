@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Red Macho Devil TV Rev34</title>
+<title>Red Macho Devil TV Rev35</title>
 <!--
   RED MACHO DEVIL TV (framework). Full-screen channel changer built on player.html.
+  Rev35 2026-12-08  Watchdog: if the picture stops moving for about 12 seconds (and you did not pause it) the page nudges play, and after
+                    30 seconds tunes the channel again (at most once a minute). Fixes channels that lock up after a while.
   Rev34 2026-12-04  US local stations are grouped by state, then city (new "US state" list in the guide; small places sit with
                     their metro area, for example Pompano Beach under Miami). The banner shows city and state. Between phone
                     and TV widths the whole overlay scales down so the bar's labels are never cut. Needs the state field in
@@ -380,7 +382,7 @@ function showAt(ch, offset) {
 
 const $ = (id) => document.getElementById(id);
 const screen_ = $("screen"), osd = $("osd"), guide = $("guide"), list = $("list"), rail = $("rail");
-const VERSION = "Rev34";
+const VERSION = "Rev35";
 const PAGE = "tv.html";
 const APP = (navigator.userAgent.match(/RMTV\/([0-9.]+)/) || [])[1] || "";
 const KEY = "tv.lastName", CC_KEY = "tv.cc", SKIP_KEY = "tv.skipOff", FAV_KEY = "tv.favs", FILTER_KEY = "tv.filter";
@@ -591,6 +593,30 @@ function refreshStatus() {
   if (info.card) return setStatus(ch.off ? "Off air" : "No signal", ch.off ? "off" : "nosig");
   setStatus("Connecting", "");
 }
+
+/* Watchdog: a picture that stops moving (not paused by you) is nudged with play(), then the channel is tuned again.
+   At most one retune a minute, and never for off-air channels. */
+let wdLast = -1, wdSince = 0, wdRetuneAt = 0, wdNudged = false, wdChannel = -1;
+function watchdog() {
+  if (!started || tvPaused) return;
+  const v = videos().filter((x) => x.readyState >= 2)[0] || videos()[0];
+  const now = Date.now();
+  if (wdChannel !== current) { wdChannel = current; wdLast = -1; wdSince = now; wdNudged = false; }
+  if (!v) { const info = playerInfo(); if (now - wdSince > 45000 && !(info && info.card)) wdRetune(now); return; }
+  if (v.currentTime !== wdLast) { wdLast = v.currentTime; wdSince = now; wdNudged = false; return; }
+  const stalled = now - wdSince;
+  if (stalled > 12000 && !wdNudged) { wdNudged = true; try { v.play(); } catch (e) {} }
+  else if (stalled > 30000) wdRetune(now);
+}
+function wdRetune(now) {
+  wdSince = now;
+  if (now - wdRetuneAt < 60000 || (CHANNELS[current] && CHANNELS[current].off)) return;
+  wdRetuneAt = now; wdNudged = false;
+  toast("Picture stopped. Reconnecting...", 2500);
+  screen_.src = playerUrl(CHANNELS[current]);
+  setStatus("Connecting", "");
+}
+setInterval(watchdog, 4000);
 
 /* volume and mute are set on the player's own video element (same site) */
 function videos() {
