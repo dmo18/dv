@@ -3098,6 +3098,16 @@
     "off": false
   },
   {
+    "name": "Knesset Channel",
+    "number": 556,
+    "group": "Israel",
+    "country": "Israel",
+    "category": "News",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/kneset/live.livx/playlist.m3u8",
+    "desc": "Knesset Channel: live Israeli parliament sessions and political talk (Hebrew).",
+    "off": false
+  },
+  {
     "name": "Economy Channel",
     "number": 560,
     "group": "Israel",
@@ -3309,6 +3319,16 @@
     "off": false
   },
   {
+    "name": "Keshet 12",
+    "number": 588,
+    "group": "Israel",
+    "country": "Israel",
+    "category": "Entertainment",
+    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/keshet_12/live.livx/playlist.m3u8",
+    "desc": "Keshet 12: main Israeli commercial channel (Hebrew). News, shows and dramas.",
+    "off": false
+  },
+  {
     "name": "Music IL",
     "number": 590,
     "group": "Israel",
@@ -3336,6 +3356,16 @@
     "category": "Kids",
     "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/kids_channel/live.livx/playlist.m3u8",
     "desc": "Israeli kids channel: Hebrew children's programmes.",
+    "off": false
+  },
+  {
+    "name": "Kan Educational",
+    "number": 597,
+    "group": "Israel",
+    "country": "Israel",
+    "category": "Kids",
+    "url": "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/kan_edu/live.livx/playlist.m3u8",
+    "desc": "Kan Educational: Israeli public children and education channel (Hebrew).",
     "off": false
   },
   {
@@ -3409,8 +3439,88 @@
     "off": false
   },
   {
-    "name": "Press TV (English)",
+    "name": "Asil TV",
     "number": 620,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "News",
+    "url": "https://live.asil.tv/asiltv/index.m3u8",
+    "desc": "Persian-language news and talk (Asil TV).",
+    "off": false
+  },
+  {
+    "name": "Dej TV",
+    "number": 621,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "News",
+    "url": "https://rdejhls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language news and commentary (Dej TV).",
+    "off": false
+  },
+  {
+    "name": "Kalemeh TV",
+    "number": 622,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "News",
+    "url": "https://klmhls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language news and talk (Kalemeh TV).",
+    "off": false
+  },
+  {
+    "name": "Kanal Jadid",
+    "number": 623,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "News",
+    "url": "https://kjhls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language news and talk from outside Iran.",
+    "off": false
+  },
+  {
+    "name": "Mihan TV",
+    "number": 624,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "News",
+    "url": "https://iptv.mihantv.com/mihantv/playlist.m3u8",
+    "desc": "Persian-language news and talk (Mihan TV), made outside Iran.",
+    "off": false
+  },
+  {
+    "name": "National Iranian Congress TV",
+    "number": 625,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "News",
+    "url": "https://tv.iraniancongress.com/stream/tv.m3u8",
+    "desc": "Persian-language political talk and news (National Iranian Congress).",
+    "off": false
+  },
+  {
+    "name": "Omid e Iran TV",
+    "number": 626,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "News",
+    "url": "https://oitnhls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language news and talk (Omid e Iran), made outside Iran.",
+    "off": false
+  },
+  {
+    "name": "Payvand TV (Iran)",
+    "number": 627,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "News",
+    "url": "https://uni6rtmp.tulix.tv/ucur1/Payvand/playlist.m3u8",
+    "desc": "Persian-language news program from Payvand TV.",
+    "off": false
+  },
+  {
+    "name": "Press TV (English)",
+    "number": 628,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "News",
@@ -3419,8 +3529,28 @@
     "off": false
   },
   {
+    "name": "Press TV French",
+    "number": 629,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "News",
+    "url": "https://live4.presstv.ir/live/smil:presstvfr.smil/playlist.m3u8",
+    "desc": "Press TV in French. Iranian state-owned news; treat as state media.",
+    "off": false
+  },
+  {
+    "name": "YourTime TV",
+    "number": 630,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "News",
+    "url": "https://live.yourtime.tv/hls/stream.m3u8",
+    "desc": "Persian-language news and lifestyle (YourTime TV).",
+    "off": false
+  },
+  {
     "name": "Iran International",
-    "number": 621,
+    "number": 631,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "News",
@@ -3430,7 +3560,7 @@
   },
   {
     "name": "Iran National Revolution TV",
-    "number": 622,
+    "number": 632,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "News",
@@ -3440,7 +3570,7 @@
   },
   {
     "name": "IraneFarda TV",
-    "number": 623,
+    "number": 633,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "News",
@@ -3450,7 +3580,7 @@
   },
   {
     "name": "TV ITN",
-    "number": 624,
+    "number": 634,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "News",
@@ -3459,8 +3589,228 @@
     "off": false
   },
   {
+    "name": "247 Box TV",
+    "number": 635,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://hls.247box.live/hls/stream.m3u8",
+    "desc": "Persian-language films, shows and music (247 Box).",
+    "off": false
+  },
+  {
+    "name": "4U TV",
+    "number": 636,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://hls.4utv.live/hls/stream.m3u8",
+    "desc": "Persian-language general entertainment (4U TV).",
+    "off": false
+  },
+  {
+    "name": "Arax TV",
+    "number": 637,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://araxhls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language general entertainment (Arax TV).",
+    "off": false
+  },
+  {
+    "name": "Arko TV",
+    "number": 638,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://arkhls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language general entertainment (Arko TV).",
+    "off": false
+  },
+  {
+    "name": "Avang TV",
+    "number": 639,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://hls.avang.live/hls/stream.m3u8",
+    "desc": "Persian-language entertainment and talk (Avang TV).",
+    "off": false
+  },
+  {
+    "name": "Gold Star",
+    "number": 640,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://moviethls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language general entertainment and shopping (Gold Star).",
+    "off": false
+  },
+  {
+    "name": "High Vision TV",
+    "number": 641,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://streamer1.connectto.com/HIGHVISION_WEB_1205/index.m3u8",
+    "desc": "Persian-language general entertainment (High Vision).",
+    "off": false
+  },
+  {
+    "name": "ICnet 2",
+    "number": 642,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://icnet2hls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language general entertainment (ICnet 2).",
+    "off": false
+  },
+  {
+    "name": "Maah TV",
+    "number": 643,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://hls.maahtv.live/hls/stream.m3u8",
+    "desc": "Persian-language general entertainment (Maah TV).",
+    "off": false
+  },
+  {
+    "name": "OXIR TV",
+    "number": 644,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://hls.oxir.live/hls/stream.m3u8",
+    "desc": "Persian-language general entertainment (OXIR TV).",
+    "off": false
+  },
+  {
+    "name": "PBC Tapesh TV",
+    "number": 645,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://iptv.tapesh.tv/tapesh/playlist.m3u8",
+    "desc": "Persian-language general entertainment (Tapesh).",
+    "off": false
+  },
+  {
+    "name": "Payam Javan TV",
+    "number": 646,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://uni01rtmp.tulix.tv/kensecure/pjtv.stream/playlist.m3u8",
+    "desc": "Persian-language family and general entertainment (Payam Javan).",
+    "off": false
+  },
+  {
+    "name": "Persiana Comedy",
+    "number": 647,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://comedyhls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Comedy: Persian-language comedy shows.",
+    "off": false
+  },
+  {
+    "name": "Persiana Family",
+    "number": 648,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://familyhls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Family: Persian-language family shows.",
+    "off": false
+  },
+  {
+    "name": "Persiana Iranian",
+    "number": 649,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://irhls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Iranian: Persian-language shows and series.",
+    "off": false
+  },
+  {
+    "name": "Persiana Korea",
+    "number": 650,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://korhls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Korea: Korean series dubbed or subtitled in Persian.",
+    "off": false
+  },
+  {
+    "name": "Persiana Plus",
+    "number": 651,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://euhls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Plus: Persian-language entertainment, shows and subtitled series.",
+    "off": false
+  },
+  {
+    "name": "Persiana Reality",
+    "number": 652,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://realhls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Reality: Persian-language reality shows.",
+    "off": false
+  },
+  {
+    "name": "Persiana Turkiye",
+    "number": 653,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://turkhls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Turkiye: Turkish series dubbed or subtitled in Persian.",
+    "off": false
+  },
+  {
+    "name": "T2 TV",
+    "number": 654,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://t2hls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language general entertainment (T2 TV).",
+    "off": false
+  },
+  {
+    "name": "Zed TV",
+    "number": 655,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://zedhls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language general entertainment (Zed TV).",
+    "off": false
+  },
+  {
+    "name": "icnet 3",
+    "number": 656,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Entertainment",
+    "url": "https://ic3hls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language general entertainment (ICnet 3).",
+    "off": false
+  },
+  {
     "name": "Pars TV",
-    "number": 625,
+    "number": 657,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Entertainment",
@@ -3470,7 +3820,7 @@
   },
   {
     "name": "Persiana Travel",
-    "number": 626,
+    "number": 658,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Entertainment",
@@ -3479,8 +3829,98 @@
     "off": false
   },
   {
+    "name": "Cafe Film",
+    "number": 660,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Movies and series",
+    "url": "https://cafefhls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language films (Cafe Film).",
+    "off": false
+  },
+  {
+    "name": "Classic TV",
+    "number": 661,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Movies and series",
+    "url": "https://clshls.wns.live/hls/stream.m3u8",
+    "desc": "Classic Persian films and shows (Classic TV).",
+    "off": false
+  },
+  {
+    "name": "Meta Film TV",
+    "number": 662,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Movies and series",
+    "url": "https://metafilmhls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language films (Meta Film).",
+    "off": false
+  },
+  {
+    "name": "Persiana Cinema",
+    "number": 663,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Movies and series",
+    "url": "https://cinehls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Cinema: films in Persian.",
+    "off": false
+  },
+  {
+    "name": "Persiana Series",
+    "number": 664,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Movies and series",
+    "url": "https://onehls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Series: series in Persian.",
+    "off": false
+  },
+  {
+    "name": "SL 2",
+    "number": 665,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Movies and series",
+    "url": "https://sltwohls.wns.live/hls/stream.m3u8",
+    "desc": "Persian-language films and series (SL 2).",
+    "off": false
+  },
+  {
+    "name": "iFilm 2",
+    "number": 666,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Movies and series",
+    "url": "https://live.presstv.co.uk/hls/ifilm2.m3u8",
+    "desc": "iFilm 2: Iranian films and series with English subtitles. State-run (Press TV group).",
+    "off": false
+  },
+  {
+    "name": "iFilm Arabic",
+    "number": 667,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Movies and series",
+    "url": "https://live.presstv.co.uk/hls/ifilmar.m3u8",
+    "desc": "iFilm Arabic: Iranian films and series in Arabic. State-run (Press TV group).",
+    "off": false
+  },
+  {
+    "name": "iFilm Persian",
+    "number": 668,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Movies and series",
+    "url": "https://live.presstv.co.uk/hls/ifilmfa.m3u8",
+    "desc": "iFilm Persian: Iranian films and series. State-run (Press TV group).",
+    "off": false
+  },
+  {
     "name": "Ava Series",
-    "number": 630,
+    "number": 669,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Movies and series",
@@ -3491,7 +3931,7 @@
   },
   {
     "name": "EN | FX2",
-    "number": 631,
+    "number": 670,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Movies and series",
@@ -3502,7 +3942,7 @@
   },
   {
     "name": "Grand Cinema",
-    "number": 632,
+    "number": 671,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Movies and series",
@@ -3513,7 +3953,7 @@
   },
   {
     "name": "SL1",
-    "number": 633,
+    "number": 672,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Movies and series",
@@ -3524,7 +3964,7 @@
   },
   {
     "name": "Afra Film",
-    "number": 634,
+    "number": 673,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Movies and series",
@@ -3535,7 +3975,7 @@
   },
   {
     "name": "iFilm English",
-    "number": 635,
+    "number": 674,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Movies and series",
@@ -3544,8 +3984,18 @@
     "off": false
   },
   {
+    "name": "TM TV (United States)",
+    "number": 675,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Music",
+    "url": "https://hls.tmtv.live/hls/stream.m3u8",
+    "desc": "Persian-language music videos (TM TV).",
+    "off": false
+  },
+  {
     "name": "4 Kurd",
-    "number": 640,
+    "number": 676,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Music",
@@ -3555,7 +4005,7 @@
   },
   {
     "name": "Persiana Folk",
-    "number": 641,
+    "number": 677,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Music",
@@ -3565,7 +4015,7 @@
   },
   {
     "name": "Persiana Nostalgia",
-    "number": 642,
+    "number": 678,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Music",
@@ -3575,7 +4025,7 @@
   },
   {
     "name": "Persiana Vibe",
-    "number": 643,
+    "number": 679,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Music",
@@ -3585,7 +4035,7 @@
   },
   {
     "name": "4 Music",
-    "number": 644,
+    "number": 680,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Music",
@@ -3595,7 +4045,7 @@
   },
   {
     "name": "Navahang TV",
-    "number": 645,
+    "number": 681,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Music",
@@ -3605,7 +4055,7 @@
   },
   {
     "name": "Surena TV",
-    "number": 646,
+    "number": 682,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Music",
@@ -3615,7 +4065,7 @@
   },
   {
     "name": "4U Family",
-    "number": 647,
+    "number": 683,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Music",
@@ -3625,7 +4075,7 @@
   },
   {
     "name": "PMC",
-    "number": 648,
+    "number": 684,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Music",
@@ -3635,7 +4085,7 @@
   },
   {
     "name": "PMC Royale",
-    "number": 649,
+    "number": 685,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Music",
@@ -3645,7 +4095,7 @@
   },
   {
     "name": "RJTV",
-    "number": 650,
+    "number": 686,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Music",
@@ -3655,7 +4105,7 @@
   },
   {
     "name": "AFN TV",
-    "number": 651,
+    "number": 687,
     "group": "Iran and Persian",
     "country": "Iran and Persian",
     "category": "Music",
@@ -3665,8 +4115,78 @@
     "risk": "medium"
   },
   {
-    "name": "CBC News Network",
+    "name": "Persiana Junior",
+    "number": 690,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Kids",
+    "url": "https://junhls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Junior: cartoons and kids shows in Persian.",
+    "off": false
+  },
+  {
+    "name": "Persiana Docs",
+    "number": 695,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Documentary and nature",
+    "url": "https://scihls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Docs: documentaries in Persian.",
+    "off": false
+  },
+  {
+    "name": "Persiana Fight",
     "number": 700,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Sports",
+    "url": "https://fighthls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Fight: combat sports with Persian commentary.",
+    "off": false
+  },
+  {
+    "name": "Persiana Medical",
+    "number": 705,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Lifestyle and travel",
+    "url": "https://phd2hls.persiana.live/hls/stream.m3u8",
+    "desc": "Persiana Medical: health and lifestyle programs in Persian.",
+    "off": false
+  },
+  {
+    "name": "Al Wilayah",
+    "number": 710,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Religious",
+    "url": "https://nl.livekadeh.com/hls2/alwilayah_tv.m3u8",
+    "desc": "Al Wilayah: Shia religious programs, mostly Arabic.",
+    "off": false
+  },
+  {
+    "name": "Erfan Halgheh TV",
+    "number": 711,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Religious",
+    "url": "https://hls.erfanhalgheh.live/hls/stream.m3u8",
+    "desc": "Erfan Halgheh: Persian-language spiritual teaching.",
+    "off": false
+  },
+  {
+    "name": "TBN Nejat TV",
+    "number": 712,
+    "group": "Iran and Persian",
+    "country": "Iran and Persian",
+    "category": "Religious",
+    "url": "https://hls.nejat.live/hls/stream.m3u8",
+    "desc": "TBN Nejat: Christian programs in Persian.",
+    "off": false
+  },
+  {
+    "name": "CBC News Network",
+    "number": 720,
     "group": "Canada",
     "country": "Canada",
     "category": "News",
@@ -3676,7 +4196,7 @@
   },
   {
     "name": "Global News",
-    "number": 701,
+    "number": 721,
     "group": "Canada",
     "country": "Canada",
     "category": "News",
@@ -3686,7 +4206,7 @@
   },
   {
     "name": "BBC News",
-    "number": 720,
+    "number": 740,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "News",
@@ -3696,7 +4216,7 @@
   },
   {
     "name": "GB News",
-    "number": 721,
+    "number": 741,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "News",
@@ -3706,7 +4226,7 @@
   },
   {
     "name": "BBC News South Asia",
-    "number": 722,
+    "number": 742,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "News",
@@ -3716,7 +4236,7 @@
   },
   {
     "name": "BBC News UK HD",
-    "number": 723,
+    "number": 743,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "News",
@@ -3726,7 +4246,7 @@
   },
   {
     "name": "Dunya News UK",
-    "number": 724,
+    "number": 744,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "News",
@@ -3736,7 +4256,7 @@
   },
   {
     "name": "CNBC UK",
-    "number": 725,
+    "number": 745,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Business and finance",
@@ -3746,7 +4266,7 @@
   },
   {
     "name": "CNBC Europe",
-    "number": 726,
+    "number": 746,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Business and finance",
@@ -3756,7 +4276,7 @@
   },
   {
     "name": "Channel 4",
-    "number": 730,
+    "number": 750,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Entertainment",
@@ -3766,7 +4286,7 @@
   },
   {
     "name": "English Club TV",
-    "number": 731,
+    "number": 751,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Entertainment",
@@ -3776,7 +4296,7 @@
   },
   {
     "name": "Clubbing TV UK",
-    "number": 735,
+    "number": 755,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Music",
@@ -3786,7 +4306,7 @@
   },
   {
     "name": "Now 70s",
-    "number": 736,
+    "number": 756,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Music",
@@ -3796,7 +4316,7 @@
   },
   {
     "name": "Now 80s",
-    "number": 737,
+    "number": 757,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Music",
@@ -3806,7 +4326,7 @@
   },
   {
     "name": "NOW Rock",
-    "number": 738,
+    "number": 758,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Music",
@@ -3816,7 +4336,7 @@
   },
   {
     "name": "Trace UK",
-    "number": 739,
+    "number": 759,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Music",
@@ -3826,7 +4346,7 @@
   },
   {
     "name": "Vevo '70s & '80s",
-    "number": 740,
+    "number": 760,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Music",
@@ -3836,7 +4356,7 @@
   },
   {
     "name": "Vevo '90s & '00s",
-    "number": 741,
+    "number": 761,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Music",
@@ -3846,7 +4366,7 @@
   },
   {
     "name": "Vevo Hip Hop & R&B",
-    "number": 742,
+    "number": 762,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Music",
@@ -3856,7 +4376,7 @@
   },
   {
     "name": "Vevo Hip-Hop & R&B",
-    "number": 743,
+    "number": 763,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Music",
@@ -3866,7 +4386,7 @@
   },
   {
     "name": "Vevo Pop UK",
-    "number": 744,
+    "number": 764,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Music",
@@ -3876,7 +4396,7 @@
   },
   {
     "name": "Tiny Pop",
-    "number": 745,
+    "number": 765,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Kids",
@@ -3886,7 +4406,7 @@
   },
   {
     "name": "Horse & Country TV",
-    "number": 750,
+    "number": 770,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Lifestyle and travel",
@@ -3896,7 +4416,7 @@
   },
   {
     "name": "GB News (backup)",
-    "number": 755,
+    "number": 775,
     "group": "United Kingdom",
     "country": "United Kingdom",
     "category": "Backup feeds",
@@ -3906,7 +4426,7 @@
   },
   {
     "name": "DW",
-    "number": 770,
+    "number": 790,
     "group": "Europe",
     "country": "Germany",
     "category": "News",
@@ -3916,7 +4436,7 @@
   },
   {
     "name": "Euronews English",
-    "number": 771,
+    "number": 791,
     "group": "Europe",
     "country": "International",
     "category": "News",
@@ -3926,7 +4446,7 @@
   },
   {
     "name": "France 24 English",
-    "number": 772,
+    "number": 792,
     "group": "Europe",
     "country": "France",
     "category": "News",
@@ -3936,7 +4456,7 @@
   },
   {
     "name": "RT",
-    "number": 773,
+    "number": 793,
     "group": "Europe",
     "country": "Russia",
     "category": "News",
@@ -3946,7 +4466,7 @@
   },
   {
     "name": "TVP World",
-    "number": 774,
+    "number": 794,
     "group": "Europe",
     "country": "Poland",
     "category": "News",
@@ -3957,7 +4477,7 @@
   },
   {
     "name": "France 24 FAST English",
-    "number": 775,
+    "number": 795,
     "group": "Europe",
     "country": "France",
     "category": "News",
@@ -3967,7 +4487,7 @@
   },
   {
     "name": "SRF info",
-    "number": 776,
+    "number": 796,
     "group": "Europe",
     "country": "Switzerland",
     "category": "News",
@@ -3977,7 +4497,7 @@
   },
   {
     "name": "TV from the Danish Parliament",
-    "number": 777,
+    "number": 797,
     "group": "Europe",
     "country": "Denmark",
     "category": "News",
@@ -3987,7 +4507,7 @@
   },
   {
     "name": "AntenaPlay Events",
-    "number": 780,
+    "number": 800,
     "group": "Europe",
     "country": "Romania",
     "category": "Sports",
@@ -3998,7 +4518,7 @@
   },
   {
     "name": "NBA AntenaPlay",
-    "number": 781,
+    "number": 801,
     "group": "Europe",
     "country": "Romania",
     "category": "Sports",
@@ -4009,7 +4529,7 @@
   },
   {
     "name": "Vatican Media",
-    "number": 785,
+    "number": 805,
     "group": "Europe",
     "country": "Vatican City",
     "category": "Religious",
@@ -4019,7 +4539,7 @@
   },
   {
     "name": "Euronews English (backup)",
-    "number": 790,
+    "number": 810,
     "group": "Europe",
     "country": "International",
     "category": "Backup feeds",
@@ -4029,7 +4549,7 @@
   },
   {
     "name": "France 24 English (backup)",
-    "number": 791,
+    "number": 811,
     "group": "Europe",
     "country": "France",
     "category": "Backup feeds",
@@ -4039,7 +4559,7 @@
   },
   {
     "name": "RT (backup)",
-    "number": 792,
+    "number": 812,
     "group": "Europe",
     "country": "Russia",
     "category": "Backup feeds",
@@ -4049,7 +4569,7 @@
   },
   {
     "name": "France 24 English (backup 2)",
-    "number": 793,
+    "number": 813,
     "group": "Europe",
     "country": "France",
     "category": "Backup feeds",
@@ -4058,8 +4578,38 @@
     "off": false
   },
   {
+    "name": "Medi1 TV Afrique",
+    "number": 840,
+    "group": "Middle East and Africa",
+    "country": "Morocco",
+    "category": "News",
+    "url": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-afrique_tm7tu45/playlist.m3u8",
+    "desc": "Medi1 TV Afrique: Moroccan news aimed at Africa, mostly French.",
+    "off": false
+  },
+  {
+    "name": "Medi1 TV Arabic",
+    "number": 841,
+    "group": "Middle East and Africa",
+    "country": "Morocco",
+    "category": "News",
+    "url": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8",
+    "desc": "Medi1 TV in Arabic: Moroccan news channel based in Tangier.",
+    "off": false
+  },
+  {
+    "name": "Medi1 TV Maghreb",
+    "number": 842,
+    "group": "Middle East and Africa",
+    "country": "Morocco",
+    "category": "News",
+    "url": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-maghreb_jnbspmg/playlist.m3u8",
+    "desc": "Medi1 TV Maghreb: Moroccan news, mostly French.",
+    "off": false
+  },
+  {
     "name": "Africanews English",
-    "number": 820,
+    "number": 843,
     "group": "Middle East and Africa",
     "country": "International",
     "category": "News",
@@ -4069,7 +4619,7 @@
   },
   {
     "name": "Al Arabiya English",
-    "number": 821,
+    "number": 844,
     "group": "Middle East and Africa",
     "country": "Saudi Arabia",
     "category": "News",
@@ -4079,7 +4629,7 @@
   },
   {
     "name": "Al Jazeera",
-    "number": 822,
+    "number": 845,
     "group": "Middle East and Africa",
     "country": "Qatar",
     "category": "News",
@@ -4089,7 +4639,7 @@
   },
   {
     "name": "TRT World",
-    "number": 823,
+    "number": 846,
     "group": "Middle East and Africa",
     "country": "Türkiye",
     "category": "News",
@@ -4099,7 +4649,7 @@
   },
   {
     "name": "Africa 24 English",
-    "number": 824,
+    "number": 847,
     "group": "Middle East and Africa",
     "country": "International",
     "category": "News",
@@ -4109,7 +4659,7 @@
   },
   {
     "name": "Al Jazeera English",
-    "number": 825,
+    "number": 848,
     "group": "Middle East and Africa",
     "country": "Qatar",
     "category": "News",
@@ -4119,7 +4669,7 @@
   },
   {
     "name": "AL24 News",
-    "number": 826,
+    "number": 849,
     "group": "Middle East and Africa",
     "country": "Algeria",
     "category": "News",
@@ -4129,7 +4679,7 @@
   },
   {
     "name": "Silverbird News 24",
-    "number": 827,
+    "number": 850,
     "group": "Middle East and Africa",
     "country": "Nigeria",
     "category": "News",
@@ -4138,8 +4688,38 @@
     "off": false
   },
   {
+    "name": "2M Monde",
+    "number": 855,
+    "group": "Middle East and Africa",
+    "country": "Morocco",
+    "category": "Entertainment",
+    "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/2m_monde/live.livx/playlist.m3u8",
+    "desc": "2M Monde: Moroccan 2M channel for viewers abroad (Arabic and French). Low resolution.",
+    "off": false
+  },
+  {
+    "name": "2M Monde +1",
+    "number": 856,
+    "group": "Middle East and Africa",
+    "country": "Morocco",
+    "category": "Entertainment",
+    "url": "https://d2qh3gh0k5vp3v.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n6pess5lwbghr/2M_ES.m3u8",
+    "desc": "2M Monde one hour later (+1), same shows, better picture.",
+    "off": false
+  },
+  {
+    "name": "Chada TV",
+    "number": 857,
+    "group": "Middle East and Africa",
+    "country": "Morocco",
+    "category": "Entertainment",
+    "url": "https://edge13.vedge.infomaniak.com/livecast/ik:chadatv/manifest.m3u8",
+    "desc": "Chada TV: Moroccan entertainment channel (Arabic).",
+    "off": false
+  },
+  {
     "name": "Ishtar TV",
-    "number": 830,
+    "number": 858,
     "group": "Middle East and Africa",
     "country": "Iraq",
     "category": "Entertainment",
@@ -4149,7 +4729,7 @@
   },
   {
     "name": "FB TV",
-    "number": 831,
+    "number": 859,
     "group": "Middle East and Africa",
     "country": "Türkiye",
     "category": "Entertainment",
@@ -4159,7 +4739,7 @@
   },
   {
     "name": "RTA World",
-    "number": 832,
+    "number": 860,
     "group": "Middle East and Africa",
     "country": "Afghanistan",
     "category": "Entertainment",
@@ -4169,7 +4749,7 @@
   },
   {
     "name": "StoryChannel TV",
-    "number": 833,
+    "number": 861,
     "group": "Middle East and Africa",
     "country": "Morocco",
     "category": "Entertainment",
@@ -4179,7 +4759,7 @@
   },
   {
     "name": "Minika Go",
-    "number": 835,
+    "number": 865,
     "group": "Middle East and Africa",
     "country": "Türkiye",
     "category": "Kids",
@@ -4189,7 +4769,7 @@
   },
   {
     "name": "Noursat English",
-    "number": 840,
+    "number": 870,
     "group": "Middle East and Africa",
     "country": "Lebanon",
     "category": "Religious",
@@ -4199,7 +4779,7 @@
   },
   {
     "name": "Al Jazeera English HD (backup)",
-    "number": 845,
+    "number": 875,
     "group": "Middle East and Africa",
     "country": "Qatar",
     "category": "Backup feeds",
@@ -4210,7 +4790,7 @@
   },
   {
     "name": "ABC News Australia",
-    "number": 880,
+    "number": 900,
     "group": "Asia and Pacific",
     "country": "Australia",
     "category": "News",
@@ -4220,7 +4800,7 @@
   },
   {
     "name": "Arirang TV",
-    "number": 881,
+    "number": 901,
     "group": "Asia and Pacific",
     "country": "South Korea",
     "category": "News",
@@ -4230,7 +4810,7 @@
   },
   {
     "name": "CGTN",
-    "number": 882,
+    "number": 902,
     "group": "Asia and Pacific",
     "country": "China",
     "category": "News",
@@ -4240,7 +4820,7 @@
   },
   {
     "name": "India Today",
-    "number": 883,
+    "number": 903,
     "group": "Asia and Pacific",
     "country": "India",
     "category": "News",
@@ -4250,7 +4830,7 @@
   },
   {
     "name": "NHK World-Japan",
-    "number": 884,
+    "number": 904,
     "group": "Asia and Pacific",
     "country": "Japan",
     "category": "News",
@@ -4260,7 +4840,7 @@
   },
   {
     "name": "WION",
-    "number": 885,
+    "number": 905,
     "group": "Asia and Pacific",
     "country": "India",
     "category": "News",
@@ -4270,7 +4850,7 @@
   },
   {
     "name": "News24 World",
-    "number": 886,
+    "number": 906,
     "group": "Asia and Pacific",
     "country": "Australia",
     "category": "News",
@@ -4280,7 +4860,7 @@
   },
   {
     "name": "CNA International",
-    "number": 887,
+    "number": 907,
     "group": "Asia and Pacific",
     "country": "Singapore",
     "category": "News",
@@ -4290,7 +4870,7 @@
   },
   {
     "name": "Breaking News by LeadStory (Australia)",
-    "number": 888,
+    "number": 908,
     "group": "Asia and Pacific",
     "country": "Australia",
     "category": "News",
@@ -4300,7 +4880,7 @@
   },
   {
     "name": "Breaking News by LeadStory (New Zealand)",
-    "number": 889,
+    "number": 909,
     "group": "Asia and Pacific",
     "country": "New Zealand",
     "category": "News",
@@ -4310,7 +4890,7 @@
   },
   {
     "name": "GoodNews TV",
-    "number": 890,
+    "number": 910,
     "group": "Asia and Pacific",
     "country": "India",
     "category": "News",
@@ -4320,7 +4900,7 @@
   },
   {
     "name": "NBC TV",
-    "number": 891,
+    "number": 911,
     "group": "Asia and Pacific",
     "country": "Papua New Guinea",
     "category": "News",
@@ -4330,7 +4910,7 @@
   },
   {
     "name": "News24",
-    "number": 892,
+    "number": 912,
     "group": "Asia and Pacific",
     "country": "Australia",
     "category": "News",
@@ -4340,7 +4920,7 @@
   },
   {
     "name": "NewsWorld",
-    "number": 893,
+    "number": 913,
     "group": "Asia and Pacific",
     "country": "Hong Kong",
     "category": "News",
@@ -4350,7 +4930,7 @@
   },
   {
     "name": "NewsX",
-    "number": 894,
+    "number": 914,
     "group": "Asia and Pacific",
     "country": "India",
     "category": "News",
@@ -4360,7 +4940,7 @@
   },
   {
     "name": "NewsX World",
-    "number": 895,
+    "number": 915,
     "group": "Asia and Pacific",
     "country": "India",
     "category": "News",
@@ -4370,7 +4950,7 @@
   },
   {
     "name": "CGTN Global Business",
-    "number": 900,
+    "number": 920,
     "group": "Asia and Pacific",
     "country": "China",
     "category": "Business and finance",
@@ -4380,7 +4960,7 @@
   },
   {
     "name": "Arirang (backup)",
-    "number": 905,
+    "number": 925,
     "group": "Asia and Pacific",
     "country": "South Korea",
     "category": "Backup feeds",
@@ -4391,7 +4971,7 @@
   },
   {
     "name": "Telesur English",
-    "number": 940,
+    "number": 960,
     "group": "Latin America",
     "country": "Venezuela",
     "category": "News",
@@ -4401,7 +4981,7 @@
   },
   {
     "name": "Telesur English (backup)",
-    "number": 945,
+    "number": 965,
     "group": "Latin America",
     "country": "Venezuela",
     "category": "Backup feeds",
@@ -4411,7 +4991,7 @@
   },
   {
     "name": "CNN International Europe",
-    "number": 965,
+    "number": 985,
     "group": "Global",
     "country": "International",
     "category": "News",
@@ -4421,7 +5001,7 @@
   },
   {
     "name": "Reuters TV",
-    "number": 966,
+    "number": 986,
     "group": "Global",
     "country": "International",
     "category": "News",
@@ -4431,7 +5011,7 @@
   },
   {
     "name": "CNN International",
-    "number": 967,
+    "number": 987,
     "group": "Global",
     "country": "International",
     "category": "News",
@@ -4442,7 +5022,7 @@
   },
   {
     "name": "Goal TV",
-    "number": 970,
+    "number": 990,
     "group": "Global",
     "country": "International",
     "category": "Sports",
@@ -4452,7 +5032,7 @@
   },
   {
     "name": "Tennis TV Classics",
-    "number": 971,
+    "number": 991,
     "group": "Global",
     "country": "International",
     "category": "Sports",
@@ -4462,7 +5042,7 @@
   },
   {
     "name": "Tennis+",
-    "number": 972,
+    "number": 992,
     "group": "Global",
     "country": "International",
     "category": "Sports",
@@ -4472,7 +5052,7 @@
   },
   {
     "name": "World Billiards",
-    "number": 973,
+    "number": 993,
     "group": "Global",
     "country": "International",
     "category": "Sports",
@@ -4482,7 +5062,7 @@
   },
   {
     "name": "World of Freesports",
-    "number": 974,
+    "number": 994,
     "group": "Global",
     "country": "International",
     "category": "Sports",
@@ -4492,7 +5072,7 @@
   },
   {
     "name": "Sports First TV",
-    "number": 975,
+    "number": 995,
     "group": "Global",
     "country": "International",
     "category": "Sports",
@@ -4503,7 +5083,7 @@
   },
   {
     "name": "Fox Sports 501 HD",
-    "number": 976,
+    "number": 996,
     "group": "Global",
     "country": "International",
     "category": "Sports",
@@ -4514,7 +5094,7 @@
   },
   {
     "name": "Sports First TV (backup)",
-    "number": 980,
+    "number": 1000,
     "group": "Global",
     "country": "International",
     "category": "Backup feeds",
@@ -4524,7 +5104,7 @@
   },
   {
     "name": "ABC News Live 1",
-    "number": 1000,
+    "number": 1020,
     "group": "Probably bad (off air or not working)",
     "country": "United States",
     "url": "https://abcnews-streams.akamaized.net/hls/live/2023560/abcnewshudson1/master.m3u8",
@@ -4533,7 +5113,7 @@
   },
   {
     "name": "ABC News Live 2",
-    "number": 1001,
+    "number": 1021,
     "group": "Probably bad (off air or not working)",
     "country": "United States",
     "url": "https://abcnews-streams.akamaized.net/hls/live/2023561/abcnewshudson2/master.m3u8",
@@ -4542,7 +5122,7 @@
   },
   {
     "name": "Bloomberg TV Asia",
-    "number": 1002,
+    "number": 1022,
     "group": "Probably bad (off air or not working)",
     "country": "International",
     "url": "https://bloomberg.com/media-manifest/streams/asia.m3u8",
@@ -4551,7 +5131,7 @@
   },
   {
     "name": "Bloomberg TV Asia Live Event",
-    "number": 1003,
+    "number": 1023,
     "group": "Probably bad (off air or not working)",
     "country": "International",
     "url": "https://bloomberg.com/media-manifest/streams/asia-event.m3u8",
@@ -4560,7 +5140,7 @@
   },
   {
     "name": "Bloomberg TV Europe",
-    "number": 1004,
+    "number": 1024,
     "group": "Probably bad (off air or not working)",
     "country": "United Kingdom",
     "url": "https://bloomberg.com/media-manifest/streams/eu.m3u8",
@@ -4569,7 +5149,7 @@
   },
   {
     "name": "Bloomberg TV Europe Live Event",
-    "number": 1005,
+    "number": 1025,
     "group": "Probably bad (off air or not working)",
     "country": "United Kingdom",
     "url": "https://bloomberg.com/media-manifest/streams/eu-event.m3u8",
@@ -4578,7 +5158,7 @@
   },
   {
     "name": "i24NEWS English World",
-    "number": 1006,
+    "number": 1026,
     "group": "Probably bad (off air or not working)",
     "country": "Israel",
     "url": "https://hlspackager.akamaized.net/live/DB/i24_ENGLISH/HLS/i24_ENGLISH.m3u8",
@@ -4587,7 +5167,7 @@
   },
   {
     "name": "Makan 33 (Kan Arabic)",
-    "number": 1007,
+    "number": 1027,
     "group": "Probably bad (off air or not working)",
     "country": "Israel",
     "url": "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/makan/live.livx/playlist.m3u8",
@@ -4596,7 +5176,7 @@
   },
   {
     "name": "OAN",
-    "number": 1008,
+    "number": 1028,
     "group": "Probably bad (off air or not working)",
     "country": "United States",
     "url": "https://a-cdn.klowdtv.com/live1/oan_720p/playlist.m3u8",
@@ -4605,7 +5185,7 @@
   },
   {
     "name": "ABC WWAY 3 (Wilmington NC)",
-    "number": 1009,
+    "number": 1029,
     "group": "Probably bad (off air or not working)",
     "country": "United States",
     "url": "https://townnews.g-mana.live/media/027a05c7-43b6-49eb-ad10-a0c0f10a0754/main.m3u8",
@@ -4614,7 +5194,7 @@
   },
   {
     "name": "CBN News",
-    "number": 1010,
+    "number": 1030,
     "group": "Probably bad (off air or not working)",
     "country": "United States",
     "url": "https://fastly.live.brightcove.com/6380396819112/us-east-1/734546207001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiczFpM3ZpLmVncmVzcy50N2M3emwiLCJhY2NvdW50X2lkIjoiNzM0NTQ2MjA3MDAxIiwiZWhuIjoiZmFzdGx5LmxpdmUuYnJpZ2h0Y292ZS5jb20iLCJpc3MiOiJibGl2ZS1wbGF5YmFjay1zb3VyY2UtYXBpIiwic3ViIjoicGF0aG1hcHRva2VuIiwiYXVkIjpbIjczNDU0NjIwNzAwMSJdLCJqdGkiOiI2MzgwMzk2ODE5MTEyIn0.GDYp4IWtzwPkupEWeeOavnioVknO-Ev3UGlHvM1rE6I/playlist-hls.m3u8",
@@ -4623,7 +5203,7 @@
   },
   {
     "name": "News of the World USA",
-    "number": 1011,
+    "number": 1031,
     "group": "Probably bad (off air or not working)",
     "country": "United States",
     "url": "https://live.nowtelly.com/now_usa/live_usa/playlist.m3u8",
@@ -4632,7 +5212,7 @@
   },
   {
     "name": "NFL Network",
-    "number": 1012,
+    "number": 1032,
     "group": "Probably bad (off air or not working)",
     "country": "United States",
     "url": "https://ac-009.live.p7s1video.net/e0e064c8/t_004/ran-nflnetwork-de-hd/cenc-default.mpd",
