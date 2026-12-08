@@ -1058,8 +1058,20 @@
     "off": false
   },
   {
-    "name": "Fox 10 Phoenix (KSAZ)",
+    "name": "12News KPNX (NBC Phoenix)",
     "number": 163,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Arizona",
+    "city": "Phoenix",
+    "network": "NBC",
+    "url": "https://video.tegnaone.com/kpnx/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KPNX-Production/live/index.m3u8",
+    "desc": "12News KPNX (NBC), Phoenix: live local news and weather from the station.",
+    "off": false
+  },
+  {
+    "name": "Fox 10 Phoenix (KSAZ)",
+    "number": 164,
     "group": "US local stations",
     "country": "United States",
     "state": "Arizona",
@@ -1071,7 +1083,7 @@
   },
   {
     "name": "Scottsdale Channel 11",
-    "number": 164,
+    "number": 165,
     "group": "US local stations",
     "country": "United States",
     "state": "Arizona",
@@ -1083,7 +1095,7 @@
   },
   {
     "name": "ABC 9 Tucson (KGUN)",
-    "number": 165,
+    "number": 166,
     "group": "US local stations",
     "country": "United States",
     "state": "Arizona",
@@ -1094,8 +1106,32 @@
     "off": false
   },
   {
-    "name": "ABC 23 Bakersfield (KERO)",
+    "name": "CBS 5 Fort Smith (KFSM)",
     "number": 170,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Arkansas",
+    "city": "Fort Smith",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/kfsm/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KFSM-Production/live/index.m3u8",
+    "desc": "CBS 5 Fort Smith (KFSM): local news and weather, Fort Smith.",
+    "off": false
+  },
+  {
+    "name": "THV11 (CBS Little Rock)",
+    "number": 171,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Arkansas",
+    "city": "Little Rock",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/kthv/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KTHV-Production/live/index.m3u8",
+    "desc": "THV11 (CBS), Little Rock: live local news and weather from the station.",
+    "off": false
+  },
+  {
+    "name": "ABC 23 Bakersfield (KERO)",
+    "number": 175,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1107,7 +1143,7 @@
   },
   {
     "name": "ABC 7 San Francisco (KGO)",
-    "number": 171,
+    "number": 176,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1119,7 +1155,7 @@
   },
   {
     "name": "CBS News Bay Area",
-    "number": 172,
+    "number": 177,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1131,7 +1167,7 @@
   },
   {
     "name": "NBC Bay Area (KNTV)",
-    "number": 173,
+    "number": 178,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1143,7 +1179,7 @@
   },
   {
     "name": "Fox 2 San Francisco (KTVU)",
-    "number": 174,
+    "number": 179,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1155,7 +1191,7 @@
   },
   {
     "name": "KQED-DT2 San Francisco",
-    "number": 175,
+    "number": 180,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1167,7 +1203,7 @@
   },
   {
     "name": "SFGovTV2",
-    "number": 176,
+    "number": 181,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1179,7 +1215,7 @@
   },
   {
     "name": "CBS News Los Angeles",
-    "number": 177,
+    "number": 182,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1191,7 +1227,7 @@
   },
   {
     "name": "NBC 4 Los Angeles (KNBC)",
-    "number": 178,
+    "number": 183,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1203,7 +1239,7 @@
   },
   {
     "name": "Fox 11 Los Angeles (KTTV)",
-    "number": 179,
+    "number": 184,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1215,7 +1251,7 @@
   },
   {
     "name": "WeHoTV",
-    "number": 180,
+    "number": 185,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1227,7 +1263,7 @@
   },
   {
     "name": "The City of Marina",
-    "number": 181,
+    "number": 186,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1238,8 +1274,20 @@
     "off": false
   },
   {
+    "name": "ABC10 KXTV (KXTV)",
+    "number": 187,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "California",
+    "city": "Sacramento",
+    "network": "ABC",
+    "url": "https://video.tegnaone.com/kxtv/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KXTV-Production/live/index.m3u8",
+    "desc": "ABC10 KXTV (ABC), Sacramento: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "CBS News Sacramento",
-    "number": 182,
+    "number": 188,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1251,7 +1299,7 @@
   },
   {
     "name": "ABC 10 San Diego (KGTV)",
-    "number": 183,
+    "number": 189,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1262,8 +1310,20 @@
     "off": false
   },
   {
+    "name": "8 KFMB (CBS San Diego)",
+    "number": 190,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "California",
+    "city": "San Diego",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/kfmb/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KFMB-Production/live/index.m3u8",
+    "desc": "CBS 8 KFMB (CBS), San Diego: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "NBC 7 San Diego (KNSD)",
-    "number": 184,
+    "number": 191,
     "group": "US local stations",
     "country": "United States",
     "state": "California",
@@ -1275,7 +1335,7 @@
   },
   {
     "name": "NBC 5 Colorado Springs (KOAA)",
-    "number": 185,
+    "number": 195,
     "group": "US local stations",
     "country": "United States",
     "state": "Colorado",
@@ -1287,7 +1347,7 @@
   },
   {
     "name": "ABC 7 Denver (KMGH)",
-    "number": 186,
+    "number": 196,
     "group": "US local stations",
     "country": "United States",
     "state": "Colorado",
@@ -1299,7 +1359,7 @@
   },
   {
     "name": "CBS News Colorado",
-    "number": 187,
+    "number": 197,
     "group": "US local stations",
     "country": "United States",
     "state": "Colorado",
@@ -1310,8 +1370,20 @@
     "off": true
   },
   {
+    "name": "9NEWS KUSA (NBC Denver)",
+    "number": 198,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Colorado",
+    "city": "Denver",
+    "network": "NBC",
+    "url": "https://video.tegnaone.com/kusa/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KUSA-Production/live/index.m3u8",
+    "desc": "9NEWS KUSA (NBC), Denver: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "NBC Connecticut (WVIT)",
-    "number": 190,
+    "number": 200,
     "group": "US local stations",
     "country": "United States",
     "state": "Connecticut",
@@ -1322,8 +1394,20 @@
     "off": false
   },
   {
+    "name": "Fox 61 Hartford (WTIC)",
+    "number": 201,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Connecticut",
+    "city": "Hartford",
+    "network": "Fox",
+    "url": "https://video.tegnaone.com/wtic/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WTIC-Production/live/index.m3u8",
+    "desc": "Fox 61 Hartford (WTIC): local news and weather, Hartford.",
+    "off": false
+  },
+  {
     "name": "ABC 7 Washington (WJLA)",
-    "number": 195,
+    "number": 205,
     "group": "US local stations",
     "country": "United States",
     "state": "District of Columbia",
@@ -1334,8 +1418,20 @@
     "off": false
   },
   {
+    "name": "WUSA9 (CBS Washington)",
+    "number": 206,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "District of Columbia",
+    "city": "Washington",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/wusa/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WUSA-Production/live/index.m3u8",
+    "desc": "WUSA9 (CBS), Washington: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "NBC 4 Washington (WRC)",
-    "number": 196,
+    "number": 207,
     "group": "US local stations",
     "country": "United States",
     "state": "District of Columbia",
@@ -1347,7 +1443,7 @@
   },
   {
     "name": "Fox 5 Washington (WTTG)",
-    "number": 197,
+    "number": 208,
     "group": "US local stations",
     "country": "United States",
     "state": "District of Columbia",
@@ -1359,7 +1455,7 @@
   },
   {
     "name": "Fox 5 Washington (WTTG) backup",
-    "number": 198,
+    "number": 209,
     "group": "US local stations",
     "country": "United States",
     "state": "District of Columbia",
@@ -1371,7 +1467,7 @@
   },
   {
     "name": "DC Council Hearing Room 120",
-    "number": 199,
+    "number": 210,
     "group": "US local stations",
     "country": "United States",
     "state": "District of Columbia",
@@ -1383,7 +1479,7 @@
   },
   {
     "name": "Fox 4 Fort Myers (WFTX)",
-    "number": 200,
+    "number": 215,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1394,8 +1490,20 @@
     "off": false
   },
   {
+    "name": "First Coast News WTLV 12 (ABC Jacksonville)",
+    "number": 216,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Florida",
+    "city": "Jacksonville",
+    "network": "ABC",
+    "url": "https://video.tegnaone.com/wtlv/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WTLV-Production/live/index.m3u8",
+    "desc": "First Coast News WTLV 12 (ABC), Jacksonville: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "CBS 47 Jacksonville (WJAX)",
-    "number": 201,
+    "number": 217,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1407,7 +1515,7 @@
   },
   {
     "name": "News4JAX Jacksonville (WJXT)",
-    "number": 202,
+    "number": 218,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1419,7 +1527,7 @@
   },
   {
     "name": "ABC 10 Miami (WPLG Local 10)",
-    "number": 203,
+    "number": 219,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1431,7 +1539,7 @@
   },
   {
     "name": "CBS 4 Miami (WFOR)",
-    "number": 204,
+    "number": 220,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1443,7 +1551,7 @@
   },
   {
     "name": "NBC 6 Miami (WTVJ)",
-    "number": 205,
+    "number": 221,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1455,7 +1563,7 @@
   },
   {
     "name": "NBC 6 Miami (WTVJ) backup",
-    "number": 206,
+    "number": 222,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1467,7 +1575,7 @@
   },
   {
     "name": "WSVN 7News",
-    "number": 207,
+    "number": 223,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1479,7 +1587,7 @@
   },
   {
     "name": "City of Pompano Beach",
-    "number": 208,
+    "number": 224,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1491,7 +1599,7 @@
   },
   {
     "name": "ABC 9 Orlando (WFTV)",
-    "number": 209,
+    "number": 225,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1503,7 +1611,7 @@
   },
   {
     "name": "Fox 35 Orlando (WOFL)",
-    "number": 210,
+    "number": 226,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1515,7 +1623,7 @@
   },
   {
     "name": "ABC 27 Tallahassee (WTXL)",
-    "number": 211,
+    "number": 227,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1527,7 +1635,7 @@
   },
   {
     "name": "ABC Tampa Bay 28 (WFTS)",
-    "number": 212,
+    "number": 228,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1538,8 +1646,20 @@
     "off": false
   },
   {
+    "name": "10 Tampa Bay WTSP (CBS Tampa)",
+    "number": 229,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Florida",
+    "city": "Tampa",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/wtsp/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WTSP-Production/live/index.m3u8",
+    "desc": "10 Tampa Bay WTSP (CBS), Tampa: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "Fox 13 Tampa (WTVT)",
-    "number": 213,
+    "number": 230,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1551,7 +1671,7 @@
   },
   {
     "name": "NBC 5 West Palm Beach (WPTV)",
-    "number": 214,
+    "number": 231,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1563,7 +1683,7 @@
   },
   {
     "name": "City of Fort Pierce",
-    "number": 215,
+    "number": 232,
     "group": "US local stations",
     "country": "United States",
     "state": "Florida",
@@ -1575,7 +1695,7 @@
   },
   {
     "name": "ABC 2 Atlanta (WSB)",
-    "number": 220,
+    "number": 235,
     "group": "US local stations",
     "country": "United States",
     "state": "Georgia",
@@ -1587,7 +1707,7 @@
   },
   {
     "name": "CBS 46 Atlanta (WANF)",
-    "number": 221,
+    "number": 236,
     "group": "US local stations",
     "country": "United States",
     "state": "Georgia",
@@ -1598,8 +1718,20 @@
     "off": false
   },
   {
+    "name": "11Alive WXIA (NBC Atlanta)",
+    "number": 237,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Georgia",
+    "city": "Atlanta",
+    "network": "NBC",
+    "url": "https://video.tegnaone.com/wxia/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WXIA-Production/live/index.m3u8",
+    "desc": "11Alive WXIA (NBC), Atlanta: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "Fox 5 Atlanta (WAGA)",
-    "number": 222,
+    "number": 238,
     "group": "US local stations",
     "country": "United States",
     "state": "Georgia",
@@ -1610,8 +1742,20 @@
     "off": false
   },
   {
+    "name": "13WMAZ (CBS Macon)",
+    "number": 239,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Georgia",
+    "city": "Macon",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/wmaz/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WMAZ-Production/live/index.m3u8",
+    "desc": "13WMAZ (CBS), Macon: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "NBC 41 Macon (WMGT)",
-    "number": 223,
+    "number": 240,
     "group": "US local stations",
     "country": "United States",
     "state": "Georgia",
@@ -1623,7 +1767,7 @@
   },
   {
     "name": "ABC 6 Boise (KIVI)",
-    "number": 225,
+    "number": 245,
     "group": "US local stations",
     "country": "United States",
     "state": "Idaho",
@@ -1634,8 +1778,20 @@
     "off": false
   },
   {
+    "name": "KTVB 7 (CBS Boise)",
+    "number": 246,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Idaho",
+    "city": "Boise",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/ktvb/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KTVB-Production/live/index.m3u8",
+    "desc": "KTVB 7 (CBS), Boise: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "ABC7 Chicago (WLS)",
-    "number": 230,
+    "number": 250,
     "group": "US local stations",
     "country": "United States",
     "state": "Illinois",
@@ -1647,7 +1803,7 @@
   },
   {
     "name": "CBS News Chicago",
-    "number": 231,
+    "number": 251,
     "group": "US local stations",
     "country": "United States",
     "state": "Illinois",
@@ -1659,7 +1815,7 @@
   },
   {
     "name": "NBC 5 Chicago (WMAQ)",
-    "number": 232,
+    "number": 252,
     "group": "US local stations",
     "country": "United States",
     "state": "Illinois",
@@ -1671,7 +1827,7 @@
   },
   {
     "name": "Fox 32 Chicago (WFLD)",
-    "number": 233,
+    "number": 253,
     "group": "US local stations",
     "country": "United States",
     "state": "Illinois",
@@ -1682,8 +1838,32 @@
     "off": false
   },
   {
+    "name": "News 8 WQAD (ABC Moline)",
+    "number": 254,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Illinois",
+    "city": "Moline",
+    "network": "ABC",
+    "url": "https://video.tegnaone.com/wqad/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WQAD-Production/live/index.m3u8",
+    "desc": "News 8 WQAD (ABC), Moline: live local news and weather from the station.",
+    "off": false
+  },
+  {
+    "name": "WTHR 13 (NBC Indianapolis)",
+    "number": 255,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Indiana",
+    "city": "Indianapolis",
+    "network": "NBC",
+    "url": "https://video.tegnaone.com/wthr/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WTHR-Production/live/index.m3u8",
+    "desc": "WTHR 13 (NBC), Indianapolis: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "ABC 36 Lexington (WTVQ)",
-    "number": 235,
+    "number": 260,
     "group": "US local stations",
     "country": "United States",
     "state": "Kentucky",
@@ -1695,7 +1875,7 @@
   },
   {
     "name": "NBC 18 Lexington (WLEX)",
-    "number": 236,
+    "number": 261,
     "group": "US local stations",
     "country": "United States",
     "state": "Kentucky",
@@ -1706,8 +1886,20 @@
     "off": false
   },
   {
+    "name": "WHAS11 (ABC Louisville)",
+    "number": 262,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Kentucky",
+    "city": "Louisville",
+    "network": "ABC",
+    "url": "https://video.tegnaone.com/whas/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WHAS-Production/live/index.m3u8",
+    "desc": "WHAS11 (ABC), Louisville: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "ABC 3 Lafayette (KATC)",
-    "number": 240,
+    "number": 265,
     "group": "US local stations",
     "country": "United States",
     "state": "Louisiana",
@@ -1718,8 +1910,32 @@
     "off": false
   },
   {
+    "name": "WWL 4 (CBS New Orleans)",
+    "number": 266,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Louisiana",
+    "city": "New Orleans",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/wwl/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WWL-Production/live/index.m3u8",
+    "desc": "WWL 4 (CBS), New Orleans: live local news and weather from the station.",
+    "off": false
+  },
+  {
+    "name": "NBC News Center Maine (WCSH)",
+    "number": 270,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Maine",
+    "city": "Portland",
+    "network": "NBC",
+    "url": "https://video.tegnaone.com/ncm/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/NCM-Production/live/index.m3u8",
+    "desc": "NBC News Center Maine (WCSH): local news and weather, Portland.",
+    "off": false
+  },
+  {
     "name": "ABC 2 Baltimore (WMAR)",
-    "number": 245,
+    "number": 275,
     "group": "US local stations",
     "country": "United States",
     "state": "Maryland",
@@ -1731,7 +1947,7 @@
   },
   {
     "name": "CBS News Baltimore",
-    "number": 246,
+    "number": 276,
     "group": "US local stations",
     "country": "United States",
     "state": "Maryland",
@@ -1743,7 +1959,7 @@
   },
   {
     "name": "CBS News Boston",
-    "number": 250,
+    "number": 280,
     "group": "US local stations",
     "country": "United States",
     "state": "Massachusetts",
@@ -1755,7 +1971,7 @@
   },
   {
     "name": "NBC10 Boston (WBTS)",
-    "number": 251,
+    "number": 281,
     "group": "US local stations",
     "country": "United States",
     "state": "Massachusetts",
@@ -1767,7 +1983,7 @@
   },
   {
     "name": "Fox 25 Boston (WFXT)",
-    "number": 252,
+    "number": 282,
     "group": "US local stations",
     "country": "United States",
     "state": "Massachusetts",
@@ -1779,7 +1995,7 @@
   },
   {
     "name": "CBS News Detroit",
-    "number": 255,
+    "number": 285,
     "group": "US local stations",
     "country": "United States",
     "state": "Michigan",
@@ -1791,7 +2007,7 @@
   },
   {
     "name": "Fox 2 Detroit (WJBK)",
-    "number": 256,
+    "number": 286,
     "group": "US local stations",
     "country": "United States",
     "state": "Michigan",
@@ -1803,7 +2019,7 @@
   },
   {
     "name": "Fox 2 Detroit (WJBK) backup",
-    "number": 257,
+    "number": 287,
     "group": "US local stations",
     "country": "United States",
     "state": "Michigan",
@@ -1814,8 +2030,20 @@
     "off": false
   },
   {
+    "name": "WZZM 13 (ABC Grand Rapids)",
+    "number": 288,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Michigan",
+    "city": "Grand Rapids",
+    "network": "ABC",
+    "url": "https://video.tegnaone.com/wzzm/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WZZM-Production/live/index.m3u8",
+    "desc": "WZZM 13 (ABC), Grand Rapids: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "Fox 17 Grand Rapids (WXMI)",
-    "number": 258,
+    "number": 289,
     "group": "US local stations",
     "country": "United States",
     "state": "Michigan",
@@ -1827,7 +2055,7 @@
   },
   {
     "name": "ABC 6 Austin MN (KAAL)",
-    "number": 260,
+    "number": 290,
     "group": "US local stations",
     "country": "United States",
     "state": "Minnesota",
@@ -1839,7 +2067,7 @@
   },
   {
     "name": "ABC 10 Duluth (WDIO)",
-    "number": 261,
+    "number": 291,
     "group": "US local stations",
     "country": "United States",
     "state": "Minnesota",
@@ -1851,7 +2079,7 @@
   },
   {
     "name": "ABC 5 Minneapolis (KSTP)",
-    "number": 262,
+    "number": 292,
     "group": "US local stations",
     "country": "United States",
     "state": "Minnesota",
@@ -1863,7 +2091,7 @@
   },
   {
     "name": "CBS News Minnesota",
-    "number": 263,
+    "number": 293,
     "group": "US local stations",
     "country": "United States",
     "state": "Minnesota",
@@ -1874,8 +2102,20 @@
     "off": true
   },
   {
+    "name": "KARE 11 (NBC Minneapolis)",
+    "number": 294,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Minnesota",
+    "city": "Minneapolis",
+    "network": "NBC",
+    "url": "https://video.tegnaone.com/kare/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KARE-Production/live/index.m3u8",
+    "desc": "KARE 11 (NBC), Minneapolis: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "Fox 9 Minneapolis (KMSP)",
-    "number": 264,
+    "number": 295,
     "group": "US local stations",
     "country": "United States",
     "state": "Minnesota",
@@ -1887,7 +2127,7 @@
   },
   {
     "name": "Fox 25 Biloxi (WXXV)",
-    "number": 265,
+    "number": 300,
     "group": "US local stations",
     "country": "United States",
     "state": "Mississippi",
@@ -1899,7 +2139,7 @@
   },
   {
     "name": "CBS 4 Columbus MS (WCBI)",
-    "number": 266,
+    "number": 301,
     "group": "US local stations",
     "country": "United States",
     "state": "Mississippi",
@@ -1911,7 +2151,7 @@
   },
   {
     "name": "Fox 23 Cape Girardeau (KBSI)",
-    "number": 270,
+    "number": 305,
     "group": "US local stations",
     "country": "United States",
     "state": "Missouri",
@@ -1923,7 +2163,7 @@
   },
   {
     "name": "CBS 5 Kansas City (KCTV)",
-    "number": 271,
+    "number": 306,
     "group": "US local stations",
     "country": "United States",
     "state": "Missouri",
@@ -1935,7 +2175,7 @@
   },
   {
     "name": "NBC 41 Kansas City (KSHB)",
-    "number": 272,
+    "number": 307,
     "group": "US local stations",
     "country": "United States",
     "state": "Missouri",
@@ -1947,7 +2187,7 @@
   },
   {
     "name": "CBS 4 St. Louis (KMOV)",
-    "number": 273,
+    "number": 308,
     "group": "US local stations",
     "country": "United States",
     "state": "Missouri",
@@ -1958,8 +2198,20 @@
     "off": false
   },
   {
+    "name": "KSDK 5 (NBC St. Louis)",
+    "number": 309,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Missouri",
+    "city": "St. Louis",
+    "network": "NBC",
+    "url": "https://video.tegnaone.com/ksdk/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KSDK-Production/live/index.m3u8",
+    "desc": "KSDK 5 (NBC), St. Louis: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "CBS 2 Billings (KTVQ)",
-    "number": 275,
+    "number": 310,
     "group": "US local stations",
     "country": "United States",
     "state": "Montana",
@@ -1971,7 +2223,7 @@
   },
   {
     "name": "CBS 7 Bozeman (KBZK)",
-    "number": 276,
+    "number": 311,
     "group": "US local stations",
     "country": "United States",
     "state": "Montana",
@@ -1983,7 +2235,7 @@
   },
   {
     "name": "CBS 3 Great Falls (KRTV)",
-    "number": 277,
+    "number": 312,
     "group": "US local stations",
     "country": "United States",
     "state": "Montana",
@@ -1995,7 +2247,7 @@
   },
   {
     "name": "NBC 12 Helena (KTVH)",
-    "number": 278,
+    "number": 313,
     "group": "US local stations",
     "country": "United States",
     "state": "Montana",
@@ -2007,7 +2259,7 @@
   },
   {
     "name": "CBS 8 Missoula (KPAX)",
-    "number": 279,
+    "number": 314,
     "group": "US local stations",
     "country": "United States",
     "state": "Montana",
@@ -2019,7 +2271,7 @@
   },
   {
     "name": "CBS 3 Omaha (KMTV)",
-    "number": 280,
+    "number": 315,
     "group": "US local stations",
     "country": "United States",
     "state": "Nebraska",
@@ -2031,7 +2283,7 @@
   },
   {
     "name": "ABC 13 Las Vegas (KTNV)",
-    "number": 285,
+    "number": 320,
     "group": "US local stations",
     "country": "United States",
     "state": "Nevada",
@@ -2043,7 +2295,7 @@
   },
   {
     "name": "ABC 13 Las Vegas (KTNV) backup",
-    "number": 286,
+    "number": 321,
     "group": "US local stations",
     "country": "United States",
     "state": "Nevada",
@@ -2055,7 +2307,7 @@
   },
   {
     "name": "KPVM-LD 25.1 Pahrump",
-    "number": 287,
+    "number": 322,
     "group": "US local stations",
     "country": "United States",
     "state": "Nevada",
@@ -2067,7 +2319,7 @@
   },
   {
     "name": "NBC 4 Albuquerque (KOB)",
-    "number": 290,
+    "number": 325,
     "group": "US local stations",
     "country": "United States",
     "state": "New Mexico",
@@ -2078,8 +2330,20 @@
     "off": false
   },
   {
+    "name": "WGRZ 2 (NBC Buffalo)",
+    "number": 330,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "New York",
+    "city": "Buffalo",
+    "network": "NBC",
+    "url": "https://video.tegnaone.com/wgrz/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WGRZ-Production/live/index.m3u8",
+    "desc": "WGRZ 2 (NBC), Buffalo: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "ABC 7 New York (WABC)",
-    "number": 295,
+    "number": 331,
     "group": "US local stations",
     "country": "United States",
     "state": "New York",
@@ -2091,7 +2355,7 @@
   },
   {
     "name": "CBS News New York",
-    "number": 296,
+    "number": 332,
     "group": "US local stations",
     "country": "United States",
     "state": "New York",
@@ -2103,7 +2367,7 @@
   },
   {
     "name": "NBC4 New York (WNBC)",
-    "number": 297,
+    "number": 333,
     "group": "US local stations",
     "country": "United States",
     "state": "New York",
@@ -2115,7 +2379,7 @@
   },
   {
     "name": "Fox 5 New York (WNYW)",
-    "number": 298,
+    "number": 334,
     "group": "US local stations",
     "country": "United States",
     "state": "New York",
@@ -2127,7 +2391,7 @@
   },
   {
     "name": "NBC 10 Rochester (WHEC)",
-    "number": 299,
+    "number": 335,
     "group": "US local stations",
     "country": "United States",
     "state": "New York",
@@ -2139,7 +2403,7 @@
   },
   {
     "name": "ABC 9 Charlotte (WSOC)",
-    "number": 300,
+    "number": 340,
     "group": "US local stations",
     "country": "United States",
     "state": "North Carolina",
@@ -2150,8 +2414,32 @@
     "off": false
   },
   {
+    "name": "WCNC Charlotte (NBC Charlotte)",
+    "number": 341,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "North Carolina",
+    "city": "Charlotte",
+    "network": "NBC",
+    "url": "https://video.tegnaone.com/wcnc/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WCNC-Production/live/index.m3u8",
+    "desc": "WCNC Charlotte (NBC), Charlotte: live local news and weather from the station.",
+    "off": false
+  },
+  {
+    "name": "WFMY News 2 (CBS Greensboro)",
+    "number": 342,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "North Carolina",
+    "city": "Greensboro",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/wfmy/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WFMY-Production/live/index.m3u8",
+    "desc": "WFMY News 2 (CBS), Greensboro: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "ABC 9 Cincinnati (WCPO)",
-    "number": 305,
+    "number": 345,
     "group": "US local stations",
     "country": "United States",
     "state": "Ohio",
@@ -2163,7 +2451,7 @@
   },
   {
     "name": "ABC 5 Cleveland (WEWS)",
-    "number": 306,
+    "number": 346,
     "group": "US local stations",
     "country": "United States",
     "state": "Ohio",
@@ -2175,7 +2463,7 @@
   },
   {
     "name": "NBC 3 Cleveland (WKYC)",
-    "number": 307,
+    "number": 347,
     "group": "US local stations",
     "country": "United States",
     "state": "Ohio",
@@ -2186,8 +2474,32 @@
     "off": false
   },
   {
+    "name": "10TV WBNS (CBS Columbus)",
+    "number": 348,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Ohio",
+    "city": "Columbus",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/wbns/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WBNS-Production/live/index.m3u8",
+    "desc": "10TV WBNS (CBS), Columbus: live local news and weather from the station.",
+    "off": false
+  },
+  {
+    "name": "WTOL 11 (CBS Toledo)",
+    "number": 349,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Ohio",
+    "city": "Toledo",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/wtol/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WTOL-Production/live/index.m3u8",
+    "desc": "WTOL 11 (CBS), Toledo: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "CBS 9 Oklahoma City (KWTV)",
-    "number": 310,
+    "number": 350,
     "group": "US local stations",
     "country": "United States",
     "state": "Oklahoma",
@@ -2199,7 +2511,7 @@
   },
   {
     "name": "NBC 2 Tulsa (KJRH)",
-    "number": 311,
+    "number": 351,
     "group": "US local stations",
     "country": "United States",
     "state": "Oklahoma",
@@ -2210,8 +2522,20 @@
     "off": false
   },
   {
+    "name": "KGW 8 (NBC Portland)",
+    "number": 355,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Oregon",
+    "city": "Portland",
+    "network": "NBC",
+    "url": "https://video.tegnaone.com/kgw/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KGW-Production/live/index.m3u8",
+    "desc": "KGW 8 (NBC), Portland: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "Fox 12 Portland (KPTV)",
-    "number": 315,
+    "number": 356,
     "group": "US local stations",
     "country": "United States",
     "state": "Oregon",
@@ -2222,8 +2546,20 @@
     "off": false
   },
   {
+    "name": "FOX43 WPMT (Fox Harrisburg)",
+    "number": 360,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Pennsylvania",
+    "city": "Harrisburg",
+    "network": "Fox",
+    "url": "https://video.tegnaone.com/wpmt/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WPMT-Production/live/index.m3u8",
+    "desc": "FOX43 WPMT (Fox), Harrisburg: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "ABC 6 Philadelphia (WPVI)",
-    "number": 320,
+    "number": 361,
     "group": "US local stations",
     "country": "United States",
     "state": "Pennsylvania",
@@ -2235,7 +2571,7 @@
   },
   {
     "name": "CBS News Philly",
-    "number": 321,
+    "number": 362,
     "group": "US local stations",
     "country": "United States",
     "state": "Pennsylvania",
@@ -2247,7 +2583,7 @@
   },
   {
     "name": "NBC 10 Philadelphia (WCAU)",
-    "number": 322,
+    "number": 363,
     "group": "US local stations",
     "country": "United States",
     "state": "Pennsylvania",
@@ -2259,7 +2595,7 @@
   },
   {
     "name": "Fox 29 Philadelphia (WTXF)",
-    "number": 323,
+    "number": 364,
     "group": "US local stations",
     "country": "United States",
     "state": "Pennsylvania",
@@ -2271,7 +2607,7 @@
   },
   {
     "name": "CBS News Pittsburgh",
-    "number": 324,
+    "number": 365,
     "group": "US local stations",
     "country": "United States",
     "state": "Pennsylvania",
@@ -2282,8 +2618,20 @@
     "off": true
   },
   {
+    "name": "ABC 16 Scranton (WNEP)",
+    "number": 366,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Pennsylvania",
+    "city": "Scranton",
+    "network": "ABC",
+    "url": "https://video.tegnaone.com/wnep/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WNEP-Production/live/index.m3u8",
+    "desc": "ABC 16 Scranton (WNEP): local news and weather, Scranton.",
+    "off": false
+  },
+  {
     "name": "NBC 10 Providence (WJAR)",
-    "number": 325,
+    "number": 370,
     "group": "US local stations",
     "country": "United States",
     "state": "Rhode Island",
@@ -2294,8 +2642,32 @@
     "off": false
   },
   {
+    "name": "News 19 WLTX (CBS Columbia)",
+    "number": 375,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "South Carolina",
+    "city": "Columbia",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/wltx/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WLTX-Production/live/index.m3u8",
+    "desc": "News 19 WLTX (CBS), Columbia: live local news and weather from the station.",
+    "off": false
+  },
+  {
+    "name": "ABC 15 Florence (WPDE)",
+    "number": 376,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "South Carolina",
+    "city": "Florence",
+    "network": "ABC",
+    "url": "https://csm-e-sinclair-live-use1-eb.bln1.yospace.com/csm/extlive/sbgtvprd01,wpde-fast-hls-1080p-amg.m3u8",
+    "desc": "ABC 15 Florence (WPDE): local news and weather, Florence.",
+    "off": false
+  },
+  {
     "name": "WGGS-DT2 Greenville",
-    "number": 330,
+    "number": 377,
     "group": "US local stations",
     "country": "United States",
     "state": "South Carolina",
@@ -2307,7 +2679,7 @@
   },
   {
     "name": "CBS 12 Chattanooga (WDEF)",
-    "number": 335,
+    "number": 380,
     "group": "US local stations",
     "country": "United States",
     "state": "Tennessee",
@@ -2318,8 +2690,32 @@
     "off": false
   },
   {
+    "name": "WBIR 10 (NBC Knoxville)",
+    "number": 381,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Tennessee",
+    "city": "Knoxville",
+    "network": "NBC",
+    "url": "https://video.tegnaone.com/wbir/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WBIR-Production/live/index.m3u8",
+    "desc": "WBIR 10 (NBC), Knoxville: live local news and weather from the station.",
+    "off": false
+  },
+  {
+    "name": "Local 24 WATN (ABC Memphis)",
+    "number": 382,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Tennessee",
+    "city": "Memphis",
+    "network": "ABC",
+    "url": "https://video.tegnaone.com/watn/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WATN-Production/live/index.m3u8",
+    "desc": "Local 24 WATN (ABC), Memphis: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "CBS 5 Nashville (WTVF)",
-    "number": 336,
+    "number": 383,
     "group": "US local stations",
     "country": "United States",
     "state": "Tennessee",
@@ -2330,8 +2726,56 @@
     "off": false
   },
   {
+    "name": "ABC 7 Amarillo (KVII)",
+    "number": 385,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Texas",
+    "city": "Amarillo",
+    "network": "ABC",
+    "url": "https://csm-e-sinclair-live-use1-eb.bln1.yospace.com/csm/extlive/sbgtvprd01,kvii-hls-1080p.m3u8",
+    "desc": "ABC 7 Amarillo (KVII): local news and weather, Amarillo.",
+    "off": false
+  },
+  {
+    "name": "KVUE (ABC Austin)",
+    "number": 386,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Texas",
+    "city": "Austin",
+    "network": "ABC",
+    "url": "https://video.tegnaone.com/kvue/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KVUE-Production/live/index.m3u8",
+    "desc": "KVUE (ABC), Austin: live local news and weather from the station.",
+    "off": false
+  },
+  {
+    "name": "12News KBMT (ABC Beaumont)",
+    "number": 387,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Texas",
+    "city": "Beaumont",
+    "network": "ABC",
+    "url": "https://video.tegnaone.com/kbmt/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KBMT-Production/live/index.m3u8",
+    "desc": "12News KBMT (ABC), Beaumont: live local news and weather from the station.",
+    "off": false
+  },
+  {
+    "name": "KIII 3News (ABC Corpus Christi)",
+    "number": 388,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Texas",
+    "city": "Corpus Christi",
+    "network": "ABC",
+    "url": "https://video.tegnaone.com/kiii/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KIII-Production/live/index.m3u8",
+    "desc": "KIII 3News (ABC), Corpus Christi: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "ABC 8 Dallas (WFAA)",
-    "number": 340,
+    "number": 389,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2343,7 +2787,7 @@
   },
   {
     "name": "CBS News Texas (Dallas)",
-    "number": 341,
+    "number": 390,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2355,7 +2799,7 @@
   },
   {
     "name": "NBC 5 Dallas (KXAS)",
-    "number": 342,
+    "number": 391,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2367,7 +2811,7 @@
   },
   {
     "name": "Fox 4 Dallas (KDFW)",
-    "number": 343,
+    "number": 392,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2379,7 +2823,7 @@
   },
   {
     "name": "Fox 4 Dallas Fort Worth (KDFW)",
-    "number": 344,
+    "number": 393,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2391,7 +2835,7 @@
   },
   {
     "name": "ABC 13 Houston (KTRK)",
-    "number": 345,
+    "number": 394,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2402,8 +2846,20 @@
     "off": false
   },
   {
+    "name": "KHOU 11 (CBS Houston)",
+    "number": 395,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Texas",
+    "city": "Houston",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/khou/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KHOU-Production/live/index.m3u8",
+    "desc": "KHOU 11 (CBS), Houston: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "Fox 26 Houston (KRIV)",
-    "number": 346,
+    "number": 396,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2414,8 +2870,20 @@
     "off": false
   },
   {
+    "name": "KENS 5 (CBS San Antonio)",
+    "number": 397,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Texas",
+    "city": "San Antonio",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/kens/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KENS-Production/live/index.m3u8",
+    "desc": "KENS 5 (CBS), San Antonio: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "ABC 25 Waco (KXXV)",
-    "number": 347,
+    "number": 398,
     "group": "US local stations",
     "country": "United States",
     "state": "Texas",
@@ -2427,7 +2895,7 @@
   },
   {
     "name": "Fox 13 Salt Lake City (KSTU)",
-    "number": 350,
+    "number": 400,
     "group": "US local stations",
     "country": "United States",
     "state": "Utah",
@@ -2438,8 +2906,20 @@
     "off": false
   },
   {
+    "name": "13News Now WVEC (ABC Norfolk)",
+    "number": 405,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Virginia",
+    "city": "Norfolk",
+    "network": "ABC",
+    "url": "https://video.tegnaone.com/wvec/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WVEC-Production/live/index.m3u8",
+    "desc": "13News Now WVEC (ABC), Norfolk: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "CBS 3 Norfolk (WTKR)",
-    "number": 355,
+    "number": 406,
     "group": "US local stations",
     "country": "United States",
     "state": "Virginia",
@@ -2451,7 +2931,7 @@
   },
   {
     "name": "CBS 6 Richmond (WTVR)",
-    "number": 356,
+    "number": 407,
     "group": "US local stations",
     "country": "United States",
     "state": "Virginia",
@@ -2463,7 +2943,7 @@
   },
   {
     "name": "ABC KOMO 4 Seattle",
-    "number": 360,
+    "number": 410,
     "group": "US local stations",
     "country": "United States",
     "state": "Washington",
@@ -2475,7 +2955,7 @@
   },
   {
     "name": "CBS 7 Seattle (KIRO)",
-    "number": 361,
+    "number": 411,
     "group": "US local stations",
     "country": "United States",
     "state": "Washington",
@@ -2486,8 +2966,20 @@
     "off": false
   },
   {
+    "name": "KING 5 (NBC Seattle)",
+    "number": 412,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Washington",
+    "city": "Seattle",
+    "network": "NBC",
+    "url": "https://video.tegnaone.com/king/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KING-Production/live/index.m3u8",
+    "desc": "KING 5 (NBC), Seattle: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "Fox 13 Seattle (KCPQ)",
-    "number": 362,
+    "number": 413,
     "group": "US local stations",
     "country": "United States",
     "state": "Washington",
@@ -2498,8 +2990,20 @@
     "off": false
   },
   {
+    "name": "KREM 2 (CBS Spokane)",
+    "number": 414,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Washington",
+    "city": "Spokane",
+    "network": "CBS",
+    "url": "https://video.tegnaone.com/krem/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/KREM-Production/live/index.m3u8",
+    "desc": "KREM 2 (CBS), Spokane: live local news and weather from the station.",
+    "off": false
+  },
+  {
     "name": "NBC 26 Green Bay (WGBA)",
-    "number": 365,
+    "number": 415,
     "group": "US local stations",
     "country": "United States",
     "state": "Wisconsin",
@@ -2510,8 +3014,20 @@
     "off": false
   },
   {
+    "name": "Fox 11 Green Bay (WLUK)",
+    "number": 416,
+    "group": "US local stations",
+    "country": "United States",
+    "state": "Wisconsin",
+    "city": "Green Bay",
+    "network": "Fox",
+    "url": "https://csm-e-sinclair-live-use1-eb.bln1.yospace.com/csm/extlive/sbgtvprd01,wluk-fast-hls-1080p-amg.m3u8",
+    "desc": "Fox 11 Green Bay (WLUK): local news and weather, Green Bay.",
+    "off": false
+  },
+  {
     "name": "NBC 4 Milwaukee (WTMJ)",
-    "number": 366,
+    "number": 417,
     "group": "US local stations",
     "country": "United States",
     "state": "Wisconsin",
