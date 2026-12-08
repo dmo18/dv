@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Wallboard v61</title>
+<title>Wallboard v62</title>
 <!--
   VERSION: bump the number in the <title> above on every change to this file,
   and add a line here (newest first).
 
+  v62  2026-12-08  MS NOW tile replaced by Newsy (its address stopped working); Fox News keeps its silent preview backup.
   v61  2026-12-08  TV list: 58 more channels (Iran and Persian 45, Morocco 6, Israel 3 incl. Keshet 12); blocks from Canada on moved up by 20.
   v60  2026-12-08  43 more local stations in the TV list (Tegna and others: CBS Houston, Tampa, Washington; NBC Atlanta, Seattle, Phoenix, Denver, Minneapolis and more); local numbers moved.
   v59  2026-12-08  Nine more big-city stations in the TV list (ABC New York, Houston, Philadelphia, San Francisco, Dallas, Washington, Seattle; NBC Los Angeles; CBS Dallas); local numbers moved.
@@ -285,7 +286,7 @@ html.l28 .tile::after{ content: ""; position: absolute; inset: 0; z-index: 30; p
     feed("CNN"), feed("ABC 10", { alt: byName["CNN"] ? byName["CNN"].url : "", altLabel: "CNN" }),
     feed("ABC News Australia"), feed("Africanews English"), feed("Al Arabiya English"), feed("Al Jazeera"), feed("Bloomberg"),
     feed("CBS News"), feed("CBS News Miami"), feed("DW"), feed("Fox News", { alt: byName["Fox News (silent preview)"] ? byName["Fox News (silent preview)"].url : "", altLabel: "Fox News" }), feed("France 24 English"), feed("GB News"),
-    feed("Global News"), feed("i24"), feed("i24NEWS Hebrew"), feed("India Today"), feed("MS NOW (ex MSNBC)"),
+    feed("Global News"), feed("i24"), feed("i24NEWS Hebrew"), feed("India Today"), feed("Newsy"),
     feed("NBC News NOW"), feed("NHK World-Japan"), feed("TRT World"), feed("Newsmax TV"), feed("RT"),
     feed("Telesur English"), feed("VoA TV (Voice of America)")
   ];
