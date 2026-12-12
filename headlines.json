@@ -1,0 +1,546 @@
+{
+ "generated": 1797110581,
+ "feeds": {
+  "Google News": 8,
+  "Political Wire": 8,
+  "BBC": 8,
+  "NBC News": 8,
+  "YWN": 8,
+  "Middle East Eye": 8,
+  "Jpost": 8,
+  "Times of Israel": 8,
+  "IRNA": 8,
+  "WSVN": 8,
+  "AP": 8
+ },
+ "items": [
+  {
+   "title": "UK Foreign Secretary Miliband congratulates Lapid on new government",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNTNzUEVIaGlCbjl0M3FveU02SEhBVnMyOU5BRWR0LVJPR29oLV9BWjhkOWw0QkduUExiNHl3MGwtSzdzbU5sUFRQZDRSQnVHX1hFWS11TEZYcXNhYTByamFmNW1ScnotaFp4cFh4RXJEcDRzY2t4MEtndWRMdWxkM0QzUmRuSTZTSWk5STlxdlV4dFFuZ0xWTWdJQ0hxUTJqXzU5bU9lUzgtd3Vkc2ctZGUtOA?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 21:15:38 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Blast at Serbia explosives factory devastates town, killing 11 and injuring more than 1,700",
+   "link": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 12 Dec 2026 21:08:28 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Lacey Turner forced to withdraw from Strictly after injury",
+   "link": "https://www.bbc.co.uk/news/articles/cm62p9gw82kyo?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 12 Dec 2026 21:06:55 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Huge blast levels Serbian explosives factory, killing at least 11 and injuring more than 1,770",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOT1NENlJnc0t2U2tLYVdERmcyMVBMblFMSWxkS2Z6cTZNT1RTaktBazNDVzFTUzJlS0JiaVd1aEstZUpfcXh6d1hGNDVNYU5zMEVXb0gwaEJQcENFM09QSW9tam5qNU1MdlI5U2pLRHRzb2VrR2s1SWxINkM4ejAtMTdoX2F1cmNRbG9ycnpCdy14YlBhUDhkSEJqRQ?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 21:06:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Netanyahu urges Israelis to ‘make voices heard’ against ‘government of deception’",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQSXAyem5Uc0FmZEF6dFZ4ZWNWa2xhandwOUx0Vnp4bTluTkNwSU9XOEo4cEp0clFtMEZHZ3hnUDhWUkdHWnN2WE9JbHJyMWdZQUpHaDVqbWt2NjVTTHNPUm9KeFo5NGNrQlIzVWFCeG5iZXF3bmV0Rm0teXdIUTJta2xTUFBXQUNKdGlEUktVUjlVR0pycndJZWNVWm5xM2NPekx1SU9ENF9ZYXhfT0w2Y01kNVY4VHJVQUJvT0FKRG4?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 21:04:26 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Yemen's Houthis claim attacks on Jeddah port and Saudi oil pipeline",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-claim-attacks-jeddah-port-and-saudi-oil-pipeline",
+   "pubDate": "Sat, 12 Dec 2026 21:02:13 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "IDF: Navy forces kill 2 terror operatives in south Gaza who violated maritime blockade on Strip",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNU0ZGcmxMUWswUFgzZjd4WGpqOEtMajNSX0MxRWM2dVFkZXNBcHNYUUVrZEV1Vk9KdXVlRXFwSTVLdGhkOHA0eGJmTHZEWXBDcnd1WUdsSmJnOE5mUXk5a2pRQWlwYktQQlBCUUFMZS1LSHRrWTlaZDJhT2ZLS1I4Sl9UVFZ3NWp2a3Y3d1NpZk13OWdzVUdNNWJ2NmpRVTE5enAzRXd2cXl6NXJReHhFYW1UMTR1aFZ6OXJJeHJ0UUd5OVRQSENuR3NuOThxTGdsTGR5UnBwcw?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 20:56:24 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "'Tragically predictable' attack at Milwaukee mosque caps a year of trauma and triumph for US Muslims",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOLUZkeDhHbUlrazZjR2szV2o2WVFqS3RpMVVKOEFMMmNnNEU4SVZQc3VZTU1nWVBjRzBCSWdBOFdpZHQweVI3MmlpaURiV2dGX1hlNHhGMW9RdEttcV9HMVRXaFJ0dVlGR0V6VlRyODhUV0V6cXo1T29CN0I4VDFEWnFfNm1fUU4wc0l6bENJbWZzbldaZTRJYXhlT1BtZXJqbGVObmZkem04a2JTb1htTHZwS3d1SE15ejRyT2Jn?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 20:56:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "The Risky Bets in Cutting Health Care Costs for Patients",
+   "link": "https://politicalwire.com/2026/12/12/the-risky-bets-in-cutting-health-care-costs-for-patients/",
+   "pubDate": "Sat, 12 Dec 2026 20:55:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Eisenkot holds first work meeting with new Defense Minister Liberman",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOemRZaUxMU0hhdEhqWThGY1pObjMwTzNlY05fb3JCT3JMRzhmU193M21INUtWczgxZEtCVDFua0w5N0psODJUdm13T0VjODhJTEdnREwwVUhVR29waUtIcW1vVDVhZnBqRmlQXzdTdEM5T1B2bzVzcU5TMmRmZ1lDSURqcXBPLTF3c21KSnB6NGZwTm5UX2VQX1FUMExOWUxUU1RUc2xVdUhtYVJwLUhYVE4tWXo?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 20:30:38 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Justice Minister Forer ends Levin’s boycott of Supreme Court President Isaac Amit",
+   "link": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917955",
+   "pubDate": "Sat, 12 Dec 2026 20:26:52 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Police deploy water cannon to disperse right-wing protesters blocking highway",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSWI0VkhMbHFLeDk2bDF4aHRZMl9tTE5IZW5ETFI4UmdkWW5uVlZ2bHIxeE52cGxSSnkzOVlva1JuNEpXUENnRkZtZ21mSXA4TFpoYmpyTVRKaXJCc1QyVE1rQmhjTEl2ZVhwekJMVVQ1TzJKaGtHYnFMZkJkYWtLZHltbzM4QTVLU1c4R3JfMFlxRGVKSHlHUV9jLTRzbkhhZ0RFRWZ4RENiU3owTThDUWloX0NPTlYtbS1DRXpUN0M?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 20:25:38 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Social Security Administration cuts off some computer connections from states amid cyberattacks",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdTk0UXhISlBITWxYd0dJMkMwcUJ6NUR6X0dzRDg0R2p6X3E5YzhLbV9IX1g0VnE2aFQxcFEwU3hsVmdnMU5IdXh1dUtiOC13V1ZDa2dyS2trUGVha09vSU1iUXAzOEVLekdRaXhfb04yYlQ3T2hqcHVuNG1OMVhCYU10cHV6MmhrR1VYTVh1OEszaUZJVVhMU2ZCb294b2xrck90MnZZRTFPX2lpWThyZmRMT01uQm1P?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 20:25:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Confirmation Plan for Trump Nominees Stalls",
+   "link": "https://politicalwire.com/2026/12/12/confirmation-plan-for-trump-nominees-stalls/",
+   "pubDate": "Sat, 12 Dec 2026 20:23:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Nationwide rallies honor Chinese immigrant killed by youths in brutal NYC subway attack",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQSGs3R0g4X195Nll0VFJTelZZQldVeF9DbzBVU1RMQmF5Q1AwR05ONkpvYjRLWGwzOW5qX0dvNnJuXzlvNTZYUmZtME5wd0NydjR1clJfREkxWktRdmFCUDZtX2gxSVV6UFJKVEJBbzJfT0VjUjRkWDNvMlZFLTBhMkllckJQVTh5bzN6ZC1kQzJpdFdLYlA4a0pCM2VNUQ?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 20:17:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Eisenkot taps veteran diplomat as new ambassador to US after Netanyahu appointee quits",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZ2RyemtxdmhVNTNhdUNzU3NBdXpnTG1kTjBNQnZBSm5uaHRpRDdRZmRpWmtUN1pRajdKU0U4b2lWRXJhNDZKVXVfLUN2TEFBZTN5b0VlVGtoVjlPd0N1R21TSVZIbmtSaU5Xb0gyVHNfeHpwM2szR3ZUUTVmZVh4MTlQazZXbE1WTWlwTDFGYXk4UGc2Y3RmbHo0cHFyYzkyTnVoYVJiekpkM0I0ZGdNbTZtdElOc2hR0gG-AUFVX3lxTE04UzQ3Y0M2Q0IxVXJlLTQ5UWpEcVZUV3dNdVNJM3JVdHFwT3lSR2o0ZmlQSU5SclBjakplbzBvVkRjR3M0QzRRSkFnTlVrbk0wOFVYUW5kZmVpYVlxeGpiTmgyUEpscjdFME45ZGhKSF83QlRrNXhTQ1RVRzYxU3Z2c3hBOE9KNnE1Z2ZwblhVcGRMYzctODcyU21qLWpXODlsRXZLZzNWWHVhUkVNd214TFF5a1BQamlDU0Rkc1E?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 20:15:38 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Golan says chants of ‘death to Arabs’ at right-wing protests constitute a ‘red line’",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQQXo0amprQ2FQQXUxVUQySHlGSE1KQmhLcWVpcG5VNktpM2RUNERiZmhYeERfLXBBa0Nrc0p2dmUtUTZNMDVkXzUxVGlXREJKUVBvRnZRTTIzemxvN1YzbE1WQzc4R1lHb21UQ3JkUmRVYjZFcVMwQlB4TUdQX0JYbGtoVnEzYXlWQ1IxaE1rSWNsT3RvaFluSTR2dnQxZXhKcDNkYzM4TmpWdDF3YndYQzgzamV5blZITHZCVGxhWlRaVldr?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 20:10:38 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "The Daily Edition",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAwamlIVnpjWlhpd1FuQ2VSTUctdUF2VEFYa0F0X2hyMVdHT3RQYUZqZlRYUUpHUERCSnZTendBalMtWEZpRl94VUJDcEw4RnY3ZDZzYkMxQmlUelNC?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 20:07:19 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Jake Dickert moving on from Michigan football assistants, strength staff - The Detroit News",
+   "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxOVnllLXZXRHFrNXNMWnRURlA2dUxGa0w4UGVEMWt1LUpsaUJuaWk2cXJsd2kxdTExbUtRSHZ6TENWeEM1LXFaak90Y19QNzF4VThORkt0S1QwUk03NWtNcmotU2lvT1JSei1NWEZHcW03MXo0WVpmOXdobE5SSHFYVDFteW0zR09vbjdFX2FOWmhrREpBTTUwUHBpU1dzTFdiZVMydGVGV1pqeFVHSXpuVW12d2ZRV0dnQ0FkZzBKREpQZDJQVGFyS25sWGcxSnFrNmc5MFhCdGsyZU1oV3FPUmlGYlR1eVlGSEdXNldNVVVrem9iVm1SM2V1VVpYYzNEVUFPakVGZ05CT0RWbXdZ?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 20:02:00 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Off-duty border patrol officer fatally shot driver in San Francisco, police say",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObkpUUExCd3VGYzBYbDlwSmhENV8tMmY0UWlZbHdCM2k1Q0JrdGtuV2I0czFUb25LLWc2TTc4VlA1NmN5b3dQN3RQZmt4dmc4Tlh2Q1ByYmF0Tnpjc2RySWtnbFRtS3dBNzVYdENiZEtRRWxIWlpkOWtVUmNaOHpFUFoyNmVzbVBBVF9JQXMzcTJxSVozdm92Ymc5NTM0Sy1xNmRDNWUxWUZPWF9CbWFiQQ?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 20:00:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Lewis-Potter catches the eye in front of Tuchel",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c3qj5x9r1w2yo?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 12 Dec 2026 19:54:58 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Latest news",
+   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5VTmszLTZ2Z0NXaUtTRlVld2thUHQ0OXRaYXV0cGlMNGE1b1EyN3JoajJfeWR6ZEVESG5sLWd1dFpjZXZiUzlqb0ln?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 19:54:02 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Victorious Trans State Lawmakers Take Office",
+   "link": "https://politicalwire.com/2026/12/12/victorious-trans-state-lawmakers-take-office/",
+   "pubDate": "Sat, 12 Dec 2026 19:49:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Republican Sen. Joni Ernst accuses Hegseth of inflicting generational damage on Pentagon - WSJ",
+   "link": "https://www.jpost.com/international/article-917942",
+   "pubDate": "Sat, 12 Dec 2026 19:47:23 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "US hands Lebanon plan to disarm Hezbollah",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/us-hands-lebanon-plan-disarm-hezbollah",
+   "pubDate": "Sat, 12 Dec 2026 19:46:04 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "At least 55 killed in Saudi airstrikes on Yemen detention center, Houthis say",
+   "link": "https://www.jpost.com/middle-east/article-917953",
+   "pubDate": "Sat, 12 Dec 2026 19:44:39 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Serbia explosion survivors describe waking to screams and blasts rocking homes",
+   "link": "https://www.bbc.co.uk/news/articles/crjeqjz25z27o?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 12 Dec 2026 19:36:43 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Rogers and Palmer shine against former club - Man City v Chelsea player ratings",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cme394w56vr9o?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 12 Dec 2026 19:34:49 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Pregnant woman and husband among nine killed in Israeli attacks on Gaza - Al Jazeera",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZm1SVUZvSk1mc2pEeEl6enhXOGMweUhReXhzU3QzZWFFdGJUNTNTb0k5VW55OElpYmZ5RHB0Z2ZpLWtJbi1WbVVFUnlENnVXMExTYkZDQkVEZkpmX3BNajlldnl6Ym1uandFb3RoVjdpZmZEeWh6TzhZYVpjR0pHcGRWb24xRnhMYUlWUXlTR3dWR1NwZVpkOEdLX1lGeG9hU0FEYjV4OVhucTA3eXFPVlk3NNIBuAFBVV95cUxQblJ0VEozc0hQRS10NGtoMjRvem5ieU8xSHhPMWl5YmgyN3JWX2wxQ1lWcEN3SmFNaUN3MGZ0RGM2ZHdDUlBZcXliYWNJalVJRGhlSThrWnhqaWk1UlJzaE1od2lPZ0VYZDNyZUU5ZkhTQU5YbU42SFZ5RTAtMzdNbFNOa1VfQmZXNEdwaFF1OUFUaDFVdm5qN2FOa2JHOUw0VFdwQnB6UnpXT3JKOVI2SWcyVkN3REph?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 19:33:18 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Trump Signs Spending Bill to Prevent Shutdown",
+   "link": "https://politicalwire.com/2026/12/12/trump-signs-spending-bill-to-prevent-shutdown/",
+   "pubDate": "Sat, 12 Dec 2026 19:27:45 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Superb Sale stun Leinster in Champions Cup thriller",
+   "link": "https://www.bbc.co.uk/sport/rugby-union/articles/cr9304v4vqzjo?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 12 Dec 2026 19:25:09 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Trump Pushes Economic Blockade On Iran",
+   "link": "https://politicalwire.com/2026/12/12/trump-pushes-economic-blockade-on-iran/",
+   "pubDate": "Sat, 12 Dec 2026 19:18:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Amb. Danon: Israel calls for a brave UN leader to confront institutional antisemitism - opinion",
+   "link": "https://www.jpost.com/opinion/article-917800",
+   "pubDate": "Sat, 12 Dec 2026 19:12:36 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "2026 Army-Navy Game: Live updates, score, how to watch - NCAA.com",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNaEFORHJwUm1GeHIta1l5SERUdzFwYjE3RjBLaVR0NmVPWEhONkhGZFMxRlFZb1EwNWNLNmxnZVAwdFhjdVpaU0Y1bUIyb2lLUm9sUWd1ZktwWW1DaWlQNDNqeHdiVjJvLTBZcGltU3EwRElVTUNvRzlOcXR2TkpQbm9iRzJpVXJxQnRLTU9LSnNMZ1IydU5DbnJ4UQ?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 19:11:34 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Foreign Minister Yair Lapid must take back control of Israel's global diplomacy - opinion",
+   "link": "https://www.jpost.com/opinion/article-917797",
+   "pubDate": "Sat, 12 Dec 2026 19:10:17 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Vance to tell Fortune 100 CEOs that Trump ‘won the argument’ on immigration",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeUpKQjU0YzZhYjVJNk1jaU41ak5RaGpDRWh2YUFkamZ6RFduV1lydmNlUlcwSGJ3ZGI3YlZNZ3UwLVB3NDBWdDBlMmJLcHVhQW05OXJ3RUxWaVMtNXhWVlZTeDZGWU9ZSHBkem1BdS1tMkp6VUxNYVJseXo3Mlh3VTRtQ1VFZVFhTU1ITDJWWTJGMXRrMUVtYlE0TlVBTDg?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 19:10:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "WATCH: Netanyahu's camp protests at Kaplan as Eisenkot supporters rally for new gov't nearby",
+   "link": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917951",
+   "pubDate": "Sat, 12 Dec 2026 19:08:37 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Liverpool's goalscoring problems prove costly for Iraola",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cx5y102nv08ro?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 12 Dec 2026 19:03:24 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Belgium's prime minister resigns after failed budget negotiations",
+   "link": "https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 12 Dec 2026 19:03:04 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Normalisation with Israel not part of US nuclear deal, Saudi source says",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/normalisation-israel-not-part-us-nuclear-deal-saudi-source-says",
+   "pubDate": "Sat, 12 Dec 2026 19:02:33 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Prosecutors liken killing of UnitedHealthcare CEO Brian Thompson to an act of terrorism",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQLUpFZ3dBVzBjUWQxdlZ5akdOX2lyZHQtSXpfMGVyMEwxemZlczZKa2JzNVl0d3lOMTVGejVPOU84blpRdlBQMkcyUV9RS1FVcHdOYXRoN21ERlpjZjZwdkQ3OWRCamRDUWRPNWFxNmhHOEFaV0g1YWZKaFpSMXgtcHRRYUtLOGR4dzk5SzcxTWg3WVFKaXl3NHJpQVMxd3hxcVdOaTVoMnNKUkdfYVdmWC1zSQ?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 18:59:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Eilat real estate conference to connect Diaspora Jewish leaders with Israeli developers -interview",
+   "link": "https://www.jpost.com/real-estate/article-917869",
+   "pubDate": "Sat, 12 Dec 2026 18:57:59 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Budget Brawl Exposed Deep Divides Among Republicans",
+   "link": "https://politicalwire.com/2026/12/12/budget-brawl-exposed-deep-divides-among-republicans/",
+   "pubDate": "Sat, 12 Dec 2026 18:44:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Palestinian killed by Israeli shelling in Gaza",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/palestinian-killed-israeli-shelling-gaza",
+   "pubDate": "Sat, 12 Dec 2026 18:38:28 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Nationwide rallies to honor Jacky Liang, Chinese chef killed in the New York subway - NPR",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1ZRmdCLU1ZQm83WW02UGN5Y0JDT09QNjR5UDk2ZVBUaU91Rk9tZ1JYLV8zNFUzVVVwNkFuVC1pLS03cFFZWDBoaHhVQ0stQ2VlNk5oWmVuUDV6Ty1GdDVYSmRTRWlTLTd2S1lsOWRvZTJlN1dzejFB?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 18:21:24 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "ICE Claims Authority to Investigate Its Own Shootings - The New York Times",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1FYU5kSUhWN1p3QV9XS0hLdnkyZU5QVWk2amxqVEEtRUh4dXM1dnVsQmJ0X1lEaEtuUENGU1ZIY1RQdEk4Q1ZsUHlhOEV0MFdOYm9mMXltbnVPZGxkejItVmtxbkdOQmNvVUV1QjRyNDlUZ3lmQTM0eE9JcEU?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 18:21:12 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Shapiro jabs at CDC, Kennedy on acknowledgement of measles deaths - The Hill",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYXR2OU9oOVVCbzFQTHdDY1Fma2g4aXoxcWhUMVg1VW9TeS1IZ0xYdlIweVBrUXhMZEpBTVdmY1ZpRWVZVGdXRmpzX0Z2OXAxRG4yQzJNZ2tpNTlPVkNtRVQyZE9pMGVmZzJnQzBTZ184MDRRcXZEdXIzaFpPSi15UFNSMmFnemJGR1hjZFNn0gGTAUFVX3lxTE1nWEU3ams1YWJRY3BwbmlxUFRLdTBKZzg4bzF3SmhmalpJdzl6VjNnMzE3ZnZZX2xCckpJaVp2M1ZzWEQ1ZWN6V09taWhRNTUwNWZabmNMRWhOLTltTGNOSjlWdmhmR01JaUh4eTh0dXZvSllPdl9WcV9TTkVKVWU3Tk8wMGNfOE0zVHVGYTIwT21mUQ?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 18:21:00 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Trump accuses Zelensky of obstructing peace, urges Moscow trip in tense call",
+   "link": "https://www.jpost.com/international/article-917950",
+   "pubDate": "Sat, 12 Dec 2026 18:20:39 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Why It’s so Easy to Get Trump’s Phone Number",
+   "link": "https://politicalwire.com/2026/12/12/why-its-so-easy-to-get-trumps-phone-number/",
+   "pubDate": "Sat, 12 Dec 2026 18:13:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Blasts at Serbian explosives plant kill 11, injure more than 1,700 - Reuters",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZ3lDZ3EybG4zT2g0NEFVWmlqdkQ0YjVfY0swOGxyQ3Y5ZTVaZndwbXdHQy1aQ1VURlNZOFVPdnVJblJsQTBpczlIY2dPVGpwUktwc05UcFB1NXJLRkItWnozbVNpc2FudGRWaUZKYWlza2I4X0ptdV9EZHZfUEswbVpxa2Zkblg1RWUtYWlTTktYdnlRWGotd2VzZks?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 18:08:11 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Details emerge of deadly Milwaukee mosque shooting – and heroic response of security guards - The Guardian",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPbFpDT0tnV2RhNE5pYVZwUW1SSUNQT3Q4VUdUT0tjSXBPVC1kMk5qN0Fab29RV0dNb0IyVmVVcWw1elhoc0lwWEpPSDZacVBIUVNBd011UC1GSFpqZE95ZFFySzBkOWp2ajZDQVVnSnNiYWJadnZpYU1KR2VEQmZMQWQzRHU?oc=5",
+   "pubDate": "Sat, 12 Dec 2026 18:08:00 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Israel's new defence minister looks forward to 'deepening cooperation' with US",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/israels-new-defence-minister-looks-forward-deepening-cooperation-us",
+   "pubDate": "Sat, 12 Dec 2026 17:52:01 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Trump Accuses Zelensky of Obstructing Peace Efforts",
+   "link": "https://politicalwire.com/2026/12/12/trump-accuses-zelensky-of-obstructing-peace-efforts/",
+   "pubDate": "Sat, 12 Dec 2026 17:50:25 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "‘I could be Jacky’: Thousands march for Liang Jie Cai, chef who died after Brooklyn subway beating",
+   "link": "https://www.nbcnews.com/news/us-news/thousands-march-liang-jie-cai-chef-brooklyn-subway-beating-rcna614198",
+   "pubDate": "Sat, 12 Dec 2026 17:37:38 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "‘I could be Jacky’: Thousands march for Liang Jie Cai, chef who died after Brooklyn subway beating",
+   "link": "https://www.nbcnews.com/news/us-news/thousands-march-liang-jie-cai-chef-brooklyn-subway-beating-rcna614198",
+   "pubDate": "Sat, 12 Dec 2026 17:37:38 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Saudi strikes kill 55 in Yemen, Houthi media says",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-strikes-kill-55-yemen-houthi-media-says",
+   "pubDate": "Sat, 12 Dec 2026 17:30:26 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Huge blast levels Serbian explosives factory, killing at least 11 and injuring over 1,700",
+   "link": "https://wsvn.com/news/us-world/huge-blast-levels-serbian-explosives-factory-killing-at-least-11-and-injuring-over-1700/",
+   "pubDate": "Sat, 12 Dec 2026 17:02:54 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "From Great March of Return to present day: Eisenkot and Liberman’s role in Gaza genocide",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/great-march-return-present-day-eisenkot-and-libermans-role-gaza-genocide",
+   "pubDate": "Sat, 12 Dec 2026 16:55:54 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Tearful fans pray at a Japanese zoo after Punch the orphaned monkey dies suddenly",
+   "link": "https://wsvn.com/news/us-world/tearful-fans-pray-at-a-japanese-zoo-after-punch-the-orphaned-monkey-dies-suddenly/",
+   "pubDate": "Sat, 12 Dec 2026 16:51:00 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "From Great March of Return to present day: Eisenkot and Liberman’s role in Gaza genocide",
+   "link": "https://www.middleeasteye.net/news/great-march-return-eisenkots-first-day-pm-palestinian-killings-continue",
+   "pubDate": "Sat, 12 Dec 2026 16:30:32 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Leader says would not accept Marja’iyyah responsibility",
+   "link": "https://en.irna.ir/news/86347961/Leader-says-would-not-accept-Marja-iyyah-responsibility",
+   "pubDate": "Sat, 12 Dec 2026 16:10:44 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Iranian female weightlifter sets three records at Qatar Cup",
+   "link": "https://en.irna.ir/news/86347918/Iranian-female-weightlifter-sets-three-records-at-Qatar-Cup",
+   "pubDate": "Sat, 12 Dec 2026 15:50:32 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Iran’s naval industry capable of competing globally: Navy commander",
+   "link": "https://en.irna.ir/news/86347924/Iran-s-naval-industry-capable-of-competing-globally-Navy-commander",
+   "pubDate": "Sat, 12 Dec 2026 15:42:23 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "FM Araghchi is set to embark on Africa tour",
+   "link": "https://en.irna.ir/news/86347925/FM-Araghchi-is-set-to-embark-on-Africa-tour",
+   "pubDate": "Sat, 12 Dec 2026 15:30:24 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Fire crews extinguish blaze on strip mall roof in Pembroke Pines",
+   "link": "https://wsvn.com/news/local/broward/pembroke-pines-strip-mall-fire/",
+   "pubDate": "Sat, 12 Dec 2026 14:48:47 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "1 critical after crash between vehicle and cyclists in Davie",
+   "link": "https://wsvn.com/news/local/broward/davie-cyclist-crash-critical-condition/",
+   "pubDate": "Sat, 12 Dec 2026 14:26:57 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Congress avoids government shutdown",
+   "link": "https://www.today.com/video/congress-avoids-government-shutdown-275166277894",
+   "pubDate": "Sat, 12 Dec 2026 14:26:45 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Iran urges stronger UNICEF role in protecting children in war",
+   "link": "https://en.irna.ir/news/86347869/Iran-urges-stronger-UNICEF-role-in-protecting-children-in-war",
+   "pubDate": "Sat, 12 Dec 2026 14:07:59 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Zelenskyy renews invitation for Trump to visit Ukraine as holiday ceasefires are set",
+   "link": "https://wsvn.com/news/us-world/zelenxyy-invites-trump-to-ukraine/",
+   "pubDate": "Sat, 12 Dec 2026 13:56:28 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Senior Iraqi cleric lauds Iran's help in overcoming Daesh terrorist group",
+   "link": "https://en.irna.ir/news/86347828/Senior-Iraqi-cleric-lauds-Iran-s-help-in-overcoming-Daesh-terrorist",
+   "pubDate": "Sat, 12 Dec 2026 13:55:41 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Rallies and vigils to be held coast-to-coast to demand justice in fatal NYC subway beating of Jacky Liang",
+   "link": "https://wsvn.com/news/us-world/jacky-liang-subway-death-rallies/",
+   "pubDate": "Sat, 12 Dec 2026 13:47:55 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "South Florida natives, Jeremiah Smith and Darian Mensah, lead Heisman Trophy finalist race",
+   "link": "https://wsvn.com/sports/college/miami-hurricanes/south-florida-natives-jeremiah-smith-and-darian-mensah-lead-heisman-trophy-finalist-race/",
+   "pubDate": "Sat, 12 Dec 2026 13:20:33 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Man, juvenile hospitalized after drive-by shooting at Miramar house party",
+   "link": "https://wsvn.com/news/local/broward/miramar-house-party-shooting/",
+   "pubDate": "Sat, 12 Dec 2026 13:07:31 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "IAEA chief must condemn aggression, not praise its outcomes: Iran",
+   "link": "https://en.irna.ir/news/86347772/IAEA-chief-must-condemn-aggression-not-praise-its-outcomes",
+   "pubDate": "Sat, 12 Dec 2026 12:22:25 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Araghchi mocks Bessant’s hypocritical anti-Iran comment",
+   "link": "https://en.irna.ir/photo/86347740/Araghchi-mocks-Bessant-s-hypocritical-anti-Iran-comment",
+   "pubDate": "Sat, 12 Dec 2026 12:09:25 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Still holiday shopping? The MacBook Air is $300 off right now",
+   "link": "https://www.nbcnews.com/select/shopping/macbook-air-deal-of-the-day-rcna614176",
+   "pubDate": "Sat, 12 Dec 2026 12:00:00 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Federal prosecutors seek life sentence for Luigi Mangione",
+   "link": "https://www.nbcnews.com/news/us-news/federal-prosecutors-life-sentence-luigi-mangione-unitedhealthcare-rcna614190",
+   "pubDate": "Sat, 12 Dec 2026 11:38:17 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Federal prosecutors seek life sentence for Luigi Mangione",
+   "link": "https://www.nbcnews.com/news/us-news/federal-prosecutors-life-sentence-luigi-mangione-unitedhealthcare-rcna614190",
+   "pubDate": "Sat, 12 Dec 2026 11:38:17 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "The NFL’s preseason Super Bowl favorite is playing for its playoff life",
+   "link": "https://www.nbcnews.com/sports/nfl/nfl-super-bowl-favorite-los-angeles-rams-postseason-rcna613825",
+   "pubDate": "Sat, 12 Dec 2026 11:09:00 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "The NFL’s preseason Super Bowl favorite is playing for its playoff life",
+   "link": "https://www.nbcnews.com/sports/nfl/nfl-super-bowl-favorite-los-angeles-rams-postseason-rcna613825",
+   "pubDate": "Sat, 12 Dec 2026 11:09:00 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "“My Miracle” 8th Night – Sometimes the miracle arrives one moment before it’s too late!",
+   "link": "https://www.theyeshivaworld.com/news/promotions/2635373/my-miracle-8th-night-sometimes-the-miracle-arrives-one-moment-before-its-too-late-3.html",
+   "pubDate": "Fri, 11 Dec 2026 23:00:00 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "“My Miracle” 8th Night – Sometimes the miracle arrives one moment before it’s too late!",
+   "link": "https://www.theyeshivaworld.com/news/promotions/2635371/my-miracle-8th-night-sometimes-the-miracle-arrives-one-moment-before-its-too-late-2.html",
+   "pubDate": "Fri, 11 Dec 2026 23:00:00 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "“My Miracle” 8th Night – Sometimes the miracle arrives one moment before it’s too late!",
+   "link": "https://www.theyeshivaworld.com/news/promotions/2635369/my-miracle-8th-night-sometimes-the-miracle-arrives-one-moment-before-its-too-late.html",
+   "pubDate": "Fri, 11 Dec 2026 23:00:00 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "CHANUKAH IN AFRICA: Historic Menorah Parade Brings Light And Joy To Streets Of Lagos, Nigeria",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2635748/chanukah-in-africa-historic-menorah-parade-brings-light-and-joy-to-streets-of-lagos-nigeria.html",
+   "pubDate": "Fri, 11 Dec 2026 18:21:12 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "CARIBBEAN STRIKE: SOUTHCOM Says Two “Narco-Terrorists” Killed In Strike On Suspected Drug-Trafficking Vessel",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2635745/caribbean-strike-southcom-says-two-narco-terrorists-killed-in-strike-on-suspected-drug-trafficking-vessel.html",
+   "pubDate": "Fri, 11 Dec 2026 18:20:30 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "CHANUKAH LIGHTS: Chabad Of Tracy Holds Public Menorah Lighting In California’s Almond Country",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2635742/chanukah-lights-chabad-of-tracy-holds-public-menorah-lighting-in-californias-almond-country.html",
+   "pubDate": "Fri, 11 Dec 2026 18:19:56 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "CHANUKAH MESSAGE: HaGaon HaRav Shaul Alter Shares Message For Final Night’s Menorah Lighting",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2635739/chanukah-message-hagaon-harav-shaul-alter-shares-message-for-final-nights-menorah-lighting.html",
+   "pubDate": "Fri, 11 Dec 2026 18:17:13 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "CHANUKAH ON WHEELS: Latke Truck Brings Chanukah Cheer To Residents Of Avidor 55+ Community",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2635736/chanukah-on-wheels-latke-truck-brings-chanukah-cheer-to-residents-of-avidor-55-community.html",
+   "pubDate": "Fri, 11 Dec 2026 18:16:34 +0000",
+   "source": "YWN"
+  }
+ ]
+}
