@@ -1,0 +1,18 @@
+name: FL511 probe
+
+# fl511-probe.yml Rev 1 - by hand only. Read-only test: can FL511 traffic camera video be fetched
+# from outside the FL511 site (camera token, signed address, playlist, one video piece)? Writes nothing.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/fl511_probe.py
