@@ -9,7 +9,8 @@
     now eases off below 600 ft and is off on the ground, so a landing plane no longer overshoots and snaps back.
     (2) A plane on the ground points the way it is actually moving; when the feed sends no direction it keeps its
     last one instead of snapping to north. (3) A taxiing plane that pauses stays on screen instead of blinking out
-    and back. (4) The bubble says TAKEOFF instead of TAKING OFF.
+    and back. (4) The bubble says TAKEOFF instead of TAKING OFF. (5) Bubbles are laid out in one pass, most important
+    first, and can no longer sit on top of each other: a bubble with no free spot is hidden until there is room.
   - 20 (2026-12-15): checked against real KFLL traffic (landings, take-offs and taxiing planes all read correctly).
     A landed plane's icon is now bigger and brighter so it is easy to see inside its ring. Gulfstream G700 and G800
     are named.
@@ -1211,7 +1212,20 @@
     }
     function rectsHit(ax, ay, aw, ah, r, m) { return ax < r.x + r.w + m && ax + aw + m > r.x && ay < r.y + r.h + m && ay + ah + m > r.y; }
 
-    function positionLabel(entry) {
+    // One pass over all bubbles, most important first. A bubble never sits on top of one placed before it:
+    // if there is no free spot it is hidden until there is.
+    function labelPriority(e) {
+      const n = e.n;
+      const tier = n.ground ? 3 : n.homeMi <= OVERHEAD_RADIUS_MI ? 0 : (n.phase === "arriving" || n.phase === "departing") ? 1 : 2;
+      return tier * 1000 + (typeof n.homeMi === "number" ? n.homeMi : 999);
+    }
+    function layoutLabels() {
+      const placed = [];
+      const list = Array.from(aircraftState.values()).filter(e => e.n && e.labelEl && e.labelWanted).sort((a, b) => labelPriority(a) - labelPriority(b));
+      for (const e of list) { positionLabel(e, placed); if (e.labelRect) placed.push(e.labelRect); }
+    }
+
+    function positionLabel(entry, placed) {
       if (!entry.labelEl || !entry.labelWanted) { entry.labelRect = null; return; }
       const p = planeScreenPoint(entry);
       const sz = map.getSize();
@@ -1226,9 +1240,10 @@
       const bubbles = [], things = [];
       for (const o of aircraftState.values()) {
         if (o === entry || !o.n) continue;
-        if (o.labelWanted && o.labelRect && (rank(o) < rank(entry) || (rank(o) === rank(entry) && String(o.n.hex) < String(entry.n.hex)))) bubbles.push(o.labelRect);
+        if (!placed && o.labelWanted && o.labelRect && (rank(o) < rank(entry) || (rank(o) === rank(entry) && String(o.n.hex) < String(entry.n.hex)))) bubbles.push(o.labelRect);
         if (o.marker) { const q = planeScreenPoint(o); things.push({ x: q.x - 24, y: q.y - 24, w: 48, h: 48 }); }
       }
+      if (placed) for (const r of placed) bubbles.push(r);
       // The sky just ahead of this plane (about 90 px along its heading).
       const hd = toRad(entry.n.headingDeg || 0), fx = Math.sin(hd), fy = -Math.cos(hd);
       const ahead = { x: Math.min(p.x, p.x + fx * 90) - 14, y: Math.min(p.y, p.y + fy * 90) - 14, w: Math.abs(fx * 90) + 28, h: Math.abs(fy * 90) + 28 };
@@ -1241,7 +1256,7 @@
         const inside = c.x >= minX && c.x <= maxX && c.y >= minY && c.y <= maxY;
         const x = clamp(c.x, minX, Math.max(minX, maxX)), y = clamp(c.y, minY, Math.max(minY, maxY));
         let score = inside ? 0 : 3;
-        for (const r of bubbles) if (rectsHit(x, y, w, h, r, 1)) score += 10;
+        for (const r of bubbles) if (rectsHit(x, y, w, h, r, 3)) score += 10;
         for (const r of things)  if (rectsHit(x, y, w, h, r, 0)) score += 5;
         if (moving && rectsHit(x, y, w, h, ahead, 0)) score += 2.5;
         if (moving) { const dot = (x + w / 2 - p.x) * fx + (y + h / 2 - p.y) * fy; if (dot > 0) score += 1; }   // prefer behind
@@ -1314,8 +1329,6 @@
       entry.labelEl.classList.toggle("departing", ph === "departing");
       entry.labelEl.classList.toggle("passing", ph !== "arriving" && ph !== "departing" && ph !== "ground");
       entry.labelEl.classList.toggle("landed", ph === "ground");
-      setLabelVisible(entry, true);
-      positionLabel(entry);
     }
 
     /***********************************************************************
@@ -1857,6 +1870,7 @@
           const wrap = el && el.querySelector(".plane-wrap");
           if (wrap) wrap.classList.toggle("nearest", ENABLE_NEAREST_AIRCRAFT_HALO && !!entry.isNearest && !entry.n.emergency && !entry.n.ground);
         }
+        layoutLabels();
         updateStatus(statusKind(appState.lastStatus), appState.lastStatus);
         updateTicker();
       });
@@ -2039,9 +2053,7 @@
 
     // FIX 3: only reposition labels that are actually visible, not all entries.
     setInterval(() => {
-      for (const e of aircraftState.values()) {
-        if (e.labelWanted) positionLabel(e);
-      }
+      layoutLabels();
     }, 220);
 
     updateStatus("warn", "START");
