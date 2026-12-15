@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 13</title>
+  <title>Live Flights 14</title>
   <!-- Changelog
+  - 14 (2026-12-15): plane labels are now a small two-line tag in plain words: airline and plane name (Cessna Citation jet,
+    not C25B), then LANDING, TAKING OFF or PASSING with the height. No logo, speed, tail number or distance. The top bar
+    uses the same plain names.
   - 13 (2026-12-15): built for a glance from the room. Home spot marked on the map (flights.html?home=LAT,LON moves it).
     Every plane is ARRIVING (green), DEPARTING (blue) or PASSING (yellow), judged against KFLL. The top bar is now a still
     status line: OVERHEAD (within 1 mile of home), LANDING and TAKEOFF at KFLL. Labels: airline name first, nearest to
@@ -148,8 +151,8 @@
     #tickerText {
       display: inline-block;
       white-space: nowrap;
-      font-family: var(--mono);
-      font-size: 12px;
+      font-family: var(--font);
+      font-size: 13px;
       font-weight: 700;
       color: rgba(215,235,255,.86);
       max-width: 100%;
@@ -398,7 +401,21 @@
       transition: height .5s ease;
       border-radius: 3px 0 0 3px;
     }
-    .label { padding-left: 11px; }
+    .label {
+      min-width: 0; max-width: 300px; padding: 4px 9px 5px 9px; border-radius: 7px;
+      border: 0; border-left: 4px solid var(--yellow);
+      background: rgba(4,7,11,.90); box-shadow: 0 4px 12px rgba(0,0,0,.55); backdrop-filter: none;
+      white-space: nowrap; font-family: var(--font);
+    }
+    .label.arriving  { border-left-color: #31d878; }
+    .label.departing { border-left-color: #38bdf8; }
+    .lb1 { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.15; }
+    .lb1 span { font-weight: 600; color: rgba(255,255,255,.82); }
+    .lb2 { margin-top: 2px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.80); line-height: 1.15; }
+    .lb2 .ph { font-weight: 900; color: var(--yellow); }
+    .label.arriving .lb2 .ph  { color: #31d878; }
+    .label.departing .lb2 .ph { color: #38bdf8; }
+    .lb2 .cs { font-family: var(--mono); font-weight: 400; font-size: 11px; color: rgba(255,255,255,.5); }
 
     /* Wake turbulence badge */
     .wake-badge {
@@ -1026,13 +1043,12 @@
       const tapeFill = `<div class="alt-tape"><div class="alt-tape-fill" style="height:${altPct}%"></div></div>`;
 
       const emgHtml = isEmg ? squawkHtml : "";
-      const title = airlineName !== "n/a" ? airlineName : n.callsign;
-      const sub = [airlineName !== "n/a" ? n.callsign : "", model !== "n/a" ? model : "", reg].filter(Boolean);
-      const alt = typeof n.altFt === "number" ? Math.round(n.altFt).toLocaleString("en-US") + " ft" : "n/a";
-      return `${tapeFill}
-        <div class="label-top">${logoMarkup(entry)}<div class="label-call">${esc(title)}</div><div class="label-state ${phaseKey(n)}">${phaseWord(n)}</div></div>
-        <div class="label-sub">${esc(sub.join(" · ") || "no details broadcast")}</div>
-        <div class="label-metrics"><span>${esc(alt)}</span><span>${esc(fmtSpeedShort(n.speedKt))} kt</span><span>${n.homeMi.toFixed(1)} mi away</span></div>
+      const who = operatorName(entry);
+      const plane = plainPlaneName(entry);
+      const alt = typeof n.altFt === "number" ? Math.round(n.altFt / 25) * 25 : null;
+      const altTxt = alt === null ? "" : ` · ${alt.toLocaleString("en-US")} ft`;
+      return `<div class="lb1">${who ? esc(who) + " <span>" + esc(plane) + "</span>" : esc(plane)}</div>
+        <div class="lb2"><span class="ph">${doingWord(n)}</span>${altTxt} <span class="cs">${esc(n.callsign)}</span></div>
         ${emgHtml}`;
     }
 
@@ -1134,6 +1150,8 @@
         measureLabel(entry);
       }
       entry.labelEl.classList.toggle("emergency", !!entry.n.emergency);
+      entry.labelEl.classList.toggle("arriving", phaseKey(entry.n) === "arriving");
+      entry.labelEl.classList.toggle("departing", phaseKey(entry.n) === "departing");
       setLabelVisible(entry, true);
       positionLabel(entry);
     }
@@ -1244,6 +1262,61 @@
     function aircraftModelText(entry) {
       const raw = entry && entry.n && entry.n.raw ? entry.n.raw : {};
       return safeText(raw.desc || raw.t);
+    }
+
+    // Plane type codes in plain words.
+    const PLANE_NAMES = {
+      A318:"Airbus A318", A319:"Airbus A319", A320:"Airbus A320", A321:"Airbus A321", A19N:"Airbus A319neo", A20N:"Airbus A320neo", A21N:"Airbus A321neo",
+      BCS1:"Airbus A220", BCS3:"Airbus A220", A332:"Airbus A330", A333:"Airbus A330", A339:"Airbus A330neo", A359:"Airbus A350", A35K:"Airbus A350", A388:"Airbus A380",
+      B712:"Boeing 717", B733:"Boeing 737", B734:"Boeing 737", B735:"Boeing 737", B736:"Boeing 737", B737:"Boeing 737", B738:"Boeing 737", B739:"Boeing 737",
+      B37M:"Boeing 737 MAX", B38M:"Boeing 737 MAX", B39M:"Boeing 737 MAX", B3XM:"Boeing 737 MAX",
+      B752:"Boeing 757", B753:"Boeing 757", B762:"Boeing 767", B763:"Boeing 767", B764:"Boeing 767", B772:"Boeing 777", B77L:"Boeing 777", B77W:"Boeing 777",
+      B788:"Boeing 787", B789:"Boeing 787", B78X:"Boeing 787", B744:"Boeing 747", B748:"Boeing 747",
+      MD11:"MD-11 cargo jet", MD82:"MD-80 jet", MD83:"MD-80 jet", MD88:"MD-80 jet", DC10:"DC-10 jet",
+      E135:"Embraer regional jet", E145:"Embraer regional jet", E170:"Embraer 170", E75L:"Embraer 175", E75S:"Embraer 175", E190:"Embraer 190", E195:"Embraer 195", E290:"Embraer E2", E295:"Embraer E2",
+      CRJ2:"CRJ regional jet", CRJ7:"CRJ regional jet", CRJ9:"CRJ regional jet", CRJX:"CRJ regional jet",
+      AT43:"ATR turboprop", AT45:"ATR turboprop", AT72:"ATR turboprop", AT75:"ATR turboprop", AT76:"ATR turboprop", DH8D:"Dash 8 turboprop", DH8C:"Dash 8 turboprop", SF34:"Saab 340 turboprop",
+      C25A:"Cessna Citation jet", C25B:"Cessna Citation jet", C25C:"Cessna Citation jet", C25M:"Cessna Citation jet", C510:"Cessna Citation jet", C525:"Cessna Citation jet", C550:"Cessna Citation jet",
+      C560:"Cessna Citation jet", C56X:"Cessna Citation jet", C680:"Cessna Citation jet", C68A:"Cessna Citation jet", C700:"Cessna Citation jet", C750:"Cessna Citation jet",
+      GLF4:"Gulfstream jet", GLF5:"Gulfstream jet", GLF6:"Gulfstream jet", GA5C:"Gulfstream jet", GA6C:"Gulfstream jet", G280:"Gulfstream jet", GALX:"Gulfstream jet", G150:"Gulfstream jet",
+      GLEX:"Bombardier Global jet", GL5T:"Bombardier Global jet", GL7T:"Bombardier Global jet", CL30:"Challenger jet", CL35:"Challenger jet", CL60:"Challenger jet",
+      LJ31:"Learjet", LJ35:"Learjet", LJ40:"Learjet", LJ45:"Learjet", LJ55:"Learjet", LJ60:"Learjet", LJ75:"Learjet",
+      E50P:"Phenom jet", E55P:"Phenom jet", E545:"Embraer Praetor jet", E550:"Embraer Praetor jet", E35L:"Embraer Legacy jet",
+      F2TH:"Falcon jet", F900:"Falcon jet", FA50:"Falcon jet", FA7X:"Falcon jet", FA8X:"Falcon jet", H25B:"Hawker jet", H25C:"Hawker jet", BE40:"Beechjet", PC24:"Pilatus jet", HDJT:"HondaJet", SF50:"Cirrus Vision jet", EA50:"Eclipse jet",
+      PC12:"Pilatus PC-12 prop", C208:"Cessna Caravan prop", BE20:"King Air prop", BE9L:"King Air prop", B350:"King Air prop", BE30:"King Air prop", TBM7:"TBM prop", TBM8:"TBM prop", TBM9:"TBM prop", PAY2:"Piper Cheyenne prop",
+      C150:"Cessna 150 small plane", C152:"Cessna 152 small plane", C172:"Cessna 172 small plane", C182:"Cessna 182 small plane", C206:"Cessna 206 small plane", C210:"Cessna 210 small plane",
+      P28A:"Piper small plane", P28B:"Piper small plane", P28R:"Piper small plane", PA32:"Piper small plane", P32R:"Piper small plane", PA34:"Piper twin prop", PA44:"Piper twin prop", PA46:"Piper Malibu", P46T:"Piper Malibu",
+      SR20:"Cirrus small plane", SR22:"Cirrus small plane", S22T:"Cirrus small plane", BE35:"Beech Bonanza", BE36:"Beech Bonanza", BE58:"Beech Baron twin", DA40:"Diamond small plane", DA42:"Diamond twin prop", C310:"Cessna twin prop", C402:"Cessna twin prop", C414:"Cessna twin prop", C421:"Cessna twin prop",
+      R22:"Helicopter", R44:"Helicopter", R66:"Helicopter", B06:"Helicopter", B407:"Helicopter", B429:"Helicopter", EC30:"Helicopter", EC35:"Helicopter", EC45:"Helicopter", AS50:"Helicopter", A109:"Helicopter", A139:"Helicopter", S76:"Helicopter", H60:"Military helicopter",
+      C17:"C-17 military jet", C130:"C-130 military plane", C30J:"C-130 military plane", K35R:"Military tanker jet"
+    };
+    const OPERATORS = { EJA:"NetJets", LXJ:"Flexjet", JRE:"flyExclusive", XOJ:"XO jets", VJA:"VistaJet", EJM:"Executive Jet", TWY:"Solairus", KOW:"Baker Aviation",
+      FDX:"FedEx", UPS:"UPS", GTI:"Atlas Air", ABX:"ABX Air", ATN:"Air Transport Intl", WGN:"Western Global", IFL:"IFL Group", AMF:"Ameriflight", MTN:"Mountain Air Cargo" };
+    function plainPlaneName(entry) {
+      const raw = entry && entry.n && entry.n.raw ? entry.n.raw : {};
+      const t = safeText(raw.t).toUpperCase();
+      if (PLANE_NAMES[t]) return PLANE_NAMES[t];
+      const kind = entry.lastKind || aircraftClass(raw, entry.aircraftInfo);
+      if (kind === "heli") return "Helicopter";
+      const d = safeText(raw.desc);
+      if (d !== "n/a") return d.length > 24 ? d.slice(0, 24) : d;
+      if (t !== "N/A") return (kind === "prop" ? "Small plane " : "Jet ") + t;
+      return "Aircraft";
+    }
+    // Who is flying it, in words. Empty when unknown.
+    function operatorName(entry) {
+      const cs = entry && entry.n ? safeText(entry.n.callsign) : "";
+      const m = cs.match(/^([A-Z]{3})\d/);
+      if (m && AIRLINES[m[1]]) return AIRLINES[m[1]];
+      if (m && OPERATORS[m[1]]) return OPERATORS[m[1]];
+      const own = safeText(entry.n.raw && entry.n.raw.ownOp);
+      if (own !== "n/a" && own.length <= 22) return own;
+      if (/^N\d/.test(cs)) return "Private";
+      return "";
+    }
+    function doingWord(n) {
+      const k = phaseKey(n);
+      return k === "arriving" ? "LANDING" : k === "departing" ? "TAKING OFF" : k === "ground" ? "ON GROUND" : "PASSING";
     }
 
     function airlineNameText(entry) {
@@ -1384,10 +1457,9 @@
     // Top bar status line (still, not scrolling): who is overhead, who is landing, who is taking off.
     let lastTickerHtml = "";
     function shortPlane(e, withAlt) {
-      const name = airlineNameText(e);
-      const mdl = safeText(e.n.raw && e.n.raw.t);
-      const alt = typeof e.n.altFt === "number" ? Math.round(e.n.altFt).toLocaleString("en-US") + "ft" : "";
-      return esc([name !== "n/a" ? name : e.n.callsign, mdl !== "n/a" ? mdl : "", withAlt ? alt : ""].filter(Boolean).join(" "));
+      const who = operatorName(e);
+      const alt = typeof e.n.altFt === "number" ? (Math.round(e.n.altFt / 25) * 25).toLocaleString("en-US") + " ft" : "";
+      return esc([who, plainPlaneName(e), withAlt ? alt : ""].filter(Boolean).join(" "));
     }
     function updateTicker() {
       if (feedFailStreak >= 2) return; // keep the feed message visible
