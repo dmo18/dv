@@ -2,9 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=714, initial-scale=1">
-<title>v2 Weather</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v3 Weather</title>
 <!-- Changelog
+  - 3 (2026-12-15): (1) The page now fills whatever width its zone has (about 480 to 714 px and wider), so the
+    Yodeck zone can be made narrower to fit other things; hour labels thin out and the day columns squeeze as it
+    narrows. (2) "Updated" time under the now column, orange when the data is more than 45 minutes old. (3) Heat:
+    Feels turns orange at 100, the top bar says how hot it will feel today, as an orange alert at 105. (4) Tropics
+    line in the top bar from June to November (National Hurricane Center outlook: named storms, or the chance of one
+    forming, or all clear).
   - 2 (2026-12-15): new heads up layout for the 714 x 225 Yodeck zone. Top bar: weather alerts (red warning, orange
     watch or advisory) or, when there are none, rotating extras (tides, moon, air quality, tomorrow). Left: now
     (temperature, feels like, wind, humidity, UV, sun times, when rain starts or ends). Right top: next 24 hours as a
@@ -16,15 +22,15 @@
 -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:714px;height:225px;overflow:hidden;background:#03060b;color:#f2f6fb;
+html,body{width:100%;height:225px;overflow:hidden;background:#03060b;color:#f2f6fb;
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-#app{position:relative;width:714px;height:225px;overflow:hidden}
+#app{position:relative;width:100%;height:225px;overflow:hidden}
 .mut{color:#9fb2cc}.cy{color:#68ddff}.yl{color:#ffd05d}.rd{color:#ff8a80}.gr{color:#45e59a}.or{color:#ffb14a}
 b{color:#fff;font-weight:700}
 svg{display:block}
 .ttl{font-size:9.5px;font-weight:800;letter-spacing:1.1px;color:#68ddff;text-transform:uppercase;white-space:nowrap}
 
-#bar{position:absolute;left:0;top:0;width:714px;height:21px;line-height:21px;padding:0 8px;font-size:12.5px;font-weight:700;
+#bar{position:absolute;left:0;top:0;width:100%;height:21px;line-height:21px;padding:0 8px;font-size:12.5px;font-weight:700;
   white-space:nowrap;overflow:hidden;background:#0c1622;border-bottom:1px solid #1c2a3c}
 #bar.warn{background:#b3261e;border-color:#b3261e;color:#fff}
 #bar.watch{background:#c77700;border-color:#c77700;color:#fff}
@@ -40,16 +46,18 @@ svg{display:block}
 #nowLines{font-size:11.5px;line-height:1.42;margin-top:2px;color:#9fb2cc;white-space:nowrap}
 #rainLine{font-size:12px;font-weight:800;margin-top:3px;white-space:nowrap}
 
-#hours{position:absolute;left:164px;top:22px;width:550px;height:109px;border-left:1px solid #1c2a3c;padding:3px 0 0 6px}
-#days{position:absolute;left:164px;top:131px;width:550px;height:94px;border-left:1px solid #1c2a3c;border-top:1px solid #1c2a3c;padding:3px 0 0 4px}
+#hours{position:absolute;left:164px;right:0;top:22px;height:109px;border-left:1px solid #1c2a3c;padding:3px 0 0 6px}
+#days{position:absolute;left:164px;right:0;top:131px;height:94px;border-left:1px solid #1c2a3c;border-top:1px solid #1c2a3c;padding:3px 0 0 4px}
 #dayRow{display:flex}
-.day{width:54.4px;text-align:center}
+.day{flex:1 1 0;min-width:0;text-align:center}
+#hours .ttl{overflow:hidden}
+body.narrow .day .dn{font-size:10px}body.narrow .day .hi{font-size:12.5px}body.narrow .day .lo,body.narrow .day .pp{font-size:10px}
+#upd{font-size:9.5px;color:#6f8198;margin-top:2px;white-space:nowrap}#upd.old{color:#ffb14a}
 .day .dn{font-size:11px;font-weight:800;line-height:1.15}
 .day .ic{display:flex;justify-content:center;margin:0}
 .day .hi{font-size:14px;font-weight:800;line-height:1.05}
 .day .lo{font-size:11.5px;color:#9fb2cc;line-height:1.15}
 .day .pp{font-size:11px;font-weight:800;color:#68ddff;line-height:1.2}
-#stale{position:absolute;right:4px;bottom:2px;font-size:9px;color:#ffb14a;display:none}
 </style>
 </head>
 <body>
@@ -61,10 +69,10 @@ svg{display:block}
     <div id="nowText">&nbsp;</div>
     <div id="nowLines"></div>
     <div id="rainLine"></div>
+    <div id="upd"></div>
   </div>
   <div id="hours"><div class="ttl">Next 24 hours <span class="mut">temperature and rain chance</span></div><div id="chart"></div></div>
   <div id="days"><div id="dayRow"></div></div>
-  <div id="stale"></div>
 </div>
 <script>
 "use strict";
@@ -145,7 +153,7 @@ function drawNow() {
   var uv = d.uv_index_max && d.uv_index_max[0] != null ? Math.round(d.uv_index_max[0]) : null;
   var gust = Math.round(c.wind_gusts_10m), wind = Math.round(c.wind_speed_10m);
   var lines = [];
-  lines.push("Feels <b>" + Math.round(c.apparent_temperature) + "°</b> · Hum <b>" + Math.round(c.relative_humidity_2m) + "%</b>");
+  lines.push("Feels <b" + (c.apparent_temperature >= 100 ? ' class="or"' : "") + ">" + Math.round(c.apparent_temperature) + "°</b> · Hum <b>" + Math.round(c.relative_humidity_2m) + "%</b>");
   lines.push("Wind <b>" + (wind < 1 ? "calm" : compass(c.wind_direction_10m) + " " + wind) + "</b>" + (gust >= wind + 6 ? " gust " + gust : ""));
   lines.push("High <b>" + Math.round(d.temperature_2m_max[0]) + "°</b> Low <b>" + Math.round(d.temperature_2m_min[0]) + "°</b>");
   if (uv !== null) lines.push("UV <b class=\"" + (uv >= 6 ? "yl" : "") + "\">" + uv + " " + uvWord(uv) + "</b>");
@@ -168,7 +176,8 @@ function drawNow() {
 
 function drawChart() {
   var om = S.om; if (!om) return;
-  var h = om.hourly, n = Math.min(24, h.time.length), W = 540, H = 92, cw = W / n;
+  var h = om.hourly, n = Math.min(24, h.time.length), W = Math.max(250, $("hours").clientWidth - 10), H = 92, cw = W / n;
+  var step = cw * 3 >= 50 ? 3 : cw * 4 >= 50 ? 4 : 6;                // fewer labels when the zone is narrow
   var t = h.temperature_2m.slice(0, n), mn = Math.min.apply(null, t), mx = Math.max.apply(null, t), span = Math.max(4, mx - mn);
   var top = 31, band = 20, base = H - 14, barMax = 30;       // temperature line lives in the top band, rain bars at the bottom
   var bars = "", lab = "", pts = [];
@@ -178,16 +187,16 @@ function drawChart() {
     bars += '<rect x="' + (x + 1.5).toFixed(1) + '" y="' + (base - bh).toFixed(1) + '" width="' + (cw - 3).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2" fill="' + (p >= 50 ? "#3aa5ee" : "#2b6ea3") + '"/>';
     var y = top + band * (1 - (t[i] - mn) / span);
     pts.push(cx.toFixed(1) + " " + y.toFixed(1));
-    if (i % 3 === 0) {
+    if (i % step === 0) {
       var w = wmo(h.weather_code[i], h.is_day[i] === 1);
-      lab += '<text x="' + cx.toFixed(1) + '" y="' + (H - 2) + '" font-size="10.5" fill="#9fb2cc" text-anchor="middle" font-weight="700">' + (i === 0 ? "Now" : hourLabel(h.time[i])) + "</text>";
+      lab += '<text x="' + (i === 0 ? 1 : cx).toFixed(1) + '" y="' + (H - 2) + '" font-size="10.5" fill="#9fb2cc" text-anchor="' + (i === 0 ? "start" : "middle") + '" font-weight="700">' + (i === 0 ? "Now" : hourLabel(h.time[i])) + "</text>";
       var sh = i === 0 ? 10 : 0;
       lab += '<text x="' + (cx + 9 + sh).toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="800">' + Math.round(t[i]) + "°</text>";
       lab += '<g transform="translate(' + (cx - 19 + sh).toFixed(1) + " " + (y - 21).toFixed(1) + ')">' + icon(w[0], 16).replace("<svg", '<svg x="0" y="0"') + "</g>";
       lab += '<circle cx="' + cx.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.6" fill="#ffd05d"/>';
     }
-    if (p >= 30 && i % 3 === 0) {
-      lab += '<text x="' + cx.toFixed(1) + '" y="' + (base - bh - 3).toFixed(1) + '" font-size="10" fill="#68ddff" text-anchor="middle" font-weight="800">' + Math.round(p) + "%</text>";
+    if (p >= 30 && i % step === 0) {
+      lab += '<text x="' + (i === 0 ? 1 : cx).toFixed(1) + '" y="' + (base - bh - 3).toFixed(1) + '" font-size="10" fill="#68ddff" text-anchor="' + (i === 0 ? "start" : "middle") + '" font-weight="800">' + Math.round(p) + "%</text>";
     }
   }
   $("chart").innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '">' + bars +
@@ -196,11 +205,12 @@ function drawChart() {
 
 function drawDays() {
   var om = S.om; if (!om) return;
-  var d = om.daily, out = "", names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  document.body.className = $("days").clientWidth < 470 ? "narrow" : "";
+  var d = om.daily, out = "", icSize = $("days").clientWidth < 400 ? 17 : 21, names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   for (var i = 0; i < Math.min(10, d.time.length); i++) {
     var dt = new Date(d.time[i] + "T12:00:00Z"), w = wmo(d.weather_code[i], true), p = d.precipitation_probability_max[i];
     if (isWet(d.weather_code[i]) && p != null && p < 30) w = ["pc", "Partly Cloudy"];   // a slight chance is not a rain day
-    out += '<div class="day"><div class="dn' + (i === 0 ? " yl" : "") + '">' + (i === 0 ? "Today" : names[dt.getUTCDay()]) + '</div><div class="ic">' + icon(w[0], 21) +
+    out += '<div class="day"><div class="dn' + (i === 0 ? " yl" : "") + '">' + (i === 0 ? "Today" : names[dt.getUTCDay()]) + '</div><div class="ic">' + icon(w[0], icSize) +
       '</div><div class="hi">' + Math.round(d.temperature_2m_max[i]) + '°</div><div class="lo">' + Math.round(d.temperature_2m_min[i]) + '°</div><div class="pp"' +
       (p >= 30 ? "" : ' style="color:#5d7088;font-weight:600"') + ">" + (p == null ? "&nbsp;" : Math.round(p) + "%") + "</div></div>";
   }
@@ -209,8 +219,11 @@ function drawDays() {
 
 function drawAll() {
   try { drawNow(); drawChart(); drawDays(); } catch (e) { /* keep what is on screen */ }
-  var age = S.omAt ? Date.now() - S.omAt : 0, st = $("stale");
-  if (S.omAt && age > 45 * 60000) { st.style.display = "block"; st.textContent = "updated " + Math.round(age / 60000) + " min ago"; } else st.style.display = "none";
+  var up = $("upd");
+  if (S.omAt) {
+    var t = ""; try { t = new Date(S.omAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: CONFIG.timezone }); } catch (e) {}
+    up.textContent = "Updated " + t; up.className = Date.now() - S.omAt > 45 * 60000 ? "old" : "";
+  }
 }
 
 /* ---------- top bar: alerts, or rotating extras ---------- */
@@ -233,17 +246,35 @@ function extras() {
     if (d.time.length > 1) { var w = wmo(d.weather_code[1], true); out.push('<span class="mut">Tomorrow</span> <b>' + w[1] + "</b> · high <b>" + Math.round(d.temperature_2m_max[1]) + "°</b> low <b>" + Math.round(d.temperature_2m_min[1]) + "°</b> · rain " + Math.round(d.precipitation_probability_max[1] || 0) + "%"); }
     out.push('<span class="mut">Sunrise</span> <b>' + clockLabel(d.sunrise[0]) + '</b> · <span class="mut">Sunset</span> <b>' + clockLabel(d.sunset[0]) + "</b>");
   }
+  if (S.tropics) out.push(S.tropics);
   out.push(moonText());
   if (S.aqi !== null) { var a = S.aqi; out.push('<span class="mut">Air quality</span> <b class="' + (a <= 50 ? "gr" : a <= 100 ? "yl" : "rd") + '">' + (a <= 50 ? "Good" : a <= 100 ? "Moderate" : a <= 150 ? "Unhealthy for some" : "Unhealthy") + " " + a + "</b>"); }
   if (!out.length) out.push('<span class="mut">Loading weather</span>');
-  return out.map(function (h) { return { cls: "", html: h }; });
+  var list = out.map(function (h) { return { cls: "", html: h }; });
+  var heat = heatItem(); if (heat && !heat.cls) list.unshift(heat);
+  return list;
+}
+// Hottest "feels like" still to come today (from the hourly forecast).
+function heatPeak() {
+  var om = S.om; if (!om || !om.hourly.apparent_temperature) return null;
+  var h = om.hourly, today = h.time[0].slice(0, 10), best = null;
+  for (var i = 0; i < h.time.length; i++) if (h.time[i].slice(0, 10) === today && (best === null || h.apparent_temperature[i] > best.f)) best = { f: h.apparent_temperature[i], t: h.time[i] };
+  if (om.current.apparent_temperature > (best ? best.f : -99)) best = { f: om.current.apparent_temperature, t: null };
+  return best && best.f >= 100 ? best : null;
+}
+function heatItem() {
+  var hp = heatPeak(); if (!hp) return null;
+  var f = Math.round(hp.f), when = hp.t ? " around " + hourLabel(hp.t).replace("a", " AM").replace("p", " PM") : " right now";
+  return f >= 105 ? { cls: "watch", html: "⚠ DANGEROUS HEAT: feels like " + f + "°" + when }
+                  : { cls: "", html: '<span class="or">HEAT</span> feels like <b class="or">' + f + "°</b>" + when };
 }
 function alertItems() {
-  return S.alerts.map(function (a) {
+  var heat = heatItem();
+  return (heat && heat.cls ? [heat] : []).concat(S.alerts.map(function (a) {
     var until = "";
     try { if (a.ends) until = " until " + new Date(a.ends).toLocaleString("en-US", { timeZone: CONFIG.timezone, weekday: "short", hour: "numeric", minute: "2-digit" }); } catch (e) {}
     return { cls: /warning/i.test(a.event) || a.severity === "Extreme" || a.severity === "Severe" ? "warn" : "watch", html: "⚠ " + esc(a.event.toUpperCase()) + esc(until) };
-  });
+  }));
 }
 var barIdx = 0;
 function rotateBar() {
@@ -260,7 +291,7 @@ function rotateBar() {
 function loadForecast() {
   var u = "https://api.open-meteo.com/v1/forecast?latitude=" + CONFIG.latitude + "&longitude=" + CONFIG.longitude +
     "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,is_day" +
-    "&hourly=temperature_2m,precipitation_probability,weather_code,is_day" +
+    "&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,is_day" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max" +
     "&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=" + encodeURIComponent(CONFIG.timezone) + "&forecast_days=10&forecast_hours=25";
   return getJson(u).then(function (j) {
@@ -295,6 +326,28 @@ function loadExtras() {
     .then(function (j) { var a = j.current && j.current.us_aqi; S.aqi = (a === null || a === undefined) ? null : Math.round(a); }).catch(function () {}));
   return Promise.all(jobs);
 }
+// Tropics, June to November: the National Hurricane Center's Atlantic outlook, read through weather.gov.
+function parseTropics(text) {
+  var t = String(text || "").replace(/\s+/g, " ");
+  var names = [], re = /\b(Major Hurricane|Hurricane|Tropical Storm|Tropical Depression|Subtropical Storm|Potential Tropical Cyclone)\s+([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\b/g, m;
+  var act = t.split(/Active Systems:/i)[1] || "";
+  act = act.split(/\b1\. |Tropical cyclone formation|\$\$/)[0];
+  while ((m = re.exec(act))) { var nm = m[1].replace("Major ", "") + " " + m[2]; if (names.indexOf(nm) < 0 && !/^(Center|Season|Outlook|Weather)$/.test(m[2])) names.push(nm); }
+  if (names.length) return '<span class="mut">Tropics</span> <b class="or">' + esc(names.slice(0, 3).join(", ")) + "</b> active in the Atlantic";
+  var best = 0, pr = /through 7 days\.{2,}[a-z ]*\.{2,}\s*(?:near )?(\d+) percent/gi;
+  while ((m = pr.exec(t))) best = Math.max(best, Number(m[1]));
+  if (best > 0) return '<span class="mut">Tropics</span> <b class="' + (best >= 40 ? "or" : "yl") + '">area to watch</b> · ' + best + "% chance of a storm in 7 days";
+  if (/not expected/i.test(t)) return '<span class="mut">Tropics</span> <b class="gr">all clear</b> · no storms expected for 7 days';
+  return "";
+}
+function loadTropics() {
+  var month = Number(new Date().toLocaleDateString("en-US", { month: "numeric", timeZone: CONFIG.timezone }));
+  if (month < 6 || month > 11) { S.tropics = ""; return Promise.resolve(); }
+  return getJson("https://api.weather.gov/products/types/TWOAT").then(function (j) {
+    var g = j["@graph"] || []; if (!g.length) return;
+    return getJson("https://api.weather.gov/products/" + g[0].id).then(function (pr) { S.tropics = parseTropics(pr.productText); });
+  }).catch(function () {});
+}
 function tickClock() {
   try { $("clock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: CONFIG.timezone }); } catch (e) {}
 }
@@ -303,10 +356,11 @@ S.aqi = null;
 // Show the last good forecast at once (if it is under 3 hours old) while the fresh one loads.
 try { var keep = JSON.parse(localStorage.getItem("weather.last") || "null"); if (keep && keep.om && Date.now() - keep.at < 3 * 3600000) { S.om = keep.om; S.omAt = keep.at; drawAll(); } } catch (e) {}
 tickClock(); setInterval(tickClock, 15000);
-loadForecast(); loadObs(); loadAlerts().then(rotateBar); loadExtras();
+loadForecast(); loadObs(); loadAlerts().then(rotateBar); loadExtras(); loadTropics();
+window.addEventListener("resize", drawAll);
 setInterval(function () { loadForecast(); loadObs(); }, CONFIG.forecastMs);
 setInterval(loadAlerts, CONFIG.alertsMs);
-setInterval(loadExtras, CONFIG.extrasMs);
+setInterval(function () { loadExtras(); loadTropics(); }, CONFIG.extrasMs);
 setInterval(rotateBar, 9000);
 setInterval(drawAll, 60000);
 
