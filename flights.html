@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 22</title>
+  <title>Live Flights 23</title>
   <!-- Changelog
+  - 23 (2026-12-15): lighter on small players (Raspberry Pi). No blur behind bubbles and chips, one soft shadow per
+    plane instead of two, no endlessly pulsing glows, map tiles no longer each get their own graphics layer, and the
+    bubble layout reads every plane position once per pass (2.5 times a second) instead of many times, 4.5 times a
+    second. Looks the same, does much less work.
   - 22 (2026-12-15): fix for sign players that run in private browsing (Yodeck): when the browser refuses to save
     the key, the key from the page address is now kept in memory and used, instead of the page silently dropping to
     the free feed and showing "free daily limit reached".
@@ -413,6 +417,17 @@
     }
 
     .label-metrics span { white-space: nowrap; }
+  
+    /* Light mode for small players (Raspberry Pi): same look, far less work per frame. */
+    .leaflet-tile { will-change: auto; }
+    .chip { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .chip.polished { animation: none; }
+    .label { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(4,8,14,.46); }
+    .plane-wrap { filter: drop-shadow(0 0 5px var(--planeGlow, rgba(255,210,31,.6))); transition: opacity .25s ease; }
+    .plane-wrap.ground, .plane-wrap.retained-ground { filter: drop-shadow(0 2px 3px rgba(0,0,0,.9)); }
+    .plane-wrap.nearest { animation: none; }
+    .tb-ring { box-shadow: 0 0 6px rgba(0,0,0,.45); }
+    .tb-dot { box-shadow: none; }
   </style>
 
   <style id="features-css">
@@ -442,7 +457,7 @@
       box-shadow: 0 2px 10px rgba(0,0,0,.30);
       -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px);
       white-space: nowrap; font-family: var(--font);
-      transition: opacity .28s ease, transform .22s linear;
+      transition: opacity .28s ease, transform .4s linear;
     }
     .tb-ring { position: absolute; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.9); box-shadow: 0 0 10px rgba(0,0,0,.45), 0 0 8px currentColor; pointer-events: none; color: rgba(255,255,255,.7); }
     .label.arriving  .tb-ring { border-color: #31d878; color: #31d878; }
@@ -1203,7 +1218,9 @@
       return { x: p.x - w - d * 0.7, y: p.y + d * 0.7 };
     }
     // Where the plane really is on screen right now (the marker glides, so its target position is ahead of it).
+    let ptCache = null;   // plane positions read once per layout pass
     function planeScreenPoint(e) {
+      if (ptCache) { const c = ptCache.get(e); if (c) return c; }
       try {
         const el = e.marker && e.marker.getElement();
         if (el) {
@@ -1224,6 +1241,20 @@
     }
     function layoutLabels() {
       const placed = [];
+      // Read every plane position first, then move bubbles: mixing the two makes the browser redo its layout each time.
+      ptCache = null;
+      const pts = new Map();
+      const mrect = map.getContainer().getBoundingClientRect();
+      for (const e of aircraftState.values()) {
+        const el = e.marker && e.marker.getElement();
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width > 0) pts.set(e, { x: r.left + r.width / 2 - mrect.left, y: r.top + r.height / 2 - mrect.top });
+      }
+      ptCache = pts;
+      try { layoutLabelsInner(placed); } finally { ptCache = null; }
+    }
+    function layoutLabelsInner(placed) {
       // A bubble that is no longer wanted (its plane is fading out) goes now, not at the next feed update.
       for (const e of aircraftState.values()) if (e.labelEl && !e.labelWanted && e.labelEl.classList.contains("visible")) { e.labelRect = null; setLabelVisible(e, false); }
       const list = Array.from(aircraftState.values()).filter(e => e.n && e.labelEl && e.labelWanted).sort((a, b) => labelPriority(a) - labelPriority(b));
@@ -2059,7 +2090,7 @@
     // FIX 3: only reposition labels that are actually visible, not all entries.
     setInterval(() => {
       layoutLabels();
-    }, 220);
+    }, 400);
 
     updateStatus("warn", "START");
 
