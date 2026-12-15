@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 12</title>
+  <title>Live Flights 13</title>
   <!-- Changelog
+  - 13 (2026-12-15): built for a glance from the room. Home spot marked on the map (flights.html?home=LAT,LON moves it).
+    Every plane is ARRIVING (green), DEPARTING (blue) or PASSING (yellow), judged against KFLL. The top bar is now a still
+    status line: OVERHEAD (within 1 mile of home), LANDING and TAKEOFF at KFLL. Labels: airline name first, nearest to
+    home first, at most 3, only planes on screen. Parked planes are hidden, taxiing ones are small, AC counts planes in the air.
   - 12 (2026-12-15): labels no longer hide under the top bar and move below or beside the plane when they would
     cover another label. When there is no free spot, the farther plane's label is hidden until there is room.
   - 11 (2026-12-15): made for the 800 x 235 Yodeck zone. With a key: one update every 7.5 s by day and one a minute from
@@ -145,12 +149,19 @@
       display: inline-block;
       white-space: nowrap;
       font-family: var(--mono);
-      font-size: 10px;
-      color: rgba(200,230,255,.72);
-      animation: tickScroll 55s linear infinite;
-      padding-left: 100%;
-      will-change: transform;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(215,235,255,.86);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+    #tickerText .tover { color: #fff; background: #d9480f; border-radius: 3px; padding: 0 4px; font-weight: 900; }
+    #tickerText .tdim  { color: rgba(200,230,255,.55); font-weight: 400; }
+    .label-state.arriving  { color: #06140c; background: #31d878; border-color: #31d878; }
+    .label-state.departing { color: #04141d; background: #38bdf8; border-color: #38bdf8; }
+    .label-state.passing   { color: #1a1500; background: #ffd21f; border-color: #ffd21f; }
+    .label-call2 { font-family: var(--mono); font-weight: 400; color: rgba(255,255,255,.6); }
     #tickerText .thi  { color: var(--yellow); font-weight: 700; }
     #tickerText .tarr { color: #4ade80; font-weight: 700; }
     #tickerText .tdep { color: #38bdf8; font-weight: 700; }
@@ -519,13 +530,27 @@
     const KEYED_UPDATE_MS = 7500;
     const KEYED_NIGHT_UPDATE_MS = 60000;   // 12 AM to 6 AM Eastern
     const CLOCK_TZ = "America/New_York";
+
+    // HOME: where the screen is. "Overhead" and label order are measured from here.
+    // Default is the same point weather.html uses. Override with flights.html?home=LAT,LON
+    const HOME = (function () {
+      let lat = 26.062438, lon = -80.194453;
+      try {
+        const m = (new URLSearchParams(location.search).get("home") || "").match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+        if (m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180) { lat = +m[1]; lon = +m[2]; }
+      } catch (_) {}
+      return { lat, lon };
+    })();
+    const OVERHEAD_RADIUS_MI = 1.0;
+    const KFLL_TRAFFIC_RADIUS_MI = 7;     // planes this close to the airport are judged as arriving or departing
+    const GROUND_SHOW_MIN_KT = 8;         // parked and slow planes are hidden
     const FREE_UPDATE_MS  = 11000;   // free feed allows 1 request per 10 s
     const FETCH_TIMEOUT_MS = 6000;
     const STALE_AIRCRAFT_MS = 32000;
 
-    const MAX_LABELED_AIRCRAFT = 8;
+    const MAX_LABELED_AIRCRAFT = 3;
     const LABEL_MAX_DISTANCE_MI = 2.8;
-    const LABEL_ONLY_BELOW_FT = 2000;
+    const LABEL_ONLY_BELOW_FT = 5000;
 
     const TRAIL_POINTS = 30;  // ~5x longer trail
     const CLIMB_FPM_THRESHOLD = 500;
@@ -688,13 +713,16 @@
       const headingDeg = aircraftTrackDeg(ac);
       const ground   = isGroundAircraft(ac, altFt, speedKt);
       const distMi   = haversineMeters(FETCH_LAT, FETCH_LON, pos.lat, pos.lon) / MI_TO_METERS;
+      const homeMi   = haversineMeters(HOME.lat, HOME.lon, pos.lat, pos.lon) / MI_TO_METERS;
+      const aptMi    = haversineMeters(AIRPORT_LAT, AIRPORT_LON, pos.lat, pos.lon) / MI_TO_METERS;
 
       return {
         raw: ac, hex,
         lat: pos.lat, lon: pos.lon, latLng: L.latLng(pos.lat, pos.lon),
         callsign: aircraftCallsign(ac),
         altFt, speedKt, vrateFpm, headingDeg,
-        ground, distMi,
+        ground, distMi, homeMi, aptMi,
+        phase: kfllPhase(pos.lat, pos.lon, altFt, vrateFpm, headingDeg, ground, aptMi),
         emergency: isEmergencySquawk(ac),
         retainedGround: false,
         motion: ground ? "ground" : climbStateFromFpm(vrateFpm)
@@ -704,7 +732,7 @@
     function passesDisplayFilter(n) {
       if (!n) return false;
       if (n.distMi > SEARCH_RADIUS_NM * 1.15078) return false;
-      if (n.ground) return SHOW_GROUND_AIRCRAFT;
+      if (n.ground) return SHOW_GROUND_AIRCRAFT && typeof n.speedKt === "number" && n.speedKt >= GROUND_SHOW_MIN_KT;
       if (!ENABLE_ALTITUDE_FILTER) return true;
       if (typeof n.altFt !== "number") return false;
       return n.altFt >= MIN_AIRCRAFT_ALT_FT && n.altFt <= MAX_AIRCRAFT_ALT_FT;
@@ -738,7 +766,37 @@
       return "level";
     }
 
+    function bearingDeg(lat1, lon1, lat2, lon2) {
+      const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
+      const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
+      return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    }
+    function angleDiff(a, b) { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
+
+    // Is this plane arriving at KFLL, departing from it, or just passing?
+    function kfllPhase(lat, lon, altFt, vrateFpm, headingDeg, ground, aptMi) {
+      if (ground) return "ground";
+      if (typeof altFt !== "number" || altFt > 5000 || aptMi > KFLL_TRAFFIC_RADIUS_MI) return "passing";
+      const v = typeof vrateFpm === "number" ? vrateFpm : null;
+      if (v !== null && v >= 400) return "departing";
+      if (v !== null && v <= -400 && altFt < 4000) return "arriving";
+      const toward = angleDiff(headingDeg, bearingDeg(lat, lon, AIRPORT_LAT, AIRPORT_LON)) < 75;
+      // Gentle climb or descent: only planes lined up with the east-west runways count.
+      const lined = angleDiff(headingDeg, 92) < 35 || angleDiff(headingDeg, 272) < 35;
+      if (lined && toward && altFt < 2500 && (v === null || v < 150)) return "arriving";
+      if (lined && !toward && altFt < 2500 && (v === null || v > -150)) return "departing";
+      return "passing";
+    }
+    function phaseKey(n) { return n.ground ? "ground" : (n.phase || "passing"); }
+    function phaseWord(n) {
+      const k = phaseKey(n);
+      return k === "arriving" ? "ARRIVING" : k === "departing" ? "DEPARTING" : k === "ground" ? "GROUND" : "PASSING";
+    }
+
     function motionColor(motion) {
+      if (motion === "arriving")  return "#31d878";
+      if (motion === "departing") return "#38bdf8";
+      if (motion === "passing")   return "#ffd21f";
       if (motion === "takeoff") return "#31d878";
       if (motion === "landing") return "#ff596d";
       if (motion === "ground")  return "#9fb6c7";
@@ -746,6 +804,8 @@
     }
 
     function motionGlow(motion) {
+      if (motion === "arriving")  return "rgba(49,216,120,.72)";
+      if (motion === "departing") return "rgba(56,189,248,.72)";
       if (motion === "takeoff") return "rgba(49,216,120,.72)";
       if (motion === "landing") return "rgba(255,89,109,.72)";
       if (motion === "ground")  return "rgba(159,182,199,.45)";
@@ -760,7 +820,7 @@
     }
 
     function altitudeScale(altFt, ground) {
-      if (ground) return .82;
+      if (ground) return .6;
       if (!ENABLE_ALTITUDE_SCALE || typeof altFt !== "number") return 1;
       if (altFt < 500)  return 1.22;
       if (altFt < 1000) return 1.16;
@@ -853,7 +913,14 @@
       fillOpacity: .01, fillColor: "rgba(255,255,255,.18)"
     }).addTo(map);
 
-    // Aviation weather layer initialized above
+    // Home: a 1 mile "overhead" ring and a dot where the screen is.
+    L.circle([HOME.lat, HOME.lon], {
+      radius: OVERHEAD_RADIUS_MI * MI_TO_METERS, weight: 1, opacity: .45, dashArray: "3 5",
+      color: "#ffffff", fill: false, interactive: false
+    }).addTo(map);
+    L.circleMarker([HOME.lat, HOME.lon], {
+      radius: 4, weight: 2, color: "#ffffff", fillColor: "#ffd21f", fillOpacity: 1, interactive: false
+    }).addTo(map);
 
     /***********************************************************************
      * FEATURE HELPERS
@@ -958,11 +1025,15 @@
         : 0;
       const tapeFill = `<div class="alt-tape"><div class="alt-tape-fill" style="height:${altPct}%"></div></div>`;
 
+      const emgHtml = isEmg ? squawkHtml : "";
+      const title = airlineName !== "n/a" ? airlineName : n.callsign;
+      const sub = [airlineName !== "n/a" ? n.callsign : "", model !== "n/a" ? model : "", reg].filter(Boolean);
+      const alt = typeof n.altFt === "number" ? Math.round(n.altFt).toLocaleString("en-US") + " ft" : "n/a";
       return `${tapeFill}
-        <div class="label-top">${logoMarkup(entry)}<div class="label-call">${esc(n.callsign)}</div><div class="label-state">${motionText(n.motion)}</div>${wakeBadge}</div>
-        <div class="label-sub">${esc(detailParts.join(" · ") || "no details broadcast")}</div>
-        <div class="label-metrics"><span>ALT ${esc(fmtAltShort(n.altFt))} ft</span><span>SPD ${esc(fmtSpeedShort(n.speedKt))}</span><span>${n.distMi.toFixed(1)} mi</span></div>
-        ${squawkHtml}`;
+        <div class="label-top">${logoMarkup(entry)}<div class="label-call">${esc(title)}</div><div class="label-state ${phaseKey(n)}">${phaseWord(n)}</div></div>
+        <div class="label-sub">${esc(sub.join(" · ") || "no details broadcast")}</div>
+        <div class="label-metrics"><span>${esc(alt)}</span><span>${esc(fmtSpeedShort(n.speedKt))} kt</span><span>${n.homeMi.toFixed(1)} mi away</span></div>
+        ${emgHtml}`;
     }
 
     function measureLabel(entry) {
@@ -1021,7 +1092,7 @@
       const minY = TOP_BAR_PX + 4, maxY = sz.y - h - pad;
       const others = [];
       // Only labels of nearer aircraft count as obstacles, so the nearest plane always gets first choice.
-      const rank = e => (e.n && typeof e.n.distMi === "number" ? e.n.distMi : 1e9);
+      const rank = e => (e.n && typeof e.n.homeMi === "number" ? e.n.homeMi + (e.n.homeMi <= OVERHEAD_RADIUS_MI ? 0 : (e.n.phase === "arriving" || e.n.phase === "departing") ? 100 : 200) : 1e9);
       for (const o of aircraftState.values()) {
         if (o === entry || !o.labelWanted || !o.labelRect || !o.n) continue;
         if (rank(o) < rank(entry) || (rank(o) === rank(entry) && String(o.n.hex) < String(entry.n.hex))) others.push(o.labelRect);
@@ -1195,8 +1266,12 @@
      * AIRCRAFT UPSERT
      **********************************************************************/
     function upsertAircraft(n, nowMs) {
-      const color = motionColor(n.motion);
-      const glow  = motionGlow(n.motion);
+      // An arriving or departing plane keeps that word through a brief level stretch.
+      const prev = aircraftState.get(n.hex);
+      if (prev && prev.n && n.phase === "passing" && !n.ground && n.aptMi <= KFLL_TRAFFIC_RADIUS_MI &&
+          (prev.n.phase === "arriving" || prev.n.phase === "departing")) n.phase = prev.n.phase;
+      const color = motionColor(phaseKey(n));
+      const glow  = motionGlow(phaseKey(n));
       const kind  = aircraftClass(n.raw, null);
       const scale = altitudeScale(n.altFt, n.ground);
       const opacity = altitudeOpacity(n.altFt, n.ground);
@@ -1282,15 +1357,17 @@
       const eligible = entries.filter(e => {
         const n = e.n;
         if (!n || n.ground) return false;
-        if (n.distMi > LABEL_MAX_DISTANCE_MI) return false;
         if (typeof n.altFt === "number" && n.altFt > LABEL_ONLY_BELOW_FT) return false;
+        try { if (!map.getBounds().contains(n.latLng)) return false; } catch (_) {}   // only planes on screen
         return true;
       });
 
       eligible.sort((a, b) => {
         const altA = typeof a.n.altFt === "number" ? a.n.altFt : 999999;
         const altB = typeof b.n.altFt === "number" ? b.n.altFt : 999999;
-        return (a.n.distMi - b.n.distMi) || (altA - altB);
+        // Overhead first, then KFLL arrivals and departures, then everything else; nearest to home first.
+        const pri = e => e.n.homeMi <= OVERHEAD_RADIUS_MI ? 0 : (e.n.phase === "arriving" || e.n.phase === "departing") ? 1 : 2;
+        return (pri(a) - pri(b)) || (a.n.homeMi - b.n.homeMi) || (altA - altB);
       });
 
       const keep    = new Set(eligible.slice(0, MAX_LABELED_AIRCRAFT));
@@ -1304,42 +1381,39 @@
     const tickerEl = document.getElementById("tickerText");
     let lastTickerUpdate = 0;
 
+    // Top bar status line (still, not scrolling): who is overhead, who is landing, who is taking off.
+    let lastTickerHtml = "";
+    function shortPlane(e, withAlt) {
+      const name = airlineNameText(e);
+      const mdl = safeText(e.n.raw && e.n.raw.t);
+      const alt = typeof e.n.altFt === "number" ? Math.round(e.n.altFt).toLocaleString("en-US") + "ft" : "";
+      return esc([name !== "n/a" ? name : e.n.callsign, mdl !== "n/a" ? mdl : "", withAlt ? alt : ""].filter(Boolean).join(" "));
+    }
     function updateTicker() {
       if (feedFailStreak >= 2) return; // keep the feed message visible
-      const now = Date.now();
-      if (now - lastTickerUpdate < 30000) return;
-      lastTickerUpdate = now;
+      const air = [];
+      for (const e of aircraftState.values()) if (e.n && !e.n.ground) air.push(e);
+      const byAlt = (a, b) => (a.n.altFt ?? 99999) - (b.n.altFt ?? 99999);
+      const over = air.filter(e => e.n.homeMi <= OVERHEAD_RADIUS_MI && typeof e.n.altFt === "number" && e.n.altFt <= 5000)
+                      .sort((a, b) => a.n.homeMi - b.n.homeMi);
+      const arr = air.filter(e => e.n.phase === "arriving" && e !== over[0]).sort(byAlt);
+      const dep = air.filter(e => e.n.phase === "departing" && e !== over[0]).sort(byAlt);
+      const doing = e => e.n.phase === "arriving" ? " landing" : e.n.phase === "departing" ? " taking off" : "";
+      const more = list => list.length > 1 ? ` <span class="tdim">+${list.length - 1}</span>` : "";
 
       const parts = [];
-      const t = new Date();
-      parts.push(`<span class="thi">KFLL</span> Fort Lauderdale-Hollywood Intl`);
-      let clock;
-      try { clock = t.toLocaleTimeString("en-US", {hour:'2-digit',minute:'2-digit', timeZone: CLOCK_TZ}); }
-      catch (_) { clock = t.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }
-      parts.push(`${clock} ET`);
-
-      let airborne = 0, arriving = [], departing = [];
-      for (const e of aircraftState.values()) {
-        if (!e.n || e.n.ground) continue;
-        airborne++;
-        const cs  = e.n.callsign;
-        const alt = fmtAltShort(e.n.altFt);
-        const spd = fmtSpeedShort(e.n.speedKt);
-        const mdl = aircraftModelText(e);
-        if (e.n.motion === "landing"  && typeof e.n.altFt === "number" && e.n.altFt < 1800)
-          arriving.push(`<span class="tarr">ARR</span> ${cs}${mdl !== "n/a" ? " "+mdl : ""}  ${alt}ft  ${spd}kt`);
-        if (e.n.motion === "takeoff"  && typeof e.n.altFt === "number" && e.n.altFt < 2000)
-          departing.push(`<span class="tdep">DEP</span> ${cs}${mdl !== "n/a" ? " "+mdl : ""}  ${alt}ft`);
+      if (over.length) parts.push(`<span class="tover">OVERHEAD</span> ${shortPlane(over[0], true)}${doing(over[0])}${more(over)}`);
+      if (arr.length)  parts.push(`<span class="tarr">LANDING</span> ${shortPlane(arr[0], true)}${more(arr)}`);
+      if (dep.length)  parts.push(`<span class="tdep">TAKEOFF</span> ${shortPlane(dep[0], true)}${more(dep)}`);
+      if (!parts.length) {
+        let clock = "";
+        try { clock = new Date().toLocaleTimeString("en-US", {hour:'2-digit',minute:'2-digit', timeZone: CLOCK_TZ}) + " ET"; } catch (_) {}
+        parts.push(`<span class="thi">KFLL</span> <span class="tdim">no arrivals or departures right now${clock ? " · " + clock : ""}</span>`);
       }
+      if (!getKey()) parts.push(`<span class="tdim">FREE MODE${freeRemaining === null ? "" : " " + freeRemaining + " left"}</span>`);
 
-      parts.push(`${airborne} aircraft in range`);
-      if (!getKey()) parts.push(`<span class="thi">FREE MODE</span>${freeRemaining === null ? "" : " " + freeRemaining + " refreshes left today"}`);
-      arriving.forEach(s  => parts.push(s));
-      departing.forEach(s => parts.push(s));
-      parts.push(`Radius ${SEARCH_RADIUS_NM}nm`);
-      TICKER_STATIC.forEach(s => parts.push(s));
-
-      tickerEl.innerHTML = parts.join("&nbsp;&nbsp;·&nbsp;&nbsp;");
+      const html = parts.join(`<span class="tdim">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`);
+      if (html !== lastTickerHtml) { lastTickerHtml = html; tickerEl.innerHTML = html; }
     }
 
     function scheduleVisualUpdate() {
@@ -1373,7 +1447,7 @@
       k = String(k || "").trim();
       memoryKey = k;
       try { k ? localStorage.setItem(KEY_STORE, k) : localStorage.removeItem(KEY_STORE); } catch (_) {}
-      feedPausedUntil = 0; feedFailStreak = 0; lastTickerUpdate = 0; feedProblem = "";
+      feedPausedUntil = 0; feedFailStreak = 0; lastTickerHtml = ""; feedProblem = "";
       refreshKeyChip();
     }
 
@@ -1477,7 +1551,9 @@
     function updateStatus(kind, text) {
       liveChip.className = `chip ${kind || ""}`.trim();
       liveText.textContent = text;
-      countText.textContent = String(aircraftState.size);
+      let inAir = 0;
+      for (const e of aircraftState.values()) if (e.n && !e.n.ground) inAir++;
+      countText.textContent = String(inAir);
       ageText.textContent = fmtAge(appState.lastOkMs);
     }
 
@@ -1517,7 +1593,7 @@
         pruneStale(nowMs);
         appState.lastOkMs = Date.now();
         appState.lastStatus = "OK";
-        if (feedFailStreak >= 2) lastTickerUpdate = 0; // replace the feed message right away
+        if (feedFailStreak >= 2) lastTickerHtml = ""; // replace the feed message right away
         feedFailStreak = 0;
         feedProblem = "";
       } catch (e) {
