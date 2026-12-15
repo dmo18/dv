@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>v3 Weather</title>
+<title>v4 Weather</title>
 <!-- Changelog
+  - 4 (2026-12-15): the page now fills whatever height its Yodeck zone is, as well as the width (v3 did width only).
+    The layout stretches: the alert bar stays its own height on top, then the now column on the left and, on the
+    right, the 24 hour chart over the 10 days, all growing to fill the space. The chart redraws to the height it is
+    given. So the weather zone can be any size.
   - 3 (2026-12-15): (1) The page now fills whatever width its zone has (about 480 to 714 px and wider), so the
     Yodeck zone can be made narrower to fit other things; hour labels thin out and the day columns squeeze as it
     narrows. (2) "Updated" time under the now column, orange when the data is more than 45 minutes old. (3) Heat:
@@ -22,23 +26,25 @@
 -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:225px;overflow:hidden;background:#03060b;color:#f2f6fb;
+html,body{width:100%;height:100%;overflow:hidden;background:#03060b;color:#f2f6fb;
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-#app{position:relative;width:100%;height:225px;overflow:hidden}
+#app{position:relative;width:100%;height:100%;min-height:150px;overflow:hidden;display:flex;flex-direction:column}
 .mut{color:#9fb2cc}.cy{color:#68ddff}.yl{color:#ffd05d}.rd{color:#ff8a80}.gr{color:#45e59a}.or{color:#ffb14a}
 b{color:#fff;font-weight:700}
 svg{display:block}
 .ttl{font-size:9.5px;font-weight:800;letter-spacing:1.1px;color:#68ddff;text-transform:uppercase;white-space:nowrap}
 
-#bar{position:absolute;left:0;top:0;width:100%;height:21px;line-height:21px;padding:0 8px;font-size:12.5px;font-weight:700;
+#bar{flex:0 0 auto;width:100%;height:21px;line-height:21px;padding:0 8px;font-size:12.5px;font-weight:700;
   white-space:nowrap;overflow:hidden;background:#0c1622;border-bottom:1px solid #1c2a3c}
+#main{flex:1 1 auto;display:flex;min-height:0}
+#right{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
 #bar.warn{background:#b3261e;border-color:#b3261e;color:#fff}
 #bar.watch{background:#c77700;border-color:#c77700;color:#fff}
 #barIn{display:inline-block;transition:opacity .4s linear}
 #barIn.out{opacity:0}
 #bar.warn .mut,#bar.watch .mut,#bar.warn b,#bar.watch b{color:#fff}
 
-#now{position:absolute;left:8px;top:25px;width:152px;height:198px}
+#now{flex:0 0 152px;min-width:0;overflow:hidden;padding:4px 0 0 8px}
 #nowTemp{font-size:50px;font-weight:800;line-height:1;letter-spacing:-2px}
 #nowRow{display:flex;align-items:center;margin-top:1px}
 #nowRow svg{margin-right:4px}
@@ -46,9 +52,10 @@ svg{display:block}
 #nowLines{font-size:11.5px;line-height:1.42;margin-top:2px;color:#9fb2cc;white-space:nowrap}
 #rainLine{font-size:12px;font-weight:800;margin-top:3px;white-space:nowrap}
 
-#hours{position:absolute;left:164px;right:0;top:22px;height:109px;border-left:1px solid #1c2a3c;padding:3px 0 0 6px}
-#days{position:absolute;left:164px;right:0;top:131px;height:94px;border-left:1px solid #1c2a3c;border-top:1px solid #1c2a3c;padding:3px 0 0 4px}
-#dayRow{display:flex}
+#hours{flex:1 1 54%;min-height:0;border-left:1px solid #1c2a3c;padding:3px 0 0 6px;display:flex;flex-direction:column}
+#chart{flex:1 1 auto;min-height:0}
+#days{flex:1 1 46%;min-height:0;border-left:1px solid #1c2a3c;border-top:1px solid #1c2a3c;padding:2px 0 0 4px;display:flex}
+#dayRow{display:flex;width:100%;align-items:center}
 .day{flex:1 1 0;min-width:0;text-align:center}
 #hours .ttl{overflow:hidden}
 body.narrow .day .dn{font-size:10px}body.narrow .day .hi{font-size:12.5px}body.narrow .day .lo,body.narrow .day .pp{font-size:10px}
@@ -63,16 +70,20 @@ body.narrow .day .dn{font-size:10px}body.narrow .day .hi{font-size:12.5px}body.n
 <body>
 <div id="app">
   <div id="bar"><span id="barIn">Loading weather</span></div>
-  <div id="now">
-    <div class="ttl">Now <span class="mut" id="clock"></span></div>
-    <div id="nowRow"><span id="nowIcon"></span><span id="nowTemp">--</span></div>
-    <div id="nowText">&nbsp;</div>
-    <div id="nowLines"></div>
-    <div id="rainLine"></div>
-    <div id="upd"></div>
+  <div id="main">
+    <div id="now">
+      <div class="ttl">Now <span class="mut" id="clock"></span></div>
+      <div id="nowRow"><span id="nowIcon"></span><span id="nowTemp">--</span></div>
+      <div id="nowText">&nbsp;</div>
+      <div id="nowLines"></div>
+      <div id="rainLine"></div>
+      <div id="upd"></div>
+    </div>
+    <div id="right">
+      <div id="hours"><div class="ttl">Next 24 hours <span class="mut">temperature and rain chance</span></div><div id="chart"></div></div>
+      <div id="days"><div id="dayRow"></div></div>
+    </div>
   </div>
-  <div id="hours"><div class="ttl">Next 24 hours <span class="mut">temperature and rain chance</span></div><div id="chart"></div></div>
-  <div id="days"><div id="dayRow"></div></div>
 </div>
 <script>
 "use strict";
@@ -176,10 +187,10 @@ function drawNow() {
 
 function drawChart() {
   var om = S.om; if (!om) return;
-  var h = om.hourly, n = Math.min(24, h.time.length), W = Math.max(250, $("hours").clientWidth - 10), H = 92, cw = W / n;
+  var h = om.hourly, n = Math.min(24, h.time.length), W = Math.max(250, ($("chart").clientWidth || 540)), H = Math.max(74, ($("chart").clientHeight || 92)), cw = W / n;
   var step = cw * 3 >= 50 ? 3 : cw * 4 >= 50 ? 4 : 6;                // fewer labels when the zone is narrow
   var t = h.temperature_2m.slice(0, n), mn = Math.min.apply(null, t), mx = Math.max.apply(null, t), span = Math.max(4, mx - mn);
-  var top = 31, band = 20, base = H - 14, barMax = 30;       // temperature line lives in the top band, rain bars at the bottom
+  var top = Math.round(H * 0.34), band = Math.round(H * 0.22), base = H - 14, barMax = Math.round(H * 0.33);       // temperature line lives in the top band, rain bars at the bottom
   var bars = "", lab = "", pts = [];
   for (var i = 0; i < n; i++) {
     var p = Math.max(0, Math.min(100, h.precipitation_probability[i] || 0));
