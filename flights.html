@@ -9,7 +9,7 @@
     now eases off below 600 ft and is off on the ground, so a landing plane no longer overshoots and snaps back.
     (2) A plane on the ground points the way it is actually moving; when the feed sends no direction it keeps its
     last one instead of snapping to north. (3) A taxiing plane that pauses stays on screen instead of blinking out
-    and back.
+    and back. (4) The bubble says TAKEOFF instead of TAKING OFF.
   - 20 (2026-12-15): checked against real KFLL traffic (landings, take-offs and taxiing planes all read correctly).
     A landed plane's icon is now bigger and brighter so it is easy to see inside its ring. Gulfstream G700 and G800
     are named.
@@ -1569,7 +1569,7 @@
 
     function doingWord(n) {
       const k = phaseKey(n);
-      return k === "arriving" ? "LANDING" : k === "departing" ? "TAKING OFF" : k === "ground" ? ((n.retainedGround || n.landed) ? "LANDED" : "ON GROUND") : "PASSING";
+      return k === "arriving" ? "LANDING" : k === "departing" ? "TAKEOFF" : k === "ground" ? ((n.retainedGround || n.landed) ? "LANDED" : "ON GROUND") : "PASSING";
     }
 
     function airlineNameText(entry) {
@@ -1771,7 +1771,7 @@
       const over = air.filter(e => e.n.homeMi <= OVERHEAD_RADIUS_MI && typeof e.n.altFt === "number" && e.n.altFt <= 5000).sort((a, b) => a.n.homeMi - b.n.homeMi);
       const arr = air.filter(e => e.n.phase === "arriving").sort(byAlt);
       const dep = air.filter(e => e.n.phase === "departing").sort(byAlt);
-      const doing = e => e.n.phase === "arriving" ? " landing" : e.n.phase === "departing" ? " taking off" : "";
+      const doing = e => e.n.phase === "arriving" ? " landing" : e.n.phase === "departing" ? " takeoff" : "";
       const dot = `<span class="tdim">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`;
       const sl = [];
 
@@ -1792,7 +1792,7 @@
           : `<span class="tflow">RUNWAY</span> Landing toward the <b>west</b> (runway 28): arrivals come in low over the east side` });
       }
       sl.push({ key: "traffic", html: air.length
-        ? `<span class="thi">NEARBY</span> ${air.length} plane${air.length === 1 ? "" : "s"} in the air<span class="tdim">&nbsp;&nbsp;·&nbsp;&nbsp;</span>${arr.length} landing<span class="tdim">&nbsp;&nbsp;·&nbsp;&nbsp;</span>${dep.length} taking off`
+        ? `<span class="thi">NEARBY</span> ${air.length} plane${air.length === 1 ? "" : "s"} in the air<span class="tdim">&nbsp;&nbsp;·&nbsp;&nbsp;</span>${arr.length} landing<span class="tdim">&nbsp;&nbsp;·&nbsp;&nbsp;</span>${dep.length} takeoff`
         : `<span class="thi">KFLL</span> <span class="tdim">no planes in range right now</span>` });
       let clock = "";
       try { clock = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", timeZone: CLOCK_TZ }) + " ET"; } catch (_) {}
