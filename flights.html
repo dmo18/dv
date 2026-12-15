@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 20</title>
+  <title>Live Flights 21</title>
   <!-- Changelog
+  - 21 (2026-12-15): planes on the ground no longer jump around. (1) The look-ahead that keeps flying planes on time
+    now eases off below 600 ft and is off on the ground, so a landing plane no longer overshoots and snaps back.
+    (2) A plane on the ground points the way it is actually moving; when the feed sends no direction it keeps its
+    last one instead of snapping to north. (3) A taxiing plane that pauses stays on screen instead of blinking out
+    and back. (4) The bubble says TAKEOFF instead of TAKING OFF. (5) Bubbles are laid out in one pass, most important
+    first, and can no longer sit on top of each other: a bubble with no free spot is hidden until there is room.
   - 20 (2026-12-15): checked against real KFLL traffic (landings, take-offs and taxiing planes all read correctly).
     A landed plane's icon is now bigger and brighter so it is easy to see inside its ring. Gulfstream G700 and G800
     are named.
@@ -784,7 +790,8 @@
       const ground   = isGroundAircraft(ac, altFt, speedKt);
       // Bring the position up to "now": its reported age plus the trip time, flown forward along the track.
       const fixAge = (typeof ac.seen_pos === "number" ? ac.seen_pos : (typeof ac.seen === "number" ? ac.seen : 0));
-      const ageSec = (!ground && typeof speedKt === "number" && speedKt > 15)
+      // On the ground only a fast roll (landing or take-off run) is projected; taxiing planes are shown where reported.
+      const ageSec = (typeof speedKt === "number" && speedKt > (ground ? 40 : 15))
         ? clamp(fixAge + (appState.rttMs || 400) / 2000 + FEED_EXTRA_DELAY_S, 0, 20) : 0;
       let nowPos = pos, glidePos = pos, altNow = altFt;
       if (ageSec > 0) {
@@ -792,15 +799,18 @@
         if (f) nowPos = { lat: f[0], lon: f[1] };
         if (typeof altFt === "number" && typeof vrateFpm === "number") altNow = Math.max(0, altFt + vrateFpm * ageSec / 60);
         // The icon glides for one update interval, so aim it that far ahead: it arrives where the plane is by then.
-        const g = velocityEndpoint(nowPos.lat, nowPos.lon, headingDeg, speedKt, currentIntervalMs() / 1000 * 0.96);
-        if (g) glidePos = { lat: g[0], lon: g[1] };
+        // Near the ground the plane is about to slow down hard, so the look-ahead eases off below 600 ft.
+        const lead = ground ? 0 : (typeof altFt === "number" ? clamp(altFt / 600, 0, 1) : 1);
+        const g = lead > 0.05 ? velocityEndpoint(nowPos.lat, nowPos.lon, headingDeg, speedKt, currentIntervalMs() / 1000 * 0.96 * lead) : null;
+        glidePos = g ? { lat: g[0], lon: g[1] } : nowPos;
       }
       const distMi   = haversineMeters(FETCH_LAT, FETCH_LON, nowPos.lat, nowPos.lon) / MI_TO_METERS;
       const homeMi   = haversineMeters(HOME.lat, HOME.lon, nowPos.lat, nowPos.lon) / MI_TO_METERS;
       const aptMi    = haversineMeters(AIRPORT_LAT, AIRPORT_LON, nowPos.lat, nowPos.lon) / MI_TO_METERS;
 
       return {
-        raw: ac, hex,
+        raw: ac, hex, rawLat: pos.lat, rawLon: pos.lon,
+        hasTrack: typeof (ac.track ?? ac.true_heading ?? ac.mag_heading ?? ac.hdg ?? ac.heading) === "number",
         lat: nowPos.lat, lon: nowPos.lon, latLng: L.latLng(nowPos.lat, nowPos.lon), glideLatLng: L.latLng(glidePos.lat, glidePos.lon),
         callsign: aircraftCallsign(ac),
         altFt: altNow, speedKt, vrateFpm, headingDeg,
@@ -815,7 +825,7 @@
     function passesDisplayFilter(n) {
       if (!n) return false;
       if (n.distMi > SEARCH_RADIUS_NM * 1.15078) return false;
-      if (n.ground) return SHOW_GROUND_AIRCRAFT && typeof n.speedKt === "number" && n.speedKt >= GROUND_SHOW_MIN_KT;
+      if (n.ground) return SHOW_GROUND_AIRCRAFT && typeof n.speedKt === "number" && n.speedKt >= (aircraftState.has(n.hex) ? 1.5 : GROUND_SHOW_MIN_KT);   // once shown, a taxiing plane stays through a pause
       if (!ENABLE_ALTITUDE_FILTER) return true;
       if (typeof n.altFt !== "number") return false;
       return n.altFt >= MIN_AIRCRAFT_ALT_FT && n.altFt <= MAX_AIRCRAFT_ALT_FT;
@@ -1202,7 +1212,22 @@
     }
     function rectsHit(ax, ay, aw, ah, r, m) { return ax < r.x + r.w + m && ax + aw + m > r.x && ay < r.y + r.h + m && ay + ah + m > r.y; }
 
-    function positionLabel(entry) {
+    // One pass over all bubbles, most important first. A bubble never sits on top of one placed before it:
+    // if there is no free spot it is hidden until there is.
+    function labelPriority(e) {
+      const n = e.n;
+      const tier = n.ground ? 3 : n.homeMi <= OVERHEAD_RADIUS_MI ? 0 : (n.phase === "arriving" || n.phase === "departing") ? 1 : 2;
+      return tier * 1000 + (typeof n.homeMi === "number" ? n.homeMi : 999);
+    }
+    function layoutLabels() {
+      const placed = [];
+      // A bubble that is no longer wanted (its plane is fading out) goes now, not at the next feed update.
+      for (const e of aircraftState.values()) if (e.labelEl && !e.labelWanted && e.labelEl.classList.contains("visible")) { e.labelRect = null; setLabelVisible(e, false); }
+      const list = Array.from(aircraftState.values()).filter(e => e.n && e.labelEl && e.labelWanted).sort((a, b) => labelPriority(a) - labelPriority(b));
+      for (const e of list) { positionLabel(e, placed); if (e.labelRect) placed.push(e.labelRect); }
+    }
+
+    function positionLabel(entry, placed) {
       if (!entry.labelEl || !entry.labelWanted) { entry.labelRect = null; return; }
       const p = planeScreenPoint(entry);
       const sz = map.getSize();
@@ -1217,9 +1242,10 @@
       const bubbles = [], things = [];
       for (const o of aircraftState.values()) {
         if (o === entry || !o.n) continue;
-        if (o.labelWanted && o.labelRect && (rank(o) < rank(entry) || (rank(o) === rank(entry) && String(o.n.hex) < String(entry.n.hex)))) bubbles.push(o.labelRect);
+        if (!placed && o.labelWanted && o.labelRect && (rank(o) < rank(entry) || (rank(o) === rank(entry) && String(o.n.hex) < String(entry.n.hex)))) bubbles.push(o.labelRect);
         if (o.marker) { const q = planeScreenPoint(o); things.push({ x: q.x - 24, y: q.y - 24, w: 48, h: 48 }); }
       }
+      if (placed) for (const r of placed) bubbles.push(r);
       // The sky just ahead of this plane (about 90 px along its heading).
       const hd = toRad(entry.n.headingDeg || 0), fx = Math.sin(hd), fy = -Math.cos(hd);
       const ahead = { x: Math.min(p.x, p.x + fx * 90) - 14, y: Math.min(p.y, p.y + fy * 90) - 14, w: Math.abs(fx * 90) + 28, h: Math.abs(fy * 90) + 28 };
@@ -1232,7 +1258,7 @@
         const inside = c.x >= minX && c.x <= maxX && c.y >= minY && c.y <= maxY;
         const x = clamp(c.x, minX, Math.max(minX, maxX)), y = clamp(c.y, minY, Math.max(minY, maxY));
         let score = inside ? 0 : 3;
-        for (const r of bubbles) if (rectsHit(x, y, w, h, r, 1)) score += 10;
+        for (const r of bubbles) if (rectsHit(x, y, w, h, r, 3)) score += 10;
         for (const r of things)  if (rectsHit(x, y, w, h, r, 0)) score += 5;
         if (moving && rectsHit(x, y, w, h, ahead, 0)) score += 2.5;
         if (moving) { const dot = (x + w / 2 - p.x) * fx + (y + h / 2 - p.y) * fy; if (dot > 0) score += 1; }   // prefer behind
@@ -1305,8 +1331,6 @@
       entry.labelEl.classList.toggle("departing", ph === "departing");
       entry.labelEl.classList.toggle("passing", ph !== "arriving" && ph !== "departing" && ph !== "ground");
       entry.labelEl.classList.toggle("landed", ph === "ground");
-      setLabelVisible(entry, true);
-      positionLabel(entry);
     }
 
     /***********************************************************************
@@ -1560,7 +1584,7 @@
 
     function doingWord(n) {
       const k = phaseKey(n);
-      return k === "arriving" ? "LANDING" : k === "departing" ? "TAKING OFF" : k === "ground" ? ((n.retainedGround || n.landed) ? "LANDED" : "ON GROUND") : "PASSING";
+      return k === "arriving" ? "LANDING" : k === "departing" ? "TAKEOFF" : k === "ground" ? ((n.retainedGround || n.landed) ? "LANDED" : "ON GROUND") : "PASSING";
     }
 
     function airlineNameText(entry) {
@@ -1605,6 +1629,15 @@
       // An arriving or departing plane keeps that word through a brief level stretch.
       const prev = aircraftState.get(n.hex);
       if (prev && prev.n) applyHistory(prev, n, nowMs);
+      if (prev && prev.n) {
+        // Which way it points: on the ground the feed's direction is often missing or stale, so use the way it moved.
+        const a = prev.hdgAnchor || { lat: prev.n.rawLat, lon: prev.n.rawLon };
+        const moved = haversineMeters(a.lat, a.lon, n.rawLat, n.rawLon);
+        if (n.ground && !(n.hasTrack && n.speedKt > 40)) {
+          n.headingDeg = (moved > 18 && moved < 3000) ? bearingDeg(a.lat, a.lon, n.rawLat, n.rawLon) : prev.n.headingDeg;
+        } else if (!n.hasTrack) n.headingDeg = prev.n.headingDeg;
+        if (moved > 18 || !prev.hdgAnchor) prev.hdgAnchor = { lat: n.rawLat, lon: n.rawLon };
+      }
       if (prev && prev.n && n.phase === "passing" && !n.ground && n.aptMi <= KFLL_TRAFFIC_RADIUS_MI &&
           (prev.n.phase === "arriving" || prev.n.phase === "departing")) n.phase = prev.n.phase;
       const color = motionColor(phaseKey(n));
@@ -1645,6 +1678,7 @@
       ensureRoute(entry);
       if (!entry.loggedDep && n.phase === "departing" && !n.ground && n.aptMi < 4 && typeof n.altFt === "number" && n.altFt < 2500) { entry.loggedDep = true; logEvent("took off", entry); }
       entry.marker.setLatLng(n.glideLatLng || n.latLng);
+      if (!n.retainedGround) { const mel = entry.marker.getElement(); if (mel && mel.style.opacity !== "") mel.style.opacity = ""; }
       entry.marker.setZIndexOffset(n.emergency ? 1200 : (n.ground ? 650 : 900));
 
       const enrichedKind = aircraftClass(n.raw, entry.aircraftInfo);
@@ -1752,7 +1786,7 @@
       const over = air.filter(e => e.n.homeMi <= OVERHEAD_RADIUS_MI && typeof e.n.altFt === "number" && e.n.altFt <= 5000).sort((a, b) => a.n.homeMi - b.n.homeMi);
       const arr = air.filter(e => e.n.phase === "arriving").sort(byAlt);
       const dep = air.filter(e => e.n.phase === "departing").sort(byAlt);
-      const doing = e => e.n.phase === "arriving" ? " landing" : e.n.phase === "departing" ? " taking off" : "";
+      const doing = e => e.n.phase === "arriving" ? " landing" : e.n.phase === "departing" ? " takeoff" : "";
       const dot = `<span class="tdim">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`;
       const sl = [];
 
@@ -1773,7 +1807,7 @@
           : `<span class="tflow">RUNWAY</span> Landing toward the <b>west</b> (runway 28): arrivals come in low over the east side` });
       }
       sl.push({ key: "traffic", html: air.length
-        ? `<span class="thi">NEARBY</span> ${air.length} plane${air.length === 1 ? "" : "s"} in the air<span class="tdim">&nbsp;&nbsp;·&nbsp;&nbsp;</span>${arr.length} landing<span class="tdim">&nbsp;&nbsp;·&nbsp;&nbsp;</span>${dep.length} taking off`
+        ? `<span class="thi">NEARBY</span> ${air.length} plane${air.length === 1 ? "" : "s"} in the air<span class="tdim">&nbsp;&nbsp;·&nbsp;&nbsp;</span>${arr.length} landing<span class="tdim">&nbsp;&nbsp;·&nbsp;&nbsp;</span>${dep.length} takeoff`
         : `<span class="thi">KFLL</span> <span class="tdim">no planes in range right now</span>` });
       let clock = "";
       try { clock = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", timeZone: CLOCK_TZ }) + " ET"; } catch (_) {}
@@ -1838,6 +1872,7 @@
           const wrap = el && el.querySelector(".plane-wrap");
           if (wrap) wrap.classList.toggle("nearest", ENABLE_NEAREST_AIRCRAFT_HALO && !!entry.isNearest && !entry.n.emergency && !entry.n.ground);
         }
+        layoutLabels();
         updateStatus(statusKind(appState.lastStatus), appState.lastStatus);
         updateTicker();
       });
@@ -2020,9 +2055,7 @@
 
     // FIX 3: only reposition labels that are actually visible, not all entries.
     setInterval(() => {
-      for (const e of aircraftState.values()) {
-        if (e.labelWanted) positionLabel(e);
-      }
+      layoutLabels();
     }, 220);
 
     updateStatus("warn", "START");
