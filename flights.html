@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 16</title>
+  <title>Live Flights 17</title>
   <!-- Changelog
+  - 17 (2026-12-15): easier to tell which bubble is which plane. The bubble now follows the plane's real on-screen position
+    (before, it jumped ahead to where the plane was about to be). Each labelled plane gets a ring in its bubble's colour and a
+    chain of three dots runs from the bubble to that ring. Bubble glass is much clearer (light tint, strong text outline).
   - 16 (2026-12-15): the plane label is now a clear, glass-look thought bubble with the airline's logo, two small trailing
     dots pointing at its plane. It keeps clear of other planes, the home dot, the top bar and other bubbles, and prefers to
     sit behind the plane's direction of travel so it never covers where the plane is going. Logos come from pics.avs.io by
@@ -412,13 +415,18 @@
     .label {
       min-width: 0; max-width: 340px; padding: 6px 14px 6px 7px; border-radius: 26px;
       border: 1.5px solid rgba(255,255,255,.55);
-      background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(150,185,220,.10));
-      box-shadow: 0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.28);
-      -webkit-backdrop-filter: blur(5px) saturate(1.3); backdrop-filter: blur(5px) saturate(1.3);
+      background: rgba(4,8,14,.26);
+      box-shadow: 0 2px 10px rgba(0,0,0,.30);
+      -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px);
       white-space: nowrap; font-family: var(--font);
+      transition: opacity .28s ease, transform .22s linear;
     }
-    .label.arriving  { border-color: rgba(49,216,120,.95); box-shadow: 0 6px 18px rgba(0,0,0,.35), 0 0 14px rgba(49,216,120,.35), inset 0 1px 0 rgba(255,255,255,.28); }
-    .label.departing { border-color: rgba(56,189,248,.95); box-shadow: 0 6px 18px rgba(0,0,0,.35), 0 0 14px rgba(56,189,248,.35), inset 0 1px 0 rgba(255,255,255,.28); }
+    .tb-ring { position: absolute; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.9); box-shadow: 0 0 10px rgba(0,0,0,.45), 0 0 8px currentColor; pointer-events: none; color: rgba(255,255,255,.7); }
+    .label.arriving  .tb-ring { border-color: #31d878; color: #31d878; }
+    .label.departing .tb-ring { border-color: #38bdf8; color: #38bdf8; }
+    .label.passing   .tb-ring { border-color: #ffd21f; color: #ffd21f; }
+    .label.arriving  { border-color: rgba(49,216,120,.95); }
+    .label.departing { border-color: rgba(56,189,248,.95); }
     .label.passing   { border-color: rgba(255,210,31,.95); }
     .tb-body { display: flex; align-items: center; gap: 9px; }
     .tb-logo { position: relative; flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; overflow: hidden; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
@@ -427,13 +435,13 @@
     .tb-logo .fb svg { width: 22px; height: 22px; fill: currentColor; }
     .tb-logo.nologo img { display: none; }
     .tb-logo.nologo .fb { display: grid; }
-    .tb-dot { position: absolute; border-radius: 50%; background: rgba(255,255,255,.30); border: 1.5px solid rgba(255,255,255,.60); box-shadow: 0 2px 6px rgba(0,0,0,.35); pointer-events: none; }
+    .tb-dot { position: absolute; border-radius: 50%; background: rgba(4,8,14,.35); border: 2px solid rgba(255,255,255,.8); box-shadow: 0 1px 5px rgba(0,0,0,.5); pointer-events: none; }
     .label.arriving .tb-dot  { border-color: rgba(49,216,120,.95); }
     .label.departing .tb-dot { border-color: rgba(56,189,248,.95); }
     .label.passing .tb-dot   { border-color: rgba(255,210,31,.95); }
-    .lb1 { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.15; text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.8); }
+    .lb1 { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.15; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 1px 4px #000, 0 0 8px rgba(0,0,0,.9); }
     .lb1 span { font-weight: 600; color: rgba(255,255,255,.92); }
-    .lb2 { margin-top: 2px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.92); line-height: 1.15; text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.8); }
+    .lb2 { margin-top: 2px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.95); line-height: 1.15; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 1px 4px #000, 0 0 8px rgba(0,0,0,.9); }
     .lb2 .ph { font-weight: 900; color: var(--yellow); }
     .label.arriving .lb2 .ph  { color: #5df0a0; }
     .label.departing .lb2 .ph { color: #6fd4ff; }
@@ -1026,7 +1034,7 @@
       if (entry.labelEl) return;
       const el = document.createElement("div");
       el.className = "label";
-      el.innerHTML = '<div class="tb-dot d1"></div><div class="tb-dot d2"></div>' +
+      el.innerHTML = '<div class="tb-dot d1"></div><div class="tb-dot d2"></div><div class="tb-dot d3"></div><div class="tb-ring"></div>' +
         '<div class="tb-body"><div class="tb-logo nologo"><img alt="" referrerpolicy="no-referrer"><div class="fb">' + PLANE_SVG + '</div></div>' +
         '<div class="tb-text"><div class="lb1"></div><div class="lb2"></div></div></div>';
       const img = el.querySelector(".tb-logo img");
@@ -1116,7 +1124,7 @@
     // the home dot, and the stretch of sky just ahead of its own plane. It prefers to sit behind the plane's
     // direction of travel and keeps its last spot unless a clearly better one exists (so it does not jump around).
     const TOP_BAR_PX = 26;
-    const BUBBLE_GAP = 42;   // room between plane and bubble for the two trailing dots
+    const BUBBLE_GAP = 52;   // room between plane and bubble for the two trailing dots
     function labelSpot(i, p, w, h) {
       const d = BUBBLE_GAP;
       if (i === 0) return { x: p.x - w / 2, y: p.y - h - d };
@@ -1128,11 +1136,22 @@
       if (i === 6) return { x: p.x + d * 0.7, y: p.y + d * 0.7 };
       return { x: p.x - w - d * 0.7, y: p.y + d * 0.7 };
     }
+    // Where the plane really is on screen right now (the marker glides, so its target position is ahead of it).
+    function planeScreenPoint(e) {
+      try {
+        const el = e.marker && e.marker.getElement();
+        if (el) {
+          const r = el.getBoundingClientRect(), m = map.getContainer().getBoundingClientRect();
+          if (r.width > 0) return { x: r.left + r.width / 2 - m.left, y: r.top + r.height / 2 - m.top };
+        }
+      } catch (_) {}
+      return map.latLngToContainerPoint(e.marker.getLatLng());
+    }
     function rectsHit(ax, ay, aw, ah, r, m) { return ax < r.x + r.w + m && ax + aw + m > r.x && ay < r.y + r.h + m && ay + ah + m > r.y; }
 
     function positionLabel(entry) {
       if (!entry.labelEl || !entry.labelWanted) { entry.labelRect = null; return; }
-      const p = map.latLngToContainerPoint(entry.marker.getLatLng());
+      const p = planeScreenPoint(entry);
       const sz = map.getSize();
       const w = entry.labelW || 200;
       const h = entry.labelH || 50;
@@ -1146,7 +1165,7 @@
       for (const o of aircraftState.values()) {
         if (o === entry || !o.n) continue;
         if (o.labelWanted && o.labelRect && (rank(o) < rank(entry) || (rank(o) === rank(entry) && String(o.n.hex) < String(entry.n.hex)))) bubbles.push(o.labelRect);
-        if (o.marker) { const q = map.latLngToContainerPoint(o.marker.getLatLng()); things.push({ x: q.x - 17, y: q.y - 17, w: 34, h: 34 }); }
+        if (o.marker) { const q = planeScreenPoint(o); things.push({ x: q.x - 24, y: q.y - 24, w: 48, h: 48 }); }
       }
       const hp = map.latLngToContainerPoint([HOME.lat, HOME.lon]);
       things.push({ x: hp.x - 10, y: hp.y - 10, w: 20, h: 20 });
@@ -1163,7 +1182,7 @@
         const x = clamp(c.x, minX, Math.max(minX, maxX)), y = clamp(c.y, minY, Math.max(minY, maxY));
         let score = inside ? 0 : 3;
         for (const r of bubbles) if (rectsHit(x, y, w, h, r, 1)) score += 10;
-        for (const r of things)  if (rectsHit(x, y, w, h, r, 0)) score += 4;
+        for (const r of things)  if (rectsHit(x, y, w, h, r, 0)) score += 5;
         if (moving && rectsHit(x, y, w, h, ahead, 0)) score += 2.5;
         if (moving) { const dot = (x + w / 2 - p.x) * fx + (y + h / 2 - p.y) * fy; if (dot > 0) score += 1; }   // prefer behind
         if (i === entry.labelSpotIdx) score -= 1.2;                                                              // stay put unless clearly better
@@ -1177,20 +1196,35 @@
       entry.labelSpotIdx = best.i;
       entry.labelRect = { x: best.x, y: best.y, w, h };
       setLabelVisible(entry, true);
-      entry.labelEl.style.transform = `translate3d(${Math.round(best.x)}px,${Math.round(best.y)}px,0)`;
+      if (!entry.labelPlaced) {            // first placement: appear in place, do not slide in from the corner
+        entry.labelEl.style.transition = "opacity .28s ease";
+        entry.labelEl.style.transform = `translate3d(${Math.round(best.x)}px,${Math.round(best.y)}px,0)`;
+        entry.labelPlaced = true;
+        requestAnimationFrame(() => requestAnimationFrame(() => { if (entry.labelEl) entry.labelEl.style.transition = ""; }));
+      } else {
+        entry.labelEl.style.transform = `translate3d(${Math.round(best.x)}px,${Math.round(best.y)}px,0)`;
+      }
 
       // Two trailing dots, from the bubble edge toward the plane (big one near the bubble, small one near the plane).
       const nx = clamp(p.x, best.x, best.x + w), ny = clamp(p.y, best.y, best.y + h);   // nearest point of the bubble to the plane
       const dx = p.x - nx, dy = p.y - ny, dist = Math.hypot(dx, dy) || 1;
       const ux = dx / dist, uy = dy / dist;
       const place = (el, t, size) => {
-        const cx = nx - best.x + ux * Math.min(dist - 12, t), cy = ny - best.y + uy * Math.min(dist - 12, t);
+        const cx = nx - best.x + ux * t, cy = ny - best.y + uy * t;
         el.style.width = el.style.height = size + "px";
         el.style.left = Math.round(cx - size / 2) + "px";
         el.style.top  = Math.round(cy - size / 2) + "px";
       };
-      const d1 = entry.labelEl.querySelector(".d1"), d2 = entry.labelEl.querySelector(".d2");
-      if (d1 && d2) { place(d1, Math.min(9, dist * 0.22), 13); place(d2, Math.min(24, dist * 0.58), 8); }
+      const RING = 40;                                  // ring drawn around the plane
+      const ring = entry.labelEl.querySelector(".tb-ring");
+      if (ring) {
+        ring.style.width = ring.style.height = RING + "px";
+        ring.style.left = Math.round(p.x - best.x - RING / 2) + "px";
+        ring.style.top  = Math.round(p.y - best.y - RING / 2) + "px";
+      }
+      const room = Math.max(12, dist - RING / 2 - 2);   // free space between bubble edge and the ring
+      const d1 = entry.labelEl.querySelector(".d1"), d2 = entry.labelEl.querySelector(".d2"), d3 = entry.labelEl.querySelector(".d3");
+      if (d1 && d2 && d3) { place(d1, Math.min(8, room * 0.22), 13); place(d2, Math.min(20, room * 0.55), 10); place(d3, Math.min(32, room * 0.88), 7); }
     }
 
     function updateLabel(entry) {
