@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 21</title>
+  <title>Live Flights 22</title>
   <!-- Changelog
+  - 22 (2026-12-15): fix for sign players that run in private browsing (Yodeck): when the browser refuses to save
+    the key, the key from the page address is now kept in memory and used, instead of the page silently dropping to
+    the free feed and showing "free daily limit reached".
   - 21 (2026-12-15): planes on the ground no longer jump around. (1) The look-ahead that keeps flying planes on time
     now eases off below 600 ft and is off on the ground, so a landing plane no longer overshoots and snaps back.
     (2) A plane on the ground points the way it is actually moving; when the feed sends no direction it keeps its
@@ -1886,7 +1889,7 @@
     let memoryKey = "";   // used when local storage is unavailable
 
     function getKey() {
-      try { return (localStorage.getItem(KEY_STORE) || "").trim(); } catch (_) { return memoryKey; }
+      try { return (localStorage.getItem(KEY_STORE) || memoryKey || "").trim(); } catch (_) { return memoryKey; }
     }
     function setKey(k) {
       k = String(k || "").trim();
