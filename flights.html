@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 11</title>
+  <title>Live Flights 12</title>
   <!-- Changelog
+  - 12 (2026-12-15): labels no longer hide under the top bar and move below or beside the plane when they would
+    cover another label. When there is no free spot, the farther plane's label is hidden until there is room.
   - 11 (2026-12-15): made for the 800 x 235 Yodeck zone. With a key: one update every 7.5 s by day and one a minute from
     12 AM to 6 AM Eastern, which keeps a screen that is on all day inside the 300,000 a month key limit. Clock locked to
     Eastern time. Shorter no-key and limit messages (nobody can click on a sign). KEY chip hidden on narrow screens
@@ -994,15 +996,58 @@
 
     function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
 
+    // Label placement: never under the top bar, and not on top of another label when a free spot exists.
+    // Tries above the plane, then below, right, left and the four corners; keeps its last spot while that spot is still free.
+    const TOP_BAR_PX = 26;
+    function labelSpot(i, p, w, h) {
+      const d = LABEL_OFFSET_Y_PX;
+      if (i === 0) return { x: p.x - w / 2, y: p.y - h - d };
+      if (i === 1) return { x: p.x - w / 2, y: p.y + d };
+      if (i === 2) return { x: p.x + d + 8, y: p.y - h / 2 };
+      if (i === 3) return { x: p.x - w - d - 8, y: p.y - h / 2 };
+      if (i === 4) return { x: p.x + d, y: p.y - h - d };
+      if (i === 5) return { x: p.x - w - d, y: p.y - h - d };
+      if (i === 6) return { x: p.x + d, y: p.y + d };
+      return { x: p.x - w - d, y: p.y + d };
+    }
     function positionLabel(entry) {
-      if (!entry.labelEl || !entry.labelWanted) return;
+      if (!entry.labelEl || !entry.labelWanted) { entry.labelRect = null; return; }
       const p = map.latLngToContainerPoint(entry.marker.getLatLng());
       const sz = map.getSize();
       const w = entry.labelW || 156;
       const h = entry.labelH || 52;
-      const x = clamp(p.x - w / 2, LABEL_SCREEN_PADDING_PX, sz.x - w - LABEL_SCREEN_PADDING_PX);
-      const y = clamp(p.y - h - LABEL_OFFSET_Y_PX, LABEL_SCREEN_PADDING_PX, sz.y - h - LABEL_SCREEN_PADDING_PX);
-      entry.labelEl.style.transform = `translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`;
+      const pad = LABEL_SCREEN_PADDING_PX;
+      const minX = pad, maxX = sz.x - w - pad;
+      const minY = TOP_BAR_PX + 4, maxY = sz.y - h - pad;
+      const others = [];
+      // Only labels of nearer aircraft count as obstacles, so the nearest plane always gets first choice.
+      const rank = e => (e.n && typeof e.n.distMi === "number" ? e.n.distMi : 1e9);
+      for (const o of aircraftState.values()) {
+        if (o === entry || !o.labelWanted || !o.labelRect || !o.n) continue;
+        if (rank(o) < rank(entry) || (rank(o) === rank(entry) && String(o.n.hex) < String(entry.n.hex))) others.push(o.labelRect);
+      }
+      const order = [0, 1, 2, 3, 4, 5, 6, 7];
+      if (typeof entry.labelSpotIdx === "number") { order.splice(order.indexOf(entry.labelSpotIdx), 1); order.unshift(entry.labelSpotIdx); }
+      let best = null;
+      for (const i of order) {
+        const c = labelSpot(i, p, w, h);
+        const inside = c.x >= minX && c.x <= maxX && c.y >= minY && c.y <= maxY;
+        const x = clamp(c.x, minX, Math.max(minX, maxX)), y = clamp(c.y, minY, Math.max(minY, maxY));
+        let hit = 0;
+        for (const r of others) if (x < r.x + r.w + 1 && x + w + 1 > r.x && y < r.y + r.h + 1 && y + h + 1 > r.y) hit++;
+        const score = hit * 10 + (inside ? 0 : 3);
+        if (!best || score < best.score) best = { i, x, y, score };
+        if (score === 0) break;
+      }
+      if (best.score >= 10) {          // no free spot: hide this label, the nearer plane keeps its own
+        entry.labelRect = null;
+        setLabelVisible(entry, false);
+        return;
+      }
+      entry.labelSpotIdx = best.i;
+      entry.labelRect = { x: best.x, y: best.y, w, h };
+      setLabelVisible(entry, true);
+      entry.labelEl.style.transform = `translate3d(${Math.round(best.x)}px,${Math.round(best.y)}px,0)`;
     }
 
     function updateLabel(entry) {
