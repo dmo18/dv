@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 23</title>
+  <title>Live Flights 24</title>
   <!-- Changelog
+  - 24 (2026-12-15): the page now fills whatever size its Yodeck zone is, in both width and height (the map already
+    stretched; it is now told to recompute when the zone is resized, so tiles and plane spots stay right). No fixed
+    800 x 235.
   - 23 (2026-12-15): lighter on small players (Raspberry Pi). No blur behind bubbles and chips, one soft shadow per
     plane instead of two, no endlessly pulsing glows, map tiles no longer each get their own graphics layer, and the
     bubble layout reads every plane position once per pass (2.5 times a second) instead of many times, 4.5 times a
@@ -2111,6 +2114,15 @@
           }
         } catch (_) { /* offline: try again next time */ }
       }, 3 * 60 * 1000);
+    })();
+
+    // Fill whatever size the Yodeck zone is: when it changes, let the map recompute and re-place the bubbles.
+    (function onResize() {
+      let t = 0;
+      window.addEventListener("resize", function () {
+        clearTimeout(t);
+        t = setTimeout(function () { try { map.invalidateSize(false); } catch (_) {} try { layoutLabels(); } catch (_) {} }, 150);
+      });
     })();
 
     // Self-scheduling loop: the interval depends on the mode (free or live key),
