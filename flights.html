@@ -3,8 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 20</title>
+  <title>Live Flights 21</title>
   <!-- Changelog
+  - 21 (2026-12-15): planes on the ground no longer jump around. (1) The look-ahead that keeps flying planes on time
+    now eases off below 600 ft and is off on the ground, so a landing plane no longer overshoots and snaps back.
+    (2) A plane on the ground points the way it is actually moving; when the feed sends no direction it keeps its
+    last one instead of snapping to north. (3) A taxiing plane that pauses stays on screen instead of blinking out
+    and back.
   - 20 (2026-12-15): checked against real KFLL traffic (landings, take-offs and taxiing planes all read correctly).
     A landed plane's icon is now bigger and brighter so it is easy to see inside its ring. Gulfstream G700 and G800
     are named.
@@ -784,7 +789,8 @@
       const ground   = isGroundAircraft(ac, altFt, speedKt);
       // Bring the position up to "now": its reported age plus the trip time, flown forward along the track.
       const fixAge = (typeof ac.seen_pos === "number" ? ac.seen_pos : (typeof ac.seen === "number" ? ac.seen : 0));
-      const ageSec = (!ground && typeof speedKt === "number" && speedKt > 15)
+      // On the ground only a fast roll (landing or take-off run) is projected; taxiing planes are shown where reported.
+      const ageSec = (typeof speedKt === "number" && speedKt > (ground ? 40 : 15))
         ? clamp(fixAge + (appState.rttMs || 400) / 2000 + FEED_EXTRA_DELAY_S, 0, 20) : 0;
       let nowPos = pos, glidePos = pos, altNow = altFt;
       if (ageSec > 0) {
@@ -792,15 +798,18 @@
         if (f) nowPos = { lat: f[0], lon: f[1] };
         if (typeof altFt === "number" && typeof vrateFpm === "number") altNow = Math.max(0, altFt + vrateFpm * ageSec / 60);
         // The icon glides for one update interval, so aim it that far ahead: it arrives where the plane is by then.
-        const g = velocityEndpoint(nowPos.lat, nowPos.lon, headingDeg, speedKt, currentIntervalMs() / 1000 * 0.96);
-        if (g) glidePos = { lat: g[0], lon: g[1] };
+        // Near the ground the plane is about to slow down hard, so the look-ahead eases off below 600 ft.
+        const lead = ground ? 0 : (typeof altFt === "number" ? clamp(altFt / 600, 0, 1) : 1);
+        const g = lead > 0.05 ? velocityEndpoint(nowPos.lat, nowPos.lon, headingDeg, speedKt, currentIntervalMs() / 1000 * 0.96 * lead) : null;
+        glidePos = g ? { lat: g[0], lon: g[1] } : nowPos;
       }
       const distMi   = haversineMeters(FETCH_LAT, FETCH_LON, nowPos.lat, nowPos.lon) / MI_TO_METERS;
       const homeMi   = haversineMeters(HOME.lat, HOME.lon, nowPos.lat, nowPos.lon) / MI_TO_METERS;
       const aptMi    = haversineMeters(AIRPORT_LAT, AIRPORT_LON, nowPos.lat, nowPos.lon) / MI_TO_METERS;
 
       return {
-        raw: ac, hex,
+        raw: ac, hex, rawLat: pos.lat, rawLon: pos.lon,
+        hasTrack: typeof (ac.track ?? ac.true_heading ?? ac.mag_heading ?? ac.hdg ?? ac.heading) === "number",
         lat: nowPos.lat, lon: nowPos.lon, latLng: L.latLng(nowPos.lat, nowPos.lon), glideLatLng: L.latLng(glidePos.lat, glidePos.lon),
         callsign: aircraftCallsign(ac),
         altFt: altNow, speedKt, vrateFpm, headingDeg,
@@ -815,7 +824,7 @@
     function passesDisplayFilter(n) {
       if (!n) return false;
       if (n.distMi > SEARCH_RADIUS_NM * 1.15078) return false;
-      if (n.ground) return SHOW_GROUND_AIRCRAFT && typeof n.speedKt === "number" && n.speedKt >= GROUND_SHOW_MIN_KT;
+      if (n.ground) return SHOW_GROUND_AIRCRAFT && typeof n.speedKt === "number" && n.speedKt >= (aircraftState.has(n.hex) ? 1.5 : GROUND_SHOW_MIN_KT);   // once shown, a taxiing plane stays through a pause
       if (!ENABLE_ALTITUDE_FILTER) return true;
       if (typeof n.altFt !== "number") return false;
       return n.altFt >= MIN_AIRCRAFT_ALT_FT && n.altFt <= MAX_AIRCRAFT_ALT_FT;
@@ -1605,6 +1614,15 @@
       // An arriving or departing plane keeps that word through a brief level stretch.
       const prev = aircraftState.get(n.hex);
       if (prev && prev.n) applyHistory(prev, n, nowMs);
+      if (prev && prev.n) {
+        // Which way it points: on the ground the feed's direction is often missing or stale, so use the way it moved.
+        const a = prev.hdgAnchor || { lat: prev.n.rawLat, lon: prev.n.rawLon };
+        const moved = haversineMeters(a.lat, a.lon, n.rawLat, n.rawLon);
+        if (n.ground && !(n.hasTrack && n.speedKt > 40)) {
+          n.headingDeg = (moved > 18 && moved < 3000) ? bearingDeg(a.lat, a.lon, n.rawLat, n.rawLon) : prev.n.headingDeg;
+        } else if (!n.hasTrack) n.headingDeg = prev.n.headingDeg;
+        if (moved > 18 || !prev.hdgAnchor) prev.hdgAnchor = { lat: n.rawLat, lon: n.rawLon };
+      }
       if (prev && prev.n && n.phase === "passing" && !n.ground && n.aptMi <= KFLL_TRAFFIC_RADIUS_MI &&
           (prev.n.phase === "arriving" || prev.n.phase === "departing")) n.phase = prev.n.phase;
       const color = motionColor(phaseKey(n));
@@ -1645,6 +1663,7 @@
       ensureRoute(entry);
       if (!entry.loggedDep && n.phase === "departing" && !n.ground && n.aptMi < 4 && typeof n.altFt === "number" && n.altFt < 2500) { entry.loggedDep = true; logEvent("took off", entry); }
       entry.marker.setLatLng(n.glideLatLng || n.latLng);
+      if (!n.retainedGround) { const mel = entry.marker.getElement(); if (mel && mel.style.opacity !== "") mel.style.opacity = ""; }
       entry.marker.setZIndexOffset(n.emergency ? 1200 : (n.ground ? 650 : 900));
 
       const enrichedKind = aircraftClass(n.raw, entry.aircraftInfo);
