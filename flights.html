@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 15</title>
+  <title>Live Flights 16</title>
   <!-- Changelog
+  - 16 (2026-12-15): the plane label is now a clear, glass-look thought bubble with the airline's logo, two small trailing
+    dots pointing at its plane. It keeps clear of other planes, the home dot, the top bar and other bubbles, and prefers to
+    sit behind the plane's direction of travel so it never covers where the plane is going. Logos come from pics.avs.io by
+    airline code; private planes get a small plane symbol.
   - 15 (2026-12-15): shows where a flight is coming from or going to ("LANDING from Boston", "TAKING OFF to Atlanta").
     Looked up once per flight number at adsbdb.com (free, no key). That list can be out of date, so a city is shown only
     when the listed route really starts or ends at Fort Lauderdale and matches what the plane is doing.
@@ -404,21 +408,36 @@
       transition: height .5s ease;
       border-radius: 3px 0 0 3px;
     }
+    /* Thought bubble: clear glass, airline logo, two small dots trailing toward the plane. */
     .label {
-      min-width: 0; max-width: 300px; padding: 4px 9px 5px 9px; border-radius: 7px;
-      border: 0; border-left: 4px solid var(--yellow);
-      background: rgba(4,7,11,.90); box-shadow: 0 4px 12px rgba(0,0,0,.55); backdrop-filter: none;
+      min-width: 0; max-width: 340px; padding: 6px 14px 6px 7px; border-radius: 26px;
+      border: 1.5px solid rgba(255,255,255,.55);
+      background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(150,185,220,.10));
+      box-shadow: 0 6px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.28);
+      -webkit-backdrop-filter: blur(5px) saturate(1.3); backdrop-filter: blur(5px) saturate(1.3);
       white-space: nowrap; font-family: var(--font);
     }
-    .label.arriving  { border-left-color: #31d878; }
-    .label.departing { border-left-color: #38bdf8; }
-    .lb1 { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.15; }
-    .lb1 span { font-weight: 600; color: rgba(255,255,255,.82); }
-    .lb2 { margin-top: 2px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.80); line-height: 1.15; }
+    .label.arriving  { border-color: rgba(49,216,120,.95); box-shadow: 0 6px 18px rgba(0,0,0,.35), 0 0 14px rgba(49,216,120,.35), inset 0 1px 0 rgba(255,255,255,.28); }
+    .label.departing { border-color: rgba(56,189,248,.95); box-shadow: 0 6px 18px rgba(0,0,0,.35), 0 0 14px rgba(56,189,248,.35), inset 0 1px 0 rgba(255,255,255,.28); }
+    .label.passing   { border-color: rgba(255,210,31,.95); }
+    .tb-body { display: flex; align-items: center; gap: 9px; }
+    .tb-logo { position: relative; flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; overflow: hidden; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
+    .tb-logo img { width: 30px; height: 30px; object-fit: contain; }
+    .tb-logo .fb { position: absolute; inset: 0; display: none; place-items: center; background: #1b2735; color: #fff; }
+    .tb-logo .fb svg { width: 22px; height: 22px; fill: currentColor; }
+    .tb-logo.nologo img { display: none; }
+    .tb-logo.nologo .fb { display: grid; }
+    .tb-dot { position: absolute; border-radius: 50%; background: rgba(255,255,255,.30); border: 1.5px solid rgba(255,255,255,.60); box-shadow: 0 2px 6px rgba(0,0,0,.35); pointer-events: none; }
+    .label.arriving .tb-dot  { border-color: rgba(49,216,120,.95); }
+    .label.departing .tb-dot { border-color: rgba(56,189,248,.95); }
+    .label.passing .tb-dot   { border-color: rgba(255,210,31,.95); }
+    .lb1 { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.15; text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.8); }
+    .lb1 span { font-weight: 600; color: rgba(255,255,255,.92); }
+    .lb2 { margin-top: 2px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.92); line-height: 1.15; text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.8); }
     .lb2 .ph { font-weight: 900; color: var(--yellow); }
-    .label.arriving .lb2 .ph  { color: #31d878; }
-    .label.departing .lb2 .ph { color: #38bdf8; }
-    .lb2 .cs { font-family: var(--mono); font-weight: 400; font-size: 11px; color: rgba(255,255,255,.5); }
+    .label.arriving .lb2 .ph  { color: #5df0a0; }
+    .label.departing .lb2 .ph { color: #6fd4ff; }
+    .lb2 .cs { font-family: var(--mono); font-weight: 400; font-size: 11px; color: rgba(255,255,255,.7); }
 
     /* Wake turbulence badge */
     .wake-badge {
@@ -1007,6 +1026,12 @@
       if (entry.labelEl) return;
       const el = document.createElement("div");
       el.className = "label";
+      el.innerHTML = '<div class="tb-dot d1"></div><div class="tb-dot d2"></div>' +
+        '<div class="tb-body"><div class="tb-logo nologo"><img alt="" referrerpolicy="no-referrer"><div class="fb">' + PLANE_SVG + '</div></div>' +
+        '<div class="tb-text"><div class="lb1"></div><div class="lb2"></div></div></div>';
+      const img = el.querySelector(".tb-logo img");
+      img.addEventListener("error", () => { el.querySelector(".tb-logo").classList.add("nologo"); });
+      img.addEventListener("load",  () => { el.querySelector(".tb-logo").classList.remove("nologo"); });
       labelsEl.appendChild(el);
       entry.labelEl = el;
       entry.labelHtml = "";
@@ -1045,14 +1070,15 @@
         : 0;
       const tapeFill = `<div class="alt-tape"><div class="alt-tape-fill" style="height:${altPct}%"></div></div>`;
 
-      const emgHtml = isEmg ? squawkHtml : "";
       const who = operatorName(entry);
       const plane = plainPlaneName(entry);
       const alt = typeof n.altFt === "number" ? Math.round(n.altFt / 25) * 25 : null;
       const altTxt = alt === null ? "" : ` · ${alt.toLocaleString("en-US")} ft`;
-      return `<div class="lb1">${who ? esc(who) + " <span>" + esc(plane) + "</span>" : esc(plane)}</div>
-        <div class="lb2"><span class="ph">${doingWord(n)}</span>${routeWords(entry) ? " " + esc(routeWords(entry).trim()) : ""}${altTxt} <span class="cs">${esc(n.callsign)}</span></div>
-        ${emgHtml}`;
+      return {
+        t1: who ? esc(who) + " <span>" + esc(plane) + "</span>" : esc(plane),
+        t2: `<span class="ph">${doingWord(n)}</span>${routeWords(entry) ? " " + esc(routeWords(entry).trim()) : ""}${altTxt} <span class="cs">${esc(n.callsign)}</span>`,
+        iata: airlineIata(entry)
+      };
     }
 
     function measureLabel(entry) {
@@ -1086,50 +1112,64 @@
 
     function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
 
-    // Label placement: never under the top bar, and not on top of another label when a free spot exists.
-    // Tries above the plane, then below, right, left and the four corners; keeps its last spot while that spot is still free.
+    // Bubble placement. The bubble keeps clear of: the top bar, the screen edges, other bubbles, every plane,
+    // the home dot, and the stretch of sky just ahead of its own plane. It prefers to sit behind the plane's
+    // direction of travel and keeps its last spot unless a clearly better one exists (so it does not jump around).
     const TOP_BAR_PX = 26;
+    const BUBBLE_GAP = 42;   // room between plane and bubble for the two trailing dots
     function labelSpot(i, p, w, h) {
-      const d = LABEL_OFFSET_Y_PX;
+      const d = BUBBLE_GAP;
       if (i === 0) return { x: p.x - w / 2, y: p.y - h - d };
       if (i === 1) return { x: p.x - w / 2, y: p.y + d };
-      if (i === 2) return { x: p.x + d + 8, y: p.y - h / 2 };
-      if (i === 3) return { x: p.x - w - d - 8, y: p.y - h / 2 };
-      if (i === 4) return { x: p.x + d, y: p.y - h - d };
-      if (i === 5) return { x: p.x - w - d, y: p.y - h - d };
-      if (i === 6) return { x: p.x + d, y: p.y + d };
-      return { x: p.x - w - d, y: p.y + d };
+      if (i === 2) return { x: p.x + d, y: p.y - h / 2 };
+      if (i === 3) return { x: p.x - w - d, y: p.y - h / 2 };
+      if (i === 4) return { x: p.x + d * 0.7, y: p.y - h - d * 0.7 };
+      if (i === 5) return { x: p.x - w - d * 0.7, y: p.y - h - d * 0.7 };
+      if (i === 6) return { x: p.x + d * 0.7, y: p.y + d * 0.7 };
+      return { x: p.x - w - d * 0.7, y: p.y + d * 0.7 };
     }
+    function rectsHit(ax, ay, aw, ah, r, m) { return ax < r.x + r.w + m && ax + aw + m > r.x && ay < r.y + r.h + m && ay + ah + m > r.y; }
+
     function positionLabel(entry) {
       if (!entry.labelEl || !entry.labelWanted) { entry.labelRect = null; return; }
       const p = map.latLngToContainerPoint(entry.marker.getLatLng());
       const sz = map.getSize();
-      const w = entry.labelW || 156;
-      const h = entry.labelH || 52;
+      const w = entry.labelW || 200;
+      const h = entry.labelH || 50;
       const pad = LABEL_SCREEN_PADDING_PX;
       const minX = pad, maxX = sz.x - w - pad;
       const minY = TOP_BAR_PX + 4, maxY = sz.y - h - pad;
-      const others = [];
-      // Only labels of nearer aircraft count as obstacles, so the nearest plane always gets first choice.
+
+      // Other bubbles (only those of nearer aircraft count, so the nearest plane chooses first).
       const rank = e => (e.n && typeof e.n.homeMi === "number" ? e.n.homeMi + (e.n.homeMi <= OVERHEAD_RADIUS_MI ? 0 : (e.n.phase === "arriving" || e.n.phase === "departing") ? 100 : 200) : 1e9);
+      const bubbles = [], things = [];
       for (const o of aircraftState.values()) {
-        if (o === entry || !o.labelWanted || !o.labelRect || !o.n) continue;
-        if (rank(o) < rank(entry) || (rank(o) === rank(entry) && String(o.n.hex) < String(entry.n.hex))) others.push(o.labelRect);
+        if (o === entry || !o.n) continue;
+        if (o.labelWanted && o.labelRect && (rank(o) < rank(entry) || (rank(o) === rank(entry) && String(o.n.hex) < String(entry.n.hex)))) bubbles.push(o.labelRect);
+        if (o.marker) { const q = map.latLngToContainerPoint(o.marker.getLatLng()); things.push({ x: q.x - 17, y: q.y - 17, w: 34, h: 34 }); }
       }
+      const hp = map.latLngToContainerPoint([HOME.lat, HOME.lon]);
+      things.push({ x: hp.x - 10, y: hp.y - 10, w: 20, h: 20 });
+      // The sky just ahead of this plane (about 90 px along its heading).
+      const hd = toRad(entry.n.headingDeg || 0), fx = Math.sin(hd), fy = -Math.cos(hd);
+      const ahead = { x: Math.min(p.x, p.x + fx * 90) - 14, y: Math.min(p.y, p.y + fy * 90) - 14, w: Math.abs(fx * 90) + 28, h: Math.abs(fy * 90) + 28 };
+      const moving = typeof entry.n.speedKt === "number" && entry.n.speedKt > 25;
+
       const order = [0, 1, 2, 3, 4, 5, 6, 7];
-      if (typeof entry.labelSpotIdx === "number") { order.splice(order.indexOf(entry.labelSpotIdx), 1); order.unshift(entry.labelSpotIdx); }
       let best = null;
       for (const i of order) {
         const c = labelSpot(i, p, w, h);
         const inside = c.x >= minX && c.x <= maxX && c.y >= minY && c.y <= maxY;
         const x = clamp(c.x, minX, Math.max(minX, maxX)), y = clamp(c.y, minY, Math.max(minY, maxY));
-        let hit = 0;
-        for (const r of others) if (x < r.x + r.w + 1 && x + w + 1 > r.x && y < r.y + r.h + 1 && y + h + 1 > r.y) hit++;
-        const score = hit * 10 + (inside ? 0 : 3);
+        let score = inside ? 0 : 3;
+        for (const r of bubbles) if (rectsHit(x, y, w, h, r, 1)) score += 10;
+        for (const r of things)  if (rectsHit(x, y, w, h, r, 0)) score += 4;
+        if (moving && rectsHit(x, y, w, h, ahead, 0)) score += 2.5;
+        if (moving) { const dot = (x + w / 2 - p.x) * fx + (y + h / 2 - p.y) * fy; if (dot > 0) score += 1; }   // prefer behind
+        if (i === entry.labelSpotIdx) score -= 1.2;                                                              // stay put unless clearly better
         if (!best || score < best.score) best = { i, x, y, score };
-        if (score === 0) break;
       }
-      if (best.score >= 10) {          // no free spot: hide this label, the nearer plane keeps its own
+      if (best.score >= 10) {          // no free spot: hide this bubble, the nearer plane keeps its own
         entry.labelRect = null;
         setLabelVisible(entry, false);
         return;
@@ -1138,6 +1178,19 @@
       entry.labelRect = { x: best.x, y: best.y, w, h };
       setLabelVisible(entry, true);
       entry.labelEl.style.transform = `translate3d(${Math.round(best.x)}px,${Math.round(best.y)}px,0)`;
+
+      // Two trailing dots, from the bubble edge toward the plane (big one near the bubble, small one near the plane).
+      const nx = clamp(p.x, best.x, best.x + w), ny = clamp(p.y, best.y, best.y + h);   // nearest point of the bubble to the plane
+      const dx = p.x - nx, dy = p.y - ny, dist = Math.hypot(dx, dy) || 1;
+      const ux = dx / dist, uy = dy / dist;
+      const place = (el, t, size) => {
+        const cx = nx - best.x + ux * Math.min(dist - 12, t), cy = ny - best.y + uy * Math.min(dist - 12, t);
+        el.style.width = el.style.height = size + "px";
+        el.style.left = Math.round(cx - size / 2) + "px";
+        el.style.top  = Math.round(cy - size / 2) + "px";
+      };
+      const d1 = entry.labelEl.querySelector(".d1"), d2 = entry.labelEl.querySelector(".d2");
+      if (d1 && d2) { place(d1, Math.min(9, dist * 0.22), 13); place(d2, Math.min(24, dist * 0.58), 8); }
     }
 
     function updateLabel(entry) {
@@ -1146,15 +1199,26 @@
         setLabelVisible(entry, false);
         return;
       }
-      const html = labelHtml(entry);
-      if (html !== entry.labelHtml) {
-        entry.labelHtml = html;
-        entry.labelEl.innerHTML = html;
+      const parts = labelHtml(entry);
+      const key = parts.t1 + "|" + parts.t2 + "|" + parts.iata;
+      if (key !== entry.labelHtml) {
+        const prevIata = entry.labelIata;
+        entry.labelHtml = key;
+        entry.labelEl.querySelector(".lb1").innerHTML = parts.t1;
+        entry.labelEl.querySelector(".lb2").innerHTML = parts.t2;
+        if (parts.iata !== prevIata) {
+          entry.labelIata = parts.iata;
+          const logo = entry.labelEl.querySelector(".tb-logo"), img = logo.querySelector("img");
+          if (parts.iata) img.src = "https://pics.avs.io/96/96/" + parts.iata + ".png";
+          else { img.removeAttribute("src"); logo.classList.add("nologo"); }
+        }
         measureLabel(entry);
       }
       entry.labelEl.classList.toggle("emergency", !!entry.n.emergency);
-      entry.labelEl.classList.toggle("arriving", phaseKey(entry.n) === "arriving");
-      entry.labelEl.classList.toggle("departing", phaseKey(entry.n) === "departing");
+      const ph = phaseKey(entry.n);
+      entry.labelEl.classList.toggle("arriving", ph === "arriving");
+      entry.labelEl.classList.toggle("departing", ph === "departing");
+      entry.labelEl.classList.toggle("passing", ph !== "arriving" && ph !== "departing");
       setLabelVisible(entry, true);
       positionLabel(entry);
     }
@@ -1338,7 +1402,8 @@
           const info = {
             from: safeText(fr.origin.municipality), to: safeText(fr.destination.municipality),
             fromIcao: safeText(fr.origin.icao_code), toIcao: safeText(fr.destination.icao_code),
-            airline: fr.airline ? safeText(fr.airline.name) : "n/a"
+            airline: fr.airline ? safeText(fr.airline.name) : "n/a",
+            iata: fr.airline && fr.airline.iata ? String(fr.airline.iata).toUpperCase() : ""
           };
           routeCache.set(cs, info);
           const e = aircraftState.get(entry.n.hex);
@@ -1356,6 +1421,20 @@
       if (k === "departing" && r.fromIcao === ROUTE_HOME_ICAO && r.to !== "n/a") return " to " + r.to;
       return "";
     }
+
+    // Airline logo: pics.avs.io serves a logo image by 2-letter airline code.
+    const IATA = { AAL:"AA", DAL:"DL", UAL:"UA", SWA:"WN", JBU:"B6", NKS:"NK", FFT:"F9", AAY:"G4", ASA:"AS", SCX:"SY", MXY:"MX", VXP:"XP",
+      ENY:"MQ", RPA:"YX", SKW:"OO", EDV:"9E", JIA:"OH", PDT:"PT", SIL:"3M", BHS:"UP", CAY:"KX", BWA:"BW", ACA:"AC", ROU:"RV", WJA:"WS",
+      TSC:"TS", POE:"PD", FLE:"F8", SWG:"WG", AVA:"AV", CMP:"CM", AMX:"AM", VOI:"Y4", VIV:"VB", AZU:"AD", DWI:"DM", LAN:"LA", FDX:"FX", UPS:"5X",
+      BAW:"BA", VIR:"VS", AFR:"AF", KLM:"KL", DLH:"LH", IBE:"IB", TAP:"TP", ICE:"FI", EIN:"EI", UAE:"EK", QTR:"QR", THY:"TK", ELY:"LY", AVI:"AV" };
+    function airlineIata(entry) {
+      const cs = entry && entry.n ? safeText(entry.n.callsign) : "";
+      const m = cs.match(/^([A-Z]{3})\d/);
+      if (m && IATA[m[1]]) return IATA[m[1]];
+      const ri = entry && entry.routeInfo && entry.routeInfo.iata;
+      return ri && /^[A-Z0-9]{2}$/.test(ri) ? ri : "";
+    }
+    const PLANE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
 
     function doingWord(n) {
       const k = phaseKey(n);
