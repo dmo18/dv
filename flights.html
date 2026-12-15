@@ -3,8 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 18</title>
+  <title>Live Flights 19</title>
   <!-- Changelog
+  - 19 (2026-12-15): (1) LANDED is only said for a plane that was seen flying in and then touched down. Planes that are
+    just taxiing or parked no longer get a LANDED bubble or a "just landed" line. A landed plane keeps its bubble for
+    2 minutes while it taxis. (2) A plane seen rolling on the runway and then lifting off is always TAKING OFF, and a
+    plane keeps its LANDING or TAKING OFF word unless its height clearly says otherwise (600 ft). (3) The runway
+    direction line now uses take-offs as well as landings. (4) Plane icons are drawn by type: big four engine jet,
+    wide twin jet, airliner, rear engine regional jet, business jet, twin prop, single prop, helicopter, each at its
+    own size.
   - 18 (2026-12-15): (1) lag fix: each plane is projected forward by the age of its position (feed delay plus travel time)
     and by the glide time, so the icon is where the plane really is, and OVERHEAD fires when it is really overhead.
     flights.html?lead=SECONDS tunes the extra feed delay (default 1.2). (2) Landed planes stay on screen for 2 minutes
@@ -922,10 +929,21 @@
 
     function aircraftClass(raw, aircraftInfo) {
       const t = safeText((aircraftInfo && aircraftInfo.icaoType !== "n/a" && aircraftInfo.icaoType) || raw.t).toUpperCase();
-      if (/^H|HELI|EC\d|R44|R66|B06/.test(t))    return "heli";
-      if (/C17|C5|A4|BLCF|AN|IL|C130/.test(t))   return "heavy";
-      if (/A3|A2|B7|B3|E1|E7|CRJ|MD|DC/.test(t)) return "jet";
-      return "prop";
+      const cat = safeText(raw.category).toUpperCase();
+      if (cat === "A7" || /^(H\d|EC\d|R22|R44|R66|B06|B40|B41|B42|B50|AS\d|A109|A119|A139|A169|S76|S92|UH|H500|MD5|MD6|BK17|G2CA)/.test(t)) return "heli";
+      if (/^(B74.|A38.|A34.|C17|A124|IL76|C5M)$/.test(t)) return "quad";
+      if (/^(A30.|A310|A33.|A35.|B76.|B77.|B78.|MD11|DC10)$/.test(t)) return "wide";
+      if (/^(CRJ|E135|E145|E45X|E35L|MD8|MD9|B712|DC9|F100|F70)/.test(t)) return "regional";
+      if (/^(A19N|A20N|A21N|A318|A319|A32|B73|B3[789]M|B75|BCS|E17|E19|E29|E75|B72)/.test(t)) return "narrow";
+      if (/^(C25|C5[0-9]|C65|C68|C70|C75|CL[36]|GL|G150|G280|GALX|ASTR|GA[5-8]|LJ|E50P|E55P|E545|E550|F2TH|F900|FA[5-8]|H25|HA4T|HDJT|PC24|PRM1|BE40|SF50|EA50)/.test(t)) return "bizjet";
+      if (/^(DH8|AT[47]|BE1\d|BE20|BE30|BE9|BE5[58]|BE60|BE76|B350|PA3[014]|PA44|PA23|C3[0-4]\d|C4\d\d|SF34|SW[34]|E120|DHC6|P180|DA42|DA62|C130|C30J|L410|BN2|P68|AC[569]|PAY|D228|J328)/.test(t)) return "twinprop";
+      if (t === "N/A" || !t) {
+        if (cat === "A1") return "single";
+        if (cat === "A2") return "bizjet";
+        if (cat === "A4" || cat === "A5") return "wide";
+        return "narrow";
+      }
+      return "single";
     }
 
     /***********************************************************************
@@ -996,7 +1014,7 @@
      * FEATURE HELPERS
      **********************************************************************/
     function wakeCategory(kind) {
-      if (kind === "heavy") return "H";
+      if (kind === "wide" || kind === "quad") return "H";
       return "";  // medium/light/heli: no badge
     }
 
@@ -1023,23 +1041,32 @@
     /***********************************************************************
      * ICONS
      **********************************************************************/
+    // Top-down outlines by plane type, nose up, drawn in a 64 x 64 box.
+    const KIND_SIZE = { quad: 1.3, wide: 1.2, narrow: 1, regional: .88, bizjet: .78, twinprop: .84, single: .68, heli: .82 };
     function planePath(kind) {
-      if (kind === "heli")  return '<path d="M31 22h2v8h12v4H33v8h-2v-8H19v-4h12zM18 16h28v3H18zM29 42h6l5 9H24z"/>';
-      if (kind === "heavy") return '<path d="M30 3h4c2 0 3 1.5 3 3.4v17l20 10.5c1.5.8 2.1 2.6 1.3 4.1l-1.4 2.5c-.8 1.4-2.5 1.9-3.9 1.2L37 36v9l9 5.5c1 .6 1.4 1.9.8 3l-1 2c-.6 1.2-2 1.7-3.2 1.1L32 52l-10.6 4.6c-1.2.6-2.6.1-3.2-1.1l-1-2c-.6-1.1-.2-2.4.8-3l9-5.5v-9l-16 5.7c-1.4.7-3.1.2-3.9-1.2L5.7 38c-.8-1.5-.2-3.3 1.3-4.1L27 23.4v-17C27 4.5 28 3 30 3z"/>';
-      if (kind === "prop")  return '<path d="M30 5h4c1.6 0 2.7 1.2 2.7 2.8v17.5l17.2 10.4c1.3.8 1.8 2.4 1 3.7l-1.2 2c-.7 1.2-2.3 1.7-3.6 1L36.7 36v8.5l7.2 5.4c.9.7 1.2 2 .6 3l-1 1.7c-.6 1.1-2 1.5-3.1.9L32 51.3l-8.4 4.2c-1.1.6-2.5.2-3.1-.9l-1-1.7c-.6-1-.3-2.3.6-3l7.2-5.4V36l-13.4 7.4c-1.3.7-2.9.2-3.6-1l-1.2-2c-.8-1.3-.3-2.9 1-3.7l17.2-10.4V7.8C27.3 6.2 28.4 5 30 5zM25 16h14v3H25z"/>';
-      return '<path d="M32 4c1.6 0 3.1 1.2 3.1 3.1v18.1l20.1 12.1c1.4.8 2 2.6 1.2 4l-1.5 2.6c-.8 1.4-2.6 1.9-4 1.1L35.1 36.1v9.1l8 6c1 .8 1.3 2.2.7 3.3l-1.2 2c-.7 1.2-2.2 1.6-3.5 1l-7.1-3.6-7.1 3.6c-1.3.6-2.8.2-3.5-1l-1.2-2c-.6-1.1-.3-2.5.7-3.3l8-6v-9.1L13.2 45.1c-1.4.8-3.2.3-4-1.1l-1.5-2.6c-.8-1.4-.2-3.2 1.2-4l20.1-12.1V7.1C28.9 5.2 30.4 4 32 4z"/>';
+      const both = d => d + '<g transform="matrix(-1 0 0 1 64 0)">' + d + '</g>';
+      const body = (hw, top, tail) => `<path d="M32 ${top}C${32 + hw * .8} ${top} ${32 + hw} ${top + 5} ${32 + hw} ${top + 9}V${tail - 11}C${32 + hw} ${tail - 6} ${32 + hw * .4} ${tail - 1} 32 ${tail}C${32 - hw * .4} ${tail - 1} ${32 - hw} ${tail - 6} ${32 - hw} ${tail - 11}V${top + 9}C${32 - hw} ${top + 5} ${32 - hw * .8} ${top} 32 ${top}Z"/>`;
+      if (kind === "heli") return '<rect x="30.6" y="36" width="2.8" height="22" rx="1"/><rect x="26.5" y="56" width="11" height="2.4" rx="1" stroke-width="1.2"/><ellipse cx="32" cy="29" rx="7.5" ry="11.5"/>' +
+        '<g stroke-width="1.1" fill-opacity=".9"><rect x="30.7" y="2" width="2.6" height="54" rx="1.3" transform="rotate(45 32 29)"/><rect x="30.7" y="2" width="2.6" height="54" rx="1.3" transform="rotate(-45 32 29)"/></g>';
+      if (kind === "single") return both('<path d="M29 19L3 20.5V27L29 28.5Z"/><path d="M30.5 49L22.5 50.5V55L30.5 55.5Z"/>') + body(4, 8, 58) + '<rect x="23.5" y="6" width="17" height="2" rx="1" stroke-width="1.1"/>';
+      if (kind === "twinprop") return both('<path d="M29.5 24L4 27V31.5L29.5 33Z"/><path d="M30.5 52.5L21 55V58.5H30.5Z"/><rect x="15.5" y="19.5" width="5" height="13" rx="2.3"/><rect x="11.5" y="18" width="13" height="1.8" rx=".9" stroke-width="1.1"/>') + body(3.3, 3, 62);
+      if (kind === "bizjet") return both('<path d="M29.5 28L9 46V49.5L29.5 39.5Z"/><path d="M30.5 54L23 60.5V62.5L31 60Z"/><rect x="23.6" y="42" width="4.6" height="8.5" rx="2.2"/>') + body(3.2, 3, 62);
+      if (kind === "regional") return both('<path d="M29.5 30L8 44.5V48L29.5 40.5Z"/><path d="M30.5 55L22 60V62.5L31 60.5Z"/><rect x="23.4" y="44" width="4.8" height="9.5" rx="2.3"/>') + body(3.1, 2.5, 62);
+      if (kind === "wide") return both('<path d="M28 22L1 42V47L28 37.5Z"/><path d="M29 52L17 60V63L30 59Z"/><rect x="14.6" y="24" width="6.6" height="11.5" rx="3.2"/>') + body(4.7, 1.5, 63);
+      if (kind === "quad") return both('<path d="M28 22L1 42V47L28 37.5Z"/><path d="M29 52L17 60V63L30 59Z"/><rect x="16.2" y="22.5" width="6" height="10.5" rx="3"/><rect x="6.6" y="30.5" width="5.6" height="9.5" rx="2.8"/>') + body(4.9, 1.5, 63);
+      return both('<path d="M29 24L5 41V45.5L29 37.5Z"/><path d="M30 51L20.5 58.5V61L30.5 57.5Z"/><rect x="17.3" y="26.5" width="5.2" height="9.5" rx="2.5"/>') + body(3.7, 2.5, 62);
     }
 
     function makePlaneDivIcon(headingDeg, kind, color, glow, scale, opacity, emergency, ground, retainedGround) {
       const h = typeof headingDeg === "number" ? headingDeg : 0;
-      const s = typeof scale   === "number" ? scale   : 1;
+      const s = (typeof scale === "number" ? scale : 1) * (KIND_SIZE[kind] || 1);
       const o = typeof opacity === "number" ? opacity : 1;
       const cls = `plane-wrap${emergency ? " emergency" : ""}${ground ? " ground" : ""}${retainedGround ? " retained-ground" : ""}`;
       const glowStyle = ENABLE_PLANE_GLOW ? `--planeGlow:${glow};` : "";
       // Outer div is 56x56 so scale() transform never clips against iconSize boundary.
       return L.divIcon({
         className: "",
-        html: `<div style="width:56px;height:56px;display:grid;place-items:center;overflow:visible"><div class="${cls}" style="${glowStyle}opacity:${o};transform:rotate(${h}deg) scale(${s})"><svg class="plane-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="${color}" stroke="rgba(0,0,0,.70)" stroke-width="2.5">${planePath(kind)}</g></svg></div></div>`,
+        html: `<div style="width:56px;height:56px;display:grid;place-items:center;overflow:visible"><div class="${cls}" style="${glowStyle}opacity:${o};transform:rotate(${h}deg) scale(${s})"><svg class="plane-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g fill="${color}" stroke="rgba(0,0,0,.75)" stroke-width="2" stroke-linejoin="round">${planePath(kind)}</g></svg></div></div>`,
         iconSize: [56, 56],
         iconAnchor: [28, 28]
       });
@@ -1338,15 +1365,14 @@
       entry.n.motion = "ground";
       entry.n.altFt = 0;
       entry.n.vrateFpm = null;
-      entry.retainedGroundSince = nowMs;
-      logEvent("landed", entry);
+      entry.retainedGroundSince = entry.landedAt || nowMs;
+      if (!entry.landedAt) { entry.landedAt = nowMs; logEvent("landed", entry); }
       entry.history = entry.history.slice(-1);
       updateTrail(entry, motionColor("ground"));
       entry.iconDirty = true;
-      const kind = entry.lastKind || "jet";
+      const kind = entry.lastKind || "narrow";
       entry.marker.setIcon(makePlaneDivIcon(entry.n.headingDeg, kind, motionColor("ground"), motionGlow("ground"), .82, .58, false, true, true));
       entry.marker.setZIndexOffset(640);
-      if (entry.labelEl) setLabelVisible(entry, false);
     }
 
     function pruneStale(nowMs) {
@@ -1438,7 +1464,7 @@
       if (kind === "heli") return "Helicopter";
       const d = safeText(raw.desc);
       if (d !== "n/a") return d.length > 24 ? d.slice(0, 24) : d;
-      if (t !== "N/A") return (kind === "prop" ? "Small plane " : "Jet ") + t;
+      if (t !== "N/A") return ((kind === "single" || kind === "twinprop") ? "Small plane " : "Jet ") + t;
       return "Aircraft";
     }
     // Who is flying it, in words. Empty when unknown.
@@ -1510,7 +1536,7 @@
       // No usable route on file: a departure at least says which way it is heading.
       if ((!r || !(r.fromIcao === ROUTE_HOME_ICAO || r.toIcao === ROUTE_HOME_ICAO)) && k === "departing" && typeof entry.n.altFt === "number" && entry.n.altFt > 300) return " heading " + compassWord(entry.n.headingDeg);
       if (!r) return "";
-      if ((k === "arriving" || (k === "ground" && entry.n.retainedGround)) && r.toIcao === ROUTE_HOME_ICAO && r.from !== "n/a") return " from " + r.from;
+      if ((k === "arriving" || (k === "ground" && (entry.n.retainedGround || entry.n.landed))) && r.toIcao === ROUTE_HOME_ICAO && r.from !== "n/a") return " from " + r.from;
       if (k === "departing" && r.fromIcao === ROUTE_HOME_ICAO && r.to !== "n/a") return " to " + r.to;
       return "";
     }
@@ -1531,7 +1557,7 @@
 
     function doingWord(n) {
       const k = phaseKey(n);
-      return k === "arriving" ? "LANDING" : k === "departing" ? "TAKING OFF" : k === "ground" ? (n.retainedGround ? "LANDED" : "ON GROUND") : "PASSING";
+      return k === "arriving" ? "LANDING" : k === "departing" ? "TAKING OFF" : k === "ground" ? ((n.retainedGround || n.landed) ? "LANDED" : "ON GROUND") : "PASSING";
     }
 
     function airlineNameText(entry) {
@@ -1553,9 +1579,29 @@
     /***********************************************************************
      * AIRCRAFT UPSERT
      **********************************************************************/
+    // What we already know about this plane decides the words: only a plane seen flying in can be "landed",
+    // and a plane seen rolling on the ground and then lifting off is taking off.
+    function applyHistory(e, n, nowMs) {
+      const alt = typeof n.altFt === "number" ? n.altFt : null;
+      const recentLanding = e.landedAt && nowMs - e.landedAt < RETAIN_RECENT_GROUND_MS;
+      if (!n.ground && recentLanding && (alt === null || alt < 400)) { n.ground = true; n.motion = "ground"; n.phase = "ground"; }
+      if (n.ground) {
+        if (e.sawAir && !e.landedAt && e.airPhase !== "departing") { e.landedAt = nowMs; e.landedNew = true; }
+        n.landed = !!(e.landedAt && nowMs - e.landedAt < RETAIN_RECENT_GROUND_MS);
+        return;
+      }
+      const near = n.aptMi <= KFLL_TRAFFIC_RADIUS_MI && alt !== null && alt <= 5000;
+      if (!near) { e.lock = null; return; }
+      if (!e.sawAir && e.sawGround) { e.lock = "departing"; e.lockAlt = alt; }
+      if (e.lock === "arriving") { e.lockAlt = Math.min(e.lockAlt, alt); if (alt < e.lockAlt + 600) n.phase = "arriving"; else e.lock = null; }
+      else if (e.lock === "departing") { e.lockAlt = Math.max(e.lockAlt, alt); if (alt > e.lockAlt - 600) n.phase = "departing"; else e.lock = null; }
+      if (!e.lock && (n.phase === "arriving" || n.phase === "departing")) { e.lock = n.phase; e.lockAlt = alt; }
+    }
+
     function upsertAircraft(n, nowMs) {
       // An arriving or departing plane keeps that word through a brief level stretch.
       const prev = aircraftState.get(n.hex);
+      if (prev && prev.n) applyHistory(prev, n, nowMs);
       if (prev && prev.n && n.phase === "passing" && !n.ground && n.aptMi <= KFLL_TRAFFIC_RADIUS_MI &&
           (prev.n.phase === "arriving" || prev.n.phase === "departing")) n.phase = prev.n.phase;
       const color = motionColor(phaseKey(n));
@@ -1591,6 +1637,8 @@
 
       entry.n = n;
       entry.lastSeenTs = nowMs;
+      if (n.ground) { if (!entry.sawAir) entry.sawGround = true; } else { entry.sawAir = true; entry.airPhase = n.phase; }
+      if (entry.landedNew) { entry.landedNew = false; logEvent("landed", entry); }
       ensureRoute(entry);
       if (!entry.loggedDep && n.phase === "departing" && !n.ground && n.aptMi < 4 && typeof n.altFt === "number" && n.altFt < 2500) { entry.loggedDep = true; logEvent("took off", entry); }
       entry.marker.setLatLng(n.glideLatLng || n.latLng);
@@ -1647,7 +1695,7 @@
       const eligible = entries.filter(e => {
         const n = e.n;
         if (!n) return false;
-        if (n.ground && !(n.retainedGround && !e.landedFadeStart)) return false;
+        if (n.ground && !((n.retainedGround || n.landed) && !e.landedFadeStart)) return false;
         if (typeof n.altFt === "number" && n.altFt > LABEL_ONLY_BELOW_FT) return false;
         try { if (!map.getBounds().contains(n.latLng)) return false; } catch (_) {}   // only planes on screen
         return true;
@@ -1713,7 +1761,7 @@
       recent.forEach(x => sl.push({ key: "ev" + x.ts + x.type, html: `<span class="tev">${x.type === "landed" ? "JUST LANDED" : "JUST TOOK OFF"}</span> ${esc([x.who, x.route].filter(Boolean).join(" "))} <span class="tdim">${agoText(x.ts)}</span>` }));
 
       // Which way are planes landing? East-bound arrivals use runway 10 and come in over the west side (your side).
-      const heads = events.filter(x => x.type === "landed" && Date.now() - x.ts < 30 * 60000).map(x => x.hdg).concat(arr.map(e => e.n.headingDeg));
+      const heads = events.filter(x => Date.now() - x.ts < 30 * 60000).map(x => x.hdg).concat(arr.map(e => e.n.headingDeg), dep.filter(e => e.n.aptMi < 4).map(e => e.n.headingDeg));
       let east = 0, west = 0;
       heads.forEach(h => { if (angleDiff(h, 95) < 50) east++; else if (angleDiff(h, 275) < 50) west++; });
       if (east + west > 0) {
@@ -1942,7 +1990,7 @@
 
         for (const [hex, entry] of aircraftState.entries()) {
           if (visibleHexes.has(hex)) continue;
-          if (SHOW_GROUND_AIRCRAFT && likelyJustLanded(entry)) {
+          if (SHOW_GROUND_AIRCRAFT && entry.sawAir && entry.airPhase !== "departing" && likelyJustLanded(entry)) {
             convertToRetainedGround(entry, nowMs);
             continue;
           }
