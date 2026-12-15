@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>v4 Weather</title>
+<title>v5 Weather</title>
 <!-- Changelog
+  - 5 (2026-12-15): fix for v4. In a bigger zone the boxes stretched but the text stayed small and the page looked
+    empty. Now the whole design scales as one piece: it is laid out at the original 225 px height and zoomed to fit
+    the zone, so a taller zone shows everything bigger, not emptier. Width still stretches when the zone is wide.
   - 4 (2026-12-15): the page now fills whatever height its Yodeck zone is, as well as the width (v3 did width only).
     The layout stretches: the alert bar stays its own height on top, then the now column on the left and, on the
     right, the 24 hour chart over the 10 days, all growing to fill the space. The chart redraws to the height it is
@@ -28,7 +31,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#03060b;color:#f2f6fb;
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-#app{position:relative;width:100%;height:100%;min-height:150px;overflow:hidden;display:flex;flex-direction:column}
+#app{position:absolute;left:0;top:0;width:714px;height:225px;overflow:hidden;display:flex;flex-direction:column;transform-origin:0 0}
 .mut{color:#9fb2cc}.cy{color:#68ddff}.yl{color:#ffd05d}.rd{color:#ff8a80}.gr{color:#45e59a}.or{color:#ffb14a}
 b{color:#fff;font-weight:700}
 svg{display:block}
@@ -364,11 +367,25 @@ function tickClock() {
 }
 
 S.aqi = null;
+fitZone();   // size first, so the first drawing uses the right space
 // Show the last good forecast at once (if it is under 3 hours old) while the fresh one loads.
 try { var keep = JSON.parse(localStorage.getItem("weather.last") || "null"); if (keep && keep.om && Date.now() - keep.at < 3 * 3600000) { S.om = keep.om; S.omAt = keep.at; drawAll(); } } catch (e) {}
 tickClock(); setInterval(tickClock, 15000);
 loadForecast(); loadObs(); loadAlerts().then(rotateBar); loadExtras(); loadTropics();
-window.addEventListener("resize", drawAll);
+// Lay the page out at the design height (225 px) and zoom it to fill the zone, so text grows with the zone.
+// Width: whatever is left at that zoom (at least 480 px of design width), so wide zones still stretch.
+function fitZone() {
+  var W = window.innerWidth || 714, H = window.innerHeight || 225;
+  var s = Math.min(H / 225, W / 480);
+  if (!(s > 0)) s = 1;
+  var app = $("app");
+  app.style.width = (W / s) + "px";
+  app.style.height = (H / s) + "px";
+  app.style.transform = "scale(" + s + ")";
+}
+fitZone();
+var fitT = 0;
+window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(function () { fitZone(); drawAll(); }, 120); });
 setInterval(function () { loadForecast(); loadObs(); }, CONFIG.forecastMs);
 setInterval(loadAlerts, CONFIG.alertsMs);
 setInterval(function () { loadExtras(); loadTropics(); }, CONFIG.extrasMs);
