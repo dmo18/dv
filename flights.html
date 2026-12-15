@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 14</title>
+  <title>Live Flights 15</title>
   <!-- Changelog
+  - 15 (2026-12-15): shows where a flight is coming from or going to ("LANDING from Boston", "TAKING OFF to Atlanta").
+    Looked up once per flight number at adsbdb.com (free, no key). That list can be out of date, so a city is shown only
+    when the listed route really starts or ends at Fort Lauderdale and matches what the plane is doing.
   - 14 (2026-12-15): plane labels are now a small two-line tag in plain words: airline and plane name (Cessna Citation jet,
     not C25B), then LANDING, TAKING OFF or PASSING with the height. No logo, speed, tail number or distance. The top bar
     uses the same plain names.
@@ -1048,7 +1051,7 @@
       const alt = typeof n.altFt === "number" ? Math.round(n.altFt / 25) * 25 : null;
       const altTxt = alt === null ? "" : ` · ${alt.toLocaleString("en-US")} ft`;
       return `<div class="lb1">${who ? esc(who) + " <span>" + esc(plane) + "</span>" : esc(plane)}</div>
-        <div class="lb2"><span class="ph">${doingWord(n)}</span>${altTxt} <span class="cs">${esc(n.callsign)}</span></div>
+        <div class="lb2"><span class="ph">${doingWord(n)}</span>${routeWords(entry) ? " " + esc(routeWords(entry).trim()) : ""}${altTxt} <span class="cs">${esc(n.callsign)}</span></div>
         ${emgHtml}`;
     }
 
@@ -1311,9 +1314,49 @@
       if (m && OPERATORS[m[1]]) return OPERATORS[m[1]];
       const own = safeText(entry.n.raw && entry.n.raw.ownOp);
       if (own !== "n/a" && own.length <= 22) return own;
+      const ra = entry.routeInfo && entry.routeInfo.airline;
+      if (ra && ra !== "n/a") return ra.replace(/\s+(Airlines|Airways|Air Lines)$/i, "").slice(0, 22);
       if (/^N\d/.test(cs)) return "Private";
       return "";
     }
+    // ---- route lookup (where from / where to), once per flight number ----
+    const ROUTE_HOME_ICAO = "KFLL";
+    const routeCache = new Map();   // callsign -> { from, to, fromIcao, toIcao, airline } or null (unknown)
+    let routeBusy = 0;
+    function ensureRoute(entry) {
+      const cs = entry && entry.n ? entry.n.callsign : "";
+      if (!/^[A-Z]{3}\d{1,4}[A-Z]?$/.test(cs) || entry.n.ground) return;
+      if (routeCache.has(cs)) { entry.routeInfo = routeCache.get(cs); return; }
+      if (routeBusy >= 2) return;                 // try again on a later update
+      routeBusy++;
+      routeCache.set(cs, null);
+      fetchWithTimeout("https://api.adsbdb.com/v0/callsign/" + encodeURIComponent(cs), 8000)
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          const fr = d && d.response && d.response.flightroute;
+          if (!fr || !fr.origin || !fr.destination) return;
+          const info = {
+            from: safeText(fr.origin.municipality), to: safeText(fr.destination.municipality),
+            fromIcao: safeText(fr.origin.icao_code), toIcao: safeText(fr.destination.icao_code),
+            airline: fr.airline ? safeText(fr.airline.name) : "n/a"
+          };
+          routeCache.set(cs, info);
+          const e = aircraftState.get(entry.n.hex);
+          if (e) { e.routeInfo = info; scheduleVisualUpdate(); }
+        })
+        .catch(() => { routeCache.delete(cs); })   // network trouble: allow a later retry
+        .finally(() => { routeBusy--; });
+      if (routeCache.size > 600) routeCache.delete(routeCache.keys().next().value);
+    }
+    // " from Boston" or " to Atlanta", only when the listed route fits what the plane is doing at KFLL.
+    function routeWords(entry) {
+      const r = entry.routeInfo, k = phaseKey(entry.n);
+      if (!r) return "";
+      if (k === "arriving"  && r.toIcao === ROUTE_HOME_ICAO && r.from !== "n/a") return " from " + r.from;
+      if (k === "departing" && r.fromIcao === ROUTE_HOME_ICAO && r.to !== "n/a") return " to " + r.to;
+      return "";
+    }
+
     function doingWord(n) {
       const k = phaseKey(n);
       return k === "arriving" ? "LANDING" : k === "departing" ? "TAKING OFF" : k === "ground" ? "ON GROUND" : "PASSING";
@@ -1376,6 +1419,7 @@
 
       entry.n = n;
       entry.lastSeenTs = nowMs;
+      ensureRoute(entry);
       entry.marker.setLatLng(n.latLng);
       entry.marker.setZIndexOffset(n.emergency ? 1200 : (n.ground ? 650 : 900));
 
@@ -1459,7 +1503,7 @@
     function shortPlane(e, withAlt) {
       const who = operatorName(e);
       const alt = typeof e.n.altFt === "number" ? (Math.round(e.n.altFt / 25) * 25).toLocaleString("en-US") + " ft" : "";
-      return esc([who, plainPlaneName(e), withAlt ? alt : ""].filter(Boolean).join(" "));
+      return esc([who, plainPlaneName(e), routeWords(e).trim(), withAlt ? alt : ""].filter(Boolean).join(" "));
     }
     function updateTicker() {
       if (feedFailStreak >= 2) return; // keep the feed message visible
