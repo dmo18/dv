@@ -1221,6 +1221,8 @@
     }
     function layoutLabels() {
       const placed = [];
+      // A bubble that is no longer wanted (its plane is fading out) goes now, not at the next feed update.
+      for (const e of aircraftState.values()) if (e.labelEl && !e.labelWanted && e.labelEl.classList.contains("visible")) { e.labelRect = null; setLabelVisible(e, false); }
       const list = Array.from(aircraftState.values()).filter(e => e.n && e.labelEl && e.labelWanted).sort((a, b) => labelPriority(a) - labelPriority(b));
       for (const e of list) { positionLabel(e, placed); if (e.labelRect) placed.push(e.labelRect); }
     }
