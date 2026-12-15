@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 19</title>
+  <title>Live Flights 20</title>
   <!-- Changelog
+  - 20 (2026-12-15): checked against real KFLL traffic (landings, take-offs and taxiing planes all read correctly).
+    A landed plane's icon is now bigger and brighter so it is easy to see inside its ring. Gulfstream G700 and G800
+    are named.
   - 19 (2026-12-15): (1) LANDED is only said for a plane that was seen flying in and then touched down. Planes that are
     just taxiing or parked no longer get a LANDED bubble or a "just landed" line. A landed plane keeps its bubble for
     2 minutes while it taxis. (2) A plane seen rolling on the runway and then lifting off is always TAKING OFF, and a
@@ -1371,7 +1374,7 @@
       updateTrail(entry, motionColor("ground"));
       entry.iconDirty = true;
       const kind = entry.lastKind || "narrow";
-      entry.marker.setIcon(makePlaneDivIcon(entry.n.headingDeg, kind, motionColor("ground"), motionGlow("ground"), .82, .58, false, true, true));
+      entry.marker.setIcon(makePlaneDivIcon(entry.n.headingDeg, kind, motionColor("ground"), motionGlow("ground"), 1, .9, false, true, false));
       entry.marker.setZIndexOffset(640);
     }
 
@@ -1442,7 +1445,7 @@
       AT43:"ATR turboprop", AT45:"ATR turboprop", AT72:"ATR turboprop", AT75:"ATR turboprop", AT76:"ATR turboprop", DH8D:"Dash 8 turboprop", DH8C:"Dash 8 turboprop", SF34:"Saab 340 turboprop",
       C25A:"Cessna Citation jet", C25B:"Cessna Citation jet", C25C:"Cessna Citation jet", C25M:"Cessna Citation jet", C510:"Cessna Citation jet", C525:"Cessna Citation jet", C550:"Cessna Citation jet",
       C560:"Cessna Citation jet", C56X:"Cessna Citation jet", C680:"Cessna Citation jet", C68A:"Cessna Citation jet", C700:"Cessna Citation jet", C750:"Cessna Citation jet",
-      GLF4:"Gulfstream jet", GLF5:"Gulfstream jet", GLF6:"Gulfstream jet", GA5C:"Gulfstream jet", GA6C:"Gulfstream jet", G280:"Gulfstream jet", GALX:"Gulfstream jet", G150:"Gulfstream jet",
+      GLF4:"Gulfstream jet", GLF5:"Gulfstream jet", GLF6:"Gulfstream jet", GA5C:"Gulfstream jet", GA6C:"Gulfstream jet", GA7C:"Gulfstream jet", GA8C:"Gulfstream jet", G280:"Gulfstream jet", GALX:"Gulfstream jet", G150:"Gulfstream jet",
       GLEX:"Bombardier Global jet", GL5T:"Bombardier Global jet", GL7T:"Bombardier Global jet", CL30:"Challenger jet", CL35:"Challenger jet", CL60:"Challenger jet",
       LJ31:"Learjet", LJ35:"Learjet", LJ40:"Learjet", LJ45:"Learjet", LJ55:"Learjet", LJ60:"Learjet", LJ75:"Learjet",
       E50P:"Phenom jet", E55P:"Phenom jet", E545:"Embraer Praetor jet", E550:"Embraer Praetor jet", E35L:"Embraer Legacy jet",
@@ -1607,8 +1610,8 @@
       const color = motionColor(phaseKey(n));
       const glow  = motionGlow(phaseKey(n));
       const kind  = aircraftClass(n.raw, null);
-      const scale = altitudeScale(n.altFt, n.ground);
-      const opacity = altitudeOpacity(n.altFt, n.ground);
+      const scale = n.landed ? 1 : altitudeScale(n.altFt, n.ground);
+      const opacity = n.landed ? 1 : altitudeOpacity(n.altFt, n.ground);
 
       let entry = aircraftState.get(n.hex);
 
