@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>v2 Fire Rescue</title>
+<title>v3 Fire Rescue</title>
 <!-- Changelog
+  - 3 (2026-12-16): (1) NEW tag on calls less than 5 minutes old; a new call within the NEAR distance goes to the
+    top and the page jumps straight to it. (2) The closest open call stays pinned at the top while the rest fade
+    through below it. (3) Busy meter at the bottom: Fort Lauderdale Fire Rescue calls in the last hour compared with
+    the usual rate (worked out from the city's own recent calls). (4) Shorter cycle: highway crashes that are
+    cleared, more than 2 hours old or more than 8 miles away (was 12) are left out, and only the last hour of finished city calls is shown (up to 4, and only on quiet
+    nights). Pages change every 7 seconds. Each truck list fits on one line: trucks still working are named with
+    what they are doing, the ones finished are counted ("+2 done").
   - 2 (2026-12-16): made for the 320 x 225 Yodeck zone with bigger text, and it still scales to any zone size. When
     there are more calls than fit, the list shows one page at a time and fades to the next page every 8 seconds, so
     everything gets shown. Home point corrected to the real house (it was about half a mile off); the house is in
@@ -26,6 +33,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#03060b;color:#f2f6f
 #top .t{color:#68ddff;text-transform:uppercase}
 #top .n{margin-left:auto;color:#ffd05d}
 #top .pg{margin-left:6px;color:#9fb2cc;font-weight:700}
+#pin{flex:0 0 auto;border-bottom:2px solid #34495f}
+#pin .c{border-bottom:0}
+.tag.nw{background:#45e59a}
+#foot .busy{color:#ffb14a;font-weight:700}#foot .calm{color:#45e59a;font-weight:700}
 #body{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}
 #win{position:absolute;left:0;right:0;top:0;overflow:hidden;transition:opacity .45s linear}
 #win.out{opacity:0}
@@ -40,7 +51,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#03060b;color:#f2f6f
 .l1 .ag{margin-left:auto;padding-left:6px;color:#9fb2cc;font-weight:700;font-size:12px}
 .l2{font-size:12.5px;color:#d6e1ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px}
 .l2 .d{color:#68ddff;font-weight:800}
-.u{font-size:12px;line-height:15px;color:#9fb2cc}
+.u{font-size:12px;line-height:15px;color:#9fb2cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .u b{color:#fff;font-weight:700}
 .u .hs{color:#ffb14a}.u .sc{color:#45e59a}.u .bad{color:#ff8a80;font-weight:700}
 .src{font-size:9.5px;font-weight:800;letter-spacing:.4px;color:#9fb2cc;margin-right:4px}
@@ -57,6 +68,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#03060b;color:#f2f6f
 <body>
 <div id="app">
   <div id="top"><span class="t">911 near home</span><span class="n" id="cnt"></span><span class="pg" id="pg"></span></div>
+  <div id="pin"></div>
   <div id="body"><div id="win"><div id="list"><div class="msg">Loading...</div></div></div></div>
   <div id="foot"></div>
 </div>
@@ -65,11 +77,14 @@ var Q = new URLSearchParams(location.search);
 var CONFIG = {
   home: [26.060408, -80.187772],   // the house (Broward County address point); ems.html?home=LAT,LON overrides
   nearMi: 1.5,                     // ?near=MILES
-  hwMi: 12,                        // highway patrol crashes within this many miles
+  hwMi: 8,                         // highway patrol crashes within this many miles
   pollMs: 45000,
   hwPollMs: 120000,
-  pageMs: 8000,
-  keepClearedMin: 120,
+  pageMs: 7000,
+  keepClearedMin: 60,
+  keepCleared: 4,
+  newMin: 5,
+  hwMaxAgeMin: 120,
   calls: "https://gis-it.fortlauderdale.gov/arcgis/rest/services/CommunityDashboard/LayersCommDash/MapServer/0/query",
   units: "https://gis-it.fortlauderdale.gov/arcgis/rest/services/FROpDashboard/LayersforDigitalSignage/MapServer/",
   fhp: "https://trafficincidents.flhsmv.gov/SmartWebClient/CADrss.aspx",
@@ -89,7 +104,7 @@ function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function 
 function title(s) { return String(s || "").toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }).replace(/\b(Nw|Ne|Sw|Se|Us|Sr|Fl|I)\b/g, function (c) { return c.toUpperCase(); }).replace(/(\d)(St|Nd|Rd|Th)\b/g, function (m, d, x) { return d + x.toLowerCase(); }); }
 function hm(ms) { var t = new Date(ms); return ((t.getHours() + 11) % 12 + 1) + ":" + ("0" + t.getMinutes()).slice(-2); }
 
-var S = { calls: null, units: {}, unitsOk: false, free: [], lastOk: 0, err: "", hw: null, hwOk: 0, hwErr: "" };
+var S = { calls: null, units: {}, unitsOk: false, free: [], lastOk: 0, err: "", hw: null, hwOk: 0, hwErr: "", seen: null };
 
 /* ---------- plain words ---------- */
 var CALL_TYPE = {
@@ -223,6 +238,7 @@ function parseFhp(xml) {
   var out = [];
   for (var i = 0; i < items.length; i++) {
     var d = (items[i].getElementsByTagName("description")[0] || {}).textContent || "";
+    var num = (((items[i].getElementsByTagName("title")[0] || {}).textContent || "").match(/:\s*(\S+)/) || [])[1] || "";
     var f = {};
     d.split(/<br\s*\/?>/i).forEach(function (p) { var k = p.indexOf(":"); if (k > 0) f[p.slice(0, k).trim()] = p.slice(k + 1).trim(); });
     var lat = Number(f.Latitude), lon = Number(f.Longitude);
@@ -234,10 +250,12 @@ function parseFhp(xml) {
     var tm = String(f["CAD Date"] || "").match(/(\d+)\/(\d+)\/(\d+)\s+(\d+):(\d+):(\d+)\s*(AM|PM)/i);
     var t = Date.now();
     if (tm) { var hh = Number(tm[4]) % 12 + (/PM/i.test(tm[7]) ? 12 : 0); t = floridaTime(+tm[3], tm[1] - 1, +tm[2], hh, +tm[5], +tm[6]); }
+    var ln = lanes(f.Remarks);
+    if (ln === "road clear now" || Date.now() - t > CONFIG.hwMaxAgeMin * 60000) continue;
     out.push({
-      kind: "hw", id: "h" + i + "_" + lat, t: t, open: true, type: ty.txt, ty: ty, lat: lat, lon: lon,
+      kind: "hw", id: "h" + (num || i + "_" + lat), t: t, open: true, type: ty.txt, ty: ty, lat: lat, lon: lon,
       where: road(f.Location) + (f.City ? " (" + title(f.City) + ")" : ""),
-      lanes: lanes(f.Remarks), arrived: !!f["Arrived Time"], dispatched: !!f["Dispatched Time"]
+      lanes: ln, arrived: !!f["Arrived Time"], dispatched: !!f["Dispatched Time"]
     });
   }
   return out;
@@ -266,16 +284,20 @@ function cityRow(c, d, near) {
   var where = [c.place, c.street].filter(Boolean).join(", ") || "Location not given";
   var h = '<div class="c' + (c.open ? " on" : " off") + (near && c.open ? " near" : "") + '"><div class="l1">';
   if (c.open && near) h += '<span class="tag">NEAR</span>';
+  if (c.open && isNew(c)) h += '<span class="tag nw">NEW</span>';
   h += '<span class="ty">' + esc(c.type) + (c.open ? "" : " (over)") + '</span><span class="ag">' + esc(ago(c.t)) + '</span></div>';
   h += '<div class="l2">' + (d ? '<span class="d">' + miTxt(d) + "</span> " : "") + esc(where) + "</div>";
   if (c.open && c.units.length) {
-    h += '<div class="u"><span class="src">FTL FIRE</span>' + c.units.map(function (u) {
+    var busy = [], gone = 0;
+    c.units.forEach(function (u) {
       var st = unitStatus(S.units[u]);
-      var p = "<b>" + esc(unitKind(u)) + "</b> " + esc(u);
-      if (st && st.txt) p += ' <span class="' + st.cls + '">' + esc(st.txt) + (st.sec > 90 ? " " + esc(mins(st.sec)) : "") + "</span>";
-      else if (S.unitsOk) p += " done";
-      return p;
-    }).join(" &middot; ") + "</div>";
+      if (!(st && st.txt) && S.unitsOk) { gone++; return; }
+      var p = "<b>" + esc(unitKind(u)) + "</b>";
+      if (st && st.txt) p += ' <span class="' + st.cls + '">' + esc(st.txt.replace("taking patient to hospital", "to hospital")) + (st.sec > 90 ? " " + esc(mins(st.sec)) : "") + "</span>";
+      busy.push(p);
+    });
+    if (gone) busy.push(busy.length ? "+" + gone + " done" : (gone > 1 ? "all " + gone + " units done" : "unit done"));
+    h += '<div class="u"><span class="src">FTL FIRE</span>' + busy.join(" &middot; ") + "</div>";
   } else if (c.open) {
     h += '<div class="u"><span class="src">FTL FIRE</span>no truck assigned yet</div>';
   }
@@ -284,6 +306,7 @@ function cityRow(c, d, near) {
 function hwRow(c, d, near) {
   var h = '<div class="c hw' + (near ? " near" : "") + '"><div class="l1">';
   if (near) h += '<span class="tag">NEAR</span>';
+  if (isNew(c)) h += '<span class="tag nw">NEW</span>';
   h += '<span class="ty">' + esc(c.type) + '</span><span class="ag">' + esc(ago(c.t)) + '</span></div>';
   h += '<div class="l2"><span class="d">' + miTxt(d) + "</span> " + esc(c.where) + "</div>";
   var st = c.arrived ? '<span class="sc">trooper on scene</span>' : c.dispatched ? "trooper on the way" : "reported";
@@ -293,6 +316,21 @@ function hwRow(c, d, near) {
 }
 
 var P = { tops: [], ends: [], i: 0, sig: "" };
+function isNew(c) { return Date.now() - c.t < CONFIG.newMin * 60000; }
+/* Busy meter: city calls in the last hour against the usual hourly rate of the calls before it. */
+function busyMeter() {
+  if (!S.calls || !S.calls.length) return "";
+  var now = Date.now(), last = 0, oldest = now;
+  S.calls.forEach(function (c) { if (now - c.t < 3600000) last++; if (c.t < oldest) oldest = c.t; });
+  var spanH = (now - oldest) / 3600000 - 1;
+  var txt = last + " FTL call" + (last === 1 ? "" : "s") + " last hour";
+  if (spanH < 2) return esc(txt);
+  var usual = (S.calls.length - last) / spanH;
+  var u = Math.max(1, Math.round(usual));
+  if (last >= 3 && last >= usual * 1.5) return '<span class="busy">' + esc(txt + ", busier than usual (" + u + ")") + "</span>";
+  if (last <= usual * 0.5) return '<span class="calm">' + esc(txt + ", quieter than usual (" + u + ")") + "</span>";
+  return esc(txt + ", about usual");
+}
 function render() {
   var open = [], done = [];
   if (S.calls) S.calls.forEach(function (c) {
@@ -300,7 +338,22 @@ function render() {
   });
   if (S.hw) S.hw.forEach(function (c) { open.push(c); });
   open.forEach(function (c) { c.d = (isFinite(c.lat) && isFinite(c.lon)) ? dist(c.lat, c.lon) : null; });
-  open.sort(function (a, b) { return (a.d ? a.d.mi : 99) - (b.d ? b.d.mi : 99); });
+  var isNear = function (c) { return c.d && c.d.mi <= CONFIG.nearMi; };
+  var first = !S.seen, jump = false;
+  if (first) S.seen = {};
+  open.forEach(function (c) { if (!S.seen[c.id]) { c.fresh = !first; if (!first && isNear(c)) jump = true; S.seen[c.id] = 1; } });
+  open.sort(function (a, b) {
+    var fa = a.fresh && isNear(a) ? 0 : 1, fb = b.fresh && isNear(b) ? 0 : 1;
+    if (fa !== fb) return fa - fb;
+    return (a.d ? a.d.mi : 99) - (b.d ? b.d.mi : 99);
+  });
+  open.forEach(function (c) { if (c.fresh && !isNear(c)) c.fresh = false; });
+  var pin = null;
+  if (open.length) { pin = open[0]; for (var k = 1; k < open.length; k++) if ((open[k].d ? open[k].d.mi : 99) < (pin.d ? pin.d.mi : 99)) pin = open[k]; }
+  var rowOf = function (c) { var near = isNear(c); return c.kind === "hw" ? hwRow(c, c.d, near) : cityRow(c, c.d, near); };
+  $("pin").innerHTML = pin ? rowOf(pin) : "";
+  $("pin").style.display = pin ? "" : "none";
+  var rest = open.filter(function (c) { return c !== pin; });
   var nNear = open.filter(function (c) { return c.d && c.d.mi <= CONFIG.nearMi; }).length;
   var nHw = S.hw ? S.hw.length : 0;
   $("cnt").textContent = (nNear ? nNear + " near home, " : "") + (open.length ? open.length + " open" : "all quiet");
@@ -308,17 +361,17 @@ function render() {
   if (!S.calls && !S.hw) {
     h = '<div class="msg">' + (S.err ? "Data not reachable right now. Trying again..." : "Loading...") + "</div>";
   } else {
-    h = open.map(function (c) { var near = c.d && c.d.mi <= CONFIG.nearMi; return c.kind === "hw" ? hwRow(c, c.d, near) : cityRow(c, c.d, near); }).join("");
+    h = rest.map(rowOf).join("");
     if (!open.length) h += '<div class="msg">Nothing open near home right now.</div>';
-    h += done.slice(0, 10).map(function (c) { var d = (isFinite(c.lat) && isFinite(c.lon)) ? dist(c.lat, c.lon) : null; return cityRow(c, d, false); }).join("");
+    if (open.length <= 6) h += done.slice(0, CONFIG.keepCleared).map(function (c) { var d = (isFinite(c.lat) && isFinite(c.lon)) ? dist(c.lat, c.lon) : null; return cityRow(c, d, false); }).join("");
   }
   $("list").innerHTML = h;
   var parts = [];
-  if (S.lastOk) parts.push(Object.keys(S.units).length + " FTL units out" + (S.free.length ? ", free: " + countKinds(S.free) : ""));
-  if (S.hw) parts.push(nHw + " hwy crash" + (nHw === 1 ? "" : "es") + " in " + CONFIG.hwMi + " mi");
-  else if (S.hwErr) parts.push("highway patrol list unavailable");
+  if (S.lastOk && S.free.length) parts.push("FTL free: " + countKinds(S.free));
+  if (!S.hw && S.hwErr) parts.push("highway patrol list unavailable");
   var age = S.lastOk ? (Date.now() - S.lastOk) / 60000 : 0;
-  $("foot").innerHTML = (S.lastOk && (age > 5 || S.err) ? '<span class="old">Updated ' + hm(S.lastOk) + " (old)</span> &middot; " : "") + esc(parts.join(" · "));
+  $("foot").innerHTML = (S.lastOk && (age > 5 || S.err) ? '<span class="old">Updated ' + hm(S.lastOk) + " (old)</span> &middot; " : "") + [busyMeter()].concat(parts.map(esc)).filter(Boolean).join(" &middot; ");
+  if (jump) P.i = 0;
   paginate();
 }
 function paginate() {
