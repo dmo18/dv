@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>v5 Weather</title>
+<title>v6 Weather</title>
 <!-- Changelog
+  - 6 (2026-12-16): home point corrected to the house itself (it was about half a mile west), so alerts and the
+    forecast are for the right spot.
   - 5 (2026-12-15): fix for v4. In a bigger zone the boxes stretched but the text stayed small and the page looked
     empty. Now the whole design scales as one piece: it is laid out at the original 225 px height and zoomed to fit
     the zone, so a taller zone shows everything bigger, not emptier. Width still stretches when the zone is wide.
@@ -91,7 +93,7 @@ body.narrow .day .dn{font-size:10px}body.narrow .day .hi{font-size:12.5px}body.n
 <script>
 "use strict";
 var CONFIG = {
-  latitude: 26.062438, longitude: -80.194453,     // same point as flights.html; weather.html?home=LAT,LON overrides
+  latitude: 26.060408, longitude: -80.187772,     // same point as flights.html; weather.html?home=LAT,LON overrides
   timezone: "America/New_York",
   station: "KFLL",                                 // weather.gov station for the "now" reading
   tideStation: "8722956",                          // NOAA South Port Everglades

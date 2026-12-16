@@ -3,67 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>v1 Fire Rescue</title>
+<title>v2 Fire Rescue</title>
 <!-- Changelog
-  - 1 (2026-12-15): first version. A small heads up list of Fort Lauderdale Fire Rescue calls, made for a Yodeck zone
-    of about 203 x 235 px (it scales to any zone size, like weather.html). Each call says, in plain words, what kind
-    of call it is, the street, how far and which way from home, how long ago, and which trucks went and what each
-    is doing right now (on the way, on scene, with the patient, taking the patient to hospital, at the hospital).
-    Open calls first, then the last few that are over. Calls within 1.5 miles are marked NEAR. Bottom line: how many
-    units are out and which are free. Data: City of Fort Lauderdale public GIS (calls and unit status), every 45
-    seconds. A failed refresh keeps the last list and says so. The page reloads itself when a newer version is
-    published. ems.html?home=LAT,LON moves the home point, ?near=MILES changes the NEAR distance.
+  - 2 (2026-12-16): made for the 320 x 225 Yodeck zone with bigger text, and it still scales to any zone size. When
+    there are more calls than fit, the list shows one page at a time and fades to the next page every 8 seconds, so
+    everything gets shown. Home point corrected to the real house (it was about half a mile off); the house is in
+    the City of Hollywood. New: Florida Highway Patrol crashes within 12 miles of home (I-95, I-595, Turnpike, I-75),
+    in plain words: what happened, which road and direction, the mile marker or cross street, lanes blocked or
+    open, and whether a trooper is on the way or on scene. All calls are sorted closest first. Nothing here needs
+    a key, an account or a GitHub job: the page reads the city's public map server directly, and the highway
+    patrol list through the free public reader allorigins.win (their site does not allow pages to read it
+    directly). If that reader is down, the crash part hides itself and the rest keeps working.
+  - 1 (2026-12-15): first version. Fort Lauderdale Fire Rescue calls in plain words for a zone of about 203 x 235.
 -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#03060b;color:#f2f6fb;
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-#app{position:absolute;left:0;top:0;width:203px;height:235px;overflow:hidden;display:flex;flex-direction:column;transform-origin:0 0}
-#top{flex:0 0 auto;height:18px;line-height:18px;padding:0 5px;font-size:10px;font-weight:800;letter-spacing:.6px;
+#app{position:absolute;left:0;top:0;width:320px;height:225px;overflow:hidden;display:flex;flex-direction:column;transform-origin:0 0}
+#top{flex:0 0 auto;height:21px;line-height:21px;padding:0 6px;font-size:11.5px;font-weight:800;letter-spacing:.5px;
   white-space:nowrap;overflow:hidden;background:#0c1622;border-bottom:1px solid #1c2a3c;display:flex}
 #top .t{color:#68ddff;text-transform:uppercase}
 #top .n{margin-left:auto;color:#ffd05d}
-#list{flex:1 1 auto;min-height:0;overflow:hidden;column-width:185px;column-gap:0;column-fill:auto}
-.c,#msg{break-inside:avoid;-webkit-column-break-inside:avoid}
-.c{padding:2px 5px 3px 5px;border-bottom:1px solid #16212f;border-left:3px solid #2a3a50}
+#top .pg{margin-left:6px;color:#9fb2cc;font-weight:700}
+#body{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}
+#win{position:absolute;left:0;right:0;top:0;overflow:hidden;transition:opacity .45s linear}
+#win.out{opacity:0}
+#list{position:relative}
+.c{padding:3px 6px 4px 6px;border-bottom:1px solid #16212f;border-left:4px solid #2a3a50}
 .c.on{border-left-color:#ff5a4f}
-.c,#msg{border-right:1px solid #16212f}
+.c.hw{border-left-color:#ffb14a}
 .c.near{background:#2a0f0f}
-.c.off{opacity:.55;padding-top:1px;padding-bottom:1px}
-.l1{display:flex;font-size:11.5px;font-weight:800;white-space:nowrap;line-height:14px}
+.c.off{opacity:.6}
+.l1{display:flex;font-size:13.5px;font-weight:800;white-space:nowrap;line-height:17px}
 .l1 .ty{overflow:hidden;text-overflow:ellipsis;min-width:0}
-.l1 .ag{margin-left:auto;padding-left:4px;color:#9fb2cc;font-weight:700;font-size:10px}
-.l2{font-size:10px;color:#c9d6e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:13px}
-.l2 .d{color:#68ddff;font-weight:700}
-.u{font-size:9.5px;line-height:12px;color:#9fb2cc}
+.l1 .ag{margin-left:auto;padding-left:6px;color:#9fb2cc;font-weight:700;font-size:12px}
+.l2{font-size:12.5px;color:#d6e1ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px}
+.l2 .d{color:#68ddff;font-weight:800}
+.u{font-size:12px;line-height:15px;color:#9fb2cc}
 .u b{color:#fff;font-weight:700}
-.u .hs{color:#ffb14a}.u .sc{color:#45e59a}
-.tag{display:inline-block;font-size:8.5px;font-weight:800;padding:0 3px;border-radius:2px;margin-right:3px;
-  line-height:11px;vertical-align:1px;background:#ff5a4f;color:#fff}
-.tag.nr{background:#ffd05d;color:#000}
-.off .l1{font-size:10px;font-weight:700;line-height:12px}
-.off .l2{font-size:9.5px;line-height:11px}
-#foot{flex:0 0 auto;font-size:9px;line-height:11px;padding:2px 5px;color:#9fb2cc;background:#0c1622;
+.u .hs{color:#ffb14a}.u .sc{color:#45e59a}.u .bad{color:#ff8a80;font-weight:700}
+.src{font-size:9.5px;font-weight:800;letter-spacing:.4px;color:#9fb2cc;margin-right:4px}
+.tag{display:inline-block;font-size:10px;font-weight:800;padding:0 3px;border-radius:2px;margin-right:4px;
+  line-height:13px;vertical-align:1px;background:#ffd05d;color:#000}
+.off .l1{font-size:12px;line-height:15px}
+.off .l2{font-size:11.5px;line-height:14px}
+#foot{flex:0 0 auto;font-size:11px;line-height:14px;padding:2px 6px;color:#9fb2cc;background:#0c1622;
   border-top:1px solid #1c2a3c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #foot .old{color:#ffb14a;font-weight:700}
-#msg{padding:10px 6px;font-size:11px;color:#9fb2cc}
+.msg{padding:10px 8px;font-size:13px;color:#9fb2cc}
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="top"><span class="t">FTL Fire Rescue</span><span class="n" id="cnt"></span></div>
-  <div id="list"><div id="msg">Loading Fort Lauderdale Fire Rescue calls...</div></div>
+  <div id="top"><span class="t">911 near home</span><span class="n" id="cnt"></span><span class="pg" id="pg"></span></div>
+  <div id="body"><div id="win"><div id="list"><div class="msg">Loading...</div></div></div></div>
   <div id="foot"></div>
 </div>
 <script>
 var Q = new URLSearchParams(location.search);
 var CONFIG = {
-  home: [26.062438, -80.194453],
-  nearMi: 1.5,
+  home: [26.060408, -80.187772],   // the house (Broward County address point); ems.html?home=LAT,LON overrides
+  nearMi: 1.5,                     // ?near=MILES
+  hwMi: 12,                        // highway patrol crashes within this many miles
   pollMs: 45000,
+  hwPollMs: 120000,
+  pageMs: 8000,
   keepClearedMin: 120,
   calls: "https://gis-it.fortlauderdale.gov/arcgis/rest/services/CommunityDashboard/LayersCommDash/MapServer/0/query",
-  units: "https://gis-it.fortlauderdale.gov/arcgis/rest/services/FROpDashboard/LayersforDigitalSignage/MapServer/"
+  units: "https://gis-it.fortlauderdale.gov/arcgis/rest/services/FROpDashboard/LayersforDigitalSignage/MapServer/",
+  fhp: "https://trafficincidents.flhsmv.gov/SmartWebClient/CADrss.aspx",
+  readers: [
+    function (u) { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
+    function (u) { return "https://api.allorigins.win/get?url=" + encodeURIComponent(u); }
+  ]
 };
 (function () {
   var h = (Q.get("home") || "").split(",").map(Number);
@@ -73,11 +86,12 @@ var CONFIG = {
 })();
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-function title(s) { return String(s || "").toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }).replace(/\b(Nw|Ne|Sw|Se|Us|Sr|Fl)\b/g, function (c) { return c.toUpperCase(); }).replace(/(\d)(St|Nd|Rd|Th)\b/g, function (m, d, x) { return d + x.toLowerCase(); }); }
+function title(s) { return String(s || "").toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }).replace(/\b(Nw|Ne|Sw|Se|Us|Sr|Fl|I)\b/g, function (c) { return c.toUpperCase(); }).replace(/(\d)(St|Nd|Rd|Th)\b/g, function (m, d, x) { return d + x.toLowerCase(); }); }
+function hm(ms) { var t = new Date(ms); return ((t.getHours() + 11) % 12 + 1) + ":" + ("0" + t.getMinutes()).slice(-2); }
 
-var S = { calls: null, units: {}, free: [], lastOk: 0, err: "" };
+var S = { calls: null, units: {}, unitsOk: false, free: [], lastOk: 0, err: "", hw: null, hwOk: 0, hwErr: "" };
 
-/* Plain words for a non-EMT reader. */
+/* ---------- plain words ---------- */
 var CALL_TYPE = {
   "medical incident": "Medical emergency",
   "call for service": "Service call (alarm or help)",
@@ -108,9 +122,39 @@ function unitStatus(u) {
   var txt = s ? s[0] : String(u.text || "").replace(/^\S+\s+/, "").toLowerCase();
   return { txt: txt, cls: s ? s[1] : "", sec: u.sec };
 }
+/* Highway patrol incident codes (matched against the FHP live list wording). */
+function hwType(code) {
+  var c = String(code || "").toUpperCase();
+  var m = c.match(/^S(4|3)([A-Z]*)$/);
+  if (m) {
+    var base = m[1] === "3" ? "Hit and run crash" : "Crash";
+    var inj = m[2].indexOf("I") >= 0, blk = m[2].indexOf("R") >= 0;
+    return { txt: base + (inj ? " with injuries" : ""), blocked: blk, crash: true, hurt: inj };
+  }
+  if (c === "S16D") return { txt: "Debris on the road", crash: false };
+  return null;   // alerts and advisories are statewide notices, not local events
+}
+function road(loc) {
+  var s = String(loc || "").replace(/\s+/g, " ").trim().replace(/\(SR-91 (NB|SB)\)/i, "").replace(/FLORIDA'S TPKE/i, "Turnpike");
+  s = s.replace(/^[^\[]*/, function (r) { return title(r).replace(/\bSr-/g, "SR-").replace(/\s+X\s*$/, " "); });
+  s = s.replace(/\b(Nb|Sb|Eb|Wb)\b/, function (d) { return { Nb: "north", Sb: "south", Eb: "east", Wb: "west" }[d]; });
+  s = s.replace(/\s*x?\[MM(\d+)\]/i, ", mile $1");
+  s = s.replace(/\s*x?\[(SOF|NOF|EOF|WOF|AT)\s+([^\]]*)\]/gi, function (m, w, x) {
+    return " " + { SOF: "south of", NOF: "north of", EOF: "east of", WOF: "west of", AT: "at" }[w.toUpperCase()] + " " + title(x);
+  });
+  s = s.replace(/\s*x?\[([^\]]*)\]/g, function (m, x) { return " at " + title(x); });
+  return s.replace(/\s+,/g, ",").replace(/\s+/g, " ").trim();
+}
+function lanes(r) {
+  var s = String(r || "").trim().toUpperCase();
+  if (!s) return "";
+  if (s === "NO ROADBLOCK") return "lanes open";
+  if (s === "ROADWAY CLEAR") return "road clear now";
+  if (s === "ROADBLOCK") return "road blocked";
+  return s.toLowerCase();
+}
 function mins(sec) { var m = Math.round(sec / 60); return m < 1 ? "just now" : m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min"; }
 function ago(ms) { var m = Math.round((Date.now() - ms) / 60000); if (m < 1) return "now"; if (m < 60) return m + " min ago"; return Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : "") + " ago"; }
-
 function dist(lat, lon) {
   var R = 3958.8, h = CONFIG.home, toR = Math.PI / 180;
   var dLat = (lat - h[0]) * toR, dLon = (lon - h[1]) * toR;
@@ -120,12 +164,15 @@ function dist(lat, lon) {
   var brg = (Math.atan2(y, x) / toR + 360) % 360;
   return { mi: mi, dir: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(brg / 45) % 8] };
 }
+function miTxt(d) { return (d.mi < 10 ? d.mi.toFixed(1) : Math.round(d.mi)) + " mi " + d.dir; }
 
+/* ---------- data ---------- */
+function withTimeout(p, ms) { return Promise.race([p, new Promise(function (_, no) { setTimeout(function () { no(new Error("timeout")); }, ms); })]); }
 function getJSON(url) {
-  return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  return withTimeout(fetch(url, { cache: "no-store" }), 20000).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (j) { if (j && j.error) throw new Error(j.error.message || "error"); return j; });
 }
-function load() {
+function loadCity() {
   var since = Date.now() - 18 * 3600 * 1000;
   var callsUrl = CONFIG.calls + "?where=1%3D1&outFields=*&orderByFields=IncidentDate+DESC&resultRecordCount=60&outSR=4326&f=json";
   var unitsUrl = function (l) { return CONFIG.units + l + "/query?where=1%3D1&outFields=*&f=json"; };
@@ -134,22 +181,20 @@ function load() {
     getJSON(unitsUrl(2)).catch(function () { return null; }),
     getJSON(unitsUrl(4)).catch(function () { return null; })
   ]).then(function (r) {
-    var calls = (r[0].features || []).map(function (f) {
+    S.calls = (r[0].features || []).map(function (f) {
       var a = f.attributes || {}, g = f.geometry || {};
       return {
-        id: a.IncidentId, t: a.IncidentDate, open: a.IncidentStatusValue === "A",
+        kind: "city", id: "c" + a.IncidentId, t: a.IncidentDate, open: a.IncidentStatusValue === "A",
         type: callType(a.Description), street: a.StreetName ? title(a.StreetName) : "", place: a.LocationName ? title(a.LocationName) : "",
-        units: String(a.Units || "").split(/[,\s]+/).filter(Boolean),
-        lat: g.y, lon: g.x
+        units: String(a.Units || "").split(/[,\s]+/).filter(Boolean), lat: g.y, lon: g.x
       };
     }).filter(function (c) { return c.t > since; });
-    S.calls = calls;
     S.unitsOk = !!(r[1] && r[1].features);
-    if (r[1] && r[1].features) {
+    if (S.unitsOk) {
       S.units = {};
       r[1].features.forEach(function (f) {
         var a = f.attributes || {};
-        S.units[a.Callsign] = { code: a.UnitStatusCode, text: a.UnitStatus, sec: a.SecondsinStatus, at: Date.now() };
+        S.units[a.Callsign] = { code: a.UnitStatusCode, text: a.UnitStatus, sec: a.SecondsinStatus };
       });
     }
     if (r[2] && r[2].features) {
@@ -157,66 +202,161 @@ function load() {
       r[2].features.forEach(function (f) { String(f.attributes.UnitList || "").split(/[,\s]+/).filter(Boolean).forEach(function (u) { S.free.push(u); }); });
     }
     S.lastOk = Date.now(); S.err = "";
-    draw();
-  }).catch(function (e) { S.err = e.message || "error"; draw(); });
+    render();
+  }).catch(function (e) { S.err = e.message || "error"; render(); });
 }
 
+/* The patrol list gives Florida clock times; turn them into real times whatever time zone the player is set to. */
+function floridaTime(y, mo, d, h, mi, s) {
+  var guess = Date.UTC(y, mo, d, h, mi, s);
+  try {
+    var f = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    var p = {}; f.formatToParts(new Date(guess)).forEach(function (x) { p[x.type] = x.value; });
+    var shown = Date.UTC(+p.year, p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
+    return guess + (guess - shown);
+  } catch (e) { return guess + 5 * 3600000; }
+}
+function parseFhp(xml) {
+  var doc = new DOMParser().parseFromString(xml, "text/xml");
+  var items = doc.getElementsByTagName("item");
+  if (!doc.getElementsByTagName("channel").length) throw new Error("bad feed");
+  var out = [];
+  for (var i = 0; i < items.length; i++) {
+    var d = (items[i].getElementsByTagName("description")[0] || {}).textContent || "";
+    var f = {};
+    d.split(/<br\s*\/?>/i).forEach(function (p) { var k = p.indexOf(":"); if (k > 0) f[p.slice(0, k).trim()] = p.slice(k + 1).trim(); });
+    var lat = Number(f.Latitude), lon = Number(f.Longitude);
+    if (!isFinite(lat) || !isFinite(lon) || !lat) continue;
+    var ty = hwType(f["Incident Type"]);
+    if (!ty) continue;
+    var dd = dist(lat, lon);
+    if (dd.mi > CONFIG.hwMi) continue;
+    var tm = String(f["CAD Date"] || "").match(/(\d+)\/(\d+)\/(\d+)\s+(\d+):(\d+):(\d+)\s*(AM|PM)/i);
+    var t = Date.now();
+    if (tm) { var hh = Number(tm[4]) % 12 + (/PM/i.test(tm[7]) ? 12 : 0); t = floridaTime(+tm[3], tm[1] - 1, +tm[2], hh, +tm[5], +tm[6]); }
+    out.push({
+      kind: "hw", id: "h" + i + "_" + lat, t: t, open: true, type: ty.txt, ty: ty, lat: lat, lon: lon,
+      where: road(f.Location) + (f.City ? " (" + title(f.City) + ")" : ""),
+      lanes: lanes(f.Remarks), arrived: !!f["Arrived Time"], dispatched: !!f["Dispatched Time"]
+    });
+  }
+  return out;
+}
+function loadHighway(i) {
+  i = i || 0;
+  if (i >= CONFIG.readers.length) {
+    S.hwErr = "unavailable";
+    if (Date.now() - S.hwOk > 15 * 60000) S.hw = null;
+    render(); return;
+  }
+  var url = CONFIG.readers[i](CONFIG.fhp + "?t=" + Math.floor(Date.now() / 60000));
+  withTimeout(fetch(url, { cache: "no-store" }), 25000).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+    .then(function (t) { if (t.charAt(0) === "{") t = JSON.parse(t).contents || ""; return parseFhp(t); })
+    .then(function (list) { S.hw = list; S.hwOk = Date.now(); S.hwErr = ""; render(); })
+    .catch(function () { loadHighway(i + 1); });
+}
+
+/* ---------- drawing ---------- */
 function countKinds(list) {
   var m = {}, order = [];
   list.forEach(function (u) { var k = unitKind(u); if (!m[k]) { m[k] = 0; order.push(k); } m[k]++; });
   return order.map(function (k) { var n = m[k]; return n + " " + k.toLowerCase() + (n > 1 ? (/s$/.test(k) ? "" : "s") : ""); }).join(", ");
 }
-
-function rowHtml(c) {
-  var d = (isFinite(c.lat) && isFinite(c.lon)) ? dist(c.lat, c.lon) : null;
-  var near = d && d.mi <= CONFIG.nearMi;
+function cityRow(c, d, near) {
   var where = [c.place, c.street].filter(Boolean).join(", ") || "Location not given";
-  var cls = "c" + (c.open ? " on" : " off") + (near && c.open ? " near" : "");
-  var h = '<div class="' + cls + '"><div class="l1">';
-  if (c.open && near) h += '<span class="tag nr">NEAR</span>';
+  var h = '<div class="c' + (c.open ? " on" : " off") + (near && c.open ? " near" : "") + '"><div class="l1">';
+  if (c.open && near) h += '<span class="tag">NEAR</span>';
   h += '<span class="ty">' + esc(c.type) + (c.open ? "" : " (over)") + '</span><span class="ag">' + esc(ago(c.t)) + '</span></div>';
-  h += '<div class="l2">' + (d ? '<span class="d">' + (d.mi < 10 ? d.mi.toFixed(1) : Math.round(d.mi)) + " mi " + d.dir + "</span> " : "") + esc(where) + "</div>";
+  h += '<div class="l2">' + (d ? '<span class="d">' + miTxt(d) + "</span> " : "") + esc(where) + "</div>";
   if (c.open && c.units.length) {
-    var parts = c.units.map(function (u) {
+    h += '<div class="u"><span class="src">FTL FIRE</span>' + c.units.map(function (u) {
       var st = unitStatus(S.units[u]);
       var p = "<b>" + esc(unitKind(u)) + "</b> " + esc(u);
       if (st && st.txt) p += ' <span class="' + st.cls + '">' + esc(st.txt) + (st.sec > 90 ? " " + esc(mins(st.sec)) : "") + "</span>";
       else if (S.unitsOk) p += " done";
       return p;
-    });
-    h += '<div class="u">' + parts.join(" &middot; ") + "</div>";
+    }).join(" &middot; ") + "</div>";
   } else if (c.open) {
-    h += '<div class="u">No truck assigned yet</div>';
+    h += '<div class="u"><span class="src">FTL FIRE</span>no truck assigned yet</div>';
   }
   return h + "</div>";
 }
-
-function draw() {
-  if (!S.calls) {
-    $("list").innerHTML = '<div id="msg">' + (S.err ? "Fire Rescue data not reachable right now (" + esc(S.err) + "). Trying again..." : "Loading Fort Lauderdale Fire Rescue calls...") + "</div>";
-    $("foot").textContent = "";
-    return;
-  }
-  var open = S.calls.filter(function (c) { return c.open; });
-  var done = S.calls.filter(function (c) { return !c.open && Date.now() - c.t < CONFIG.keepClearedMin * 60000; });
-  $("cnt").textContent = open.length ? open.length + " open now" : "all quiet";
-  var h = open.map(rowHtml).join("");
-  if (!open.length) h += '<div id="msg">No open Fire Rescue calls in Fort Lauderdale right now.</div>';
-  h += done.slice(0, 12).map(rowHtml).join("");
-  $("list").innerHTML = h;
-  var busy = Object.keys(S.units).length;
-  var foot = busy + " out on calls";
-  if (S.free.length) foot += " · free: " + countKinds(S.free);
-  var age = (Date.now() - S.lastOk) / 60000;
-  var t = new Date(S.lastOk);
-  var hm = ((t.getHours() + 11) % 12 + 1) + ":" + ("0" + t.getMinutes()).slice(-2);
-  $("foot").innerHTML = (age > 5 || S.err ? '<span class="old">Updated ' + hm + " (old)</span> · " : "") + esc(foot);
-  $("foot").title = "Updated " + hm;
+function hwRow(c, d, near) {
+  var h = '<div class="c hw' + (near ? " near" : "") + '"><div class="l1">';
+  if (near) h += '<span class="tag">NEAR</span>';
+  h += '<span class="ty">' + esc(c.type) + '</span><span class="ag">' + esc(ago(c.t)) + '</span></div>';
+  h += '<div class="l2"><span class="d">' + miTxt(d) + "</span> " + esc(c.where) + "</div>";
+  var st = c.arrived ? '<span class="sc">trooper on scene</span>' : c.dispatched ? "trooper on the way" : "reported";
+  var ln = c.lanes ? (/open|clear/.test(c.lanes) ? esc(c.lanes) : '<span class="bad">' + esc(c.lanes) + "</span>") : (c.ty.blocked ? '<span class="bad">lanes blocked</span>' : "");
+  h += '<div class="u"><span class="src">HWY PATROL</span>' + st + (ln ? " &middot; " + ln : "") + "</div>";
+  return h + "</div>";
 }
 
+var P = { tops: [], ends: [], i: 0, sig: "" };
+function render() {
+  var open = [], done = [];
+  if (S.calls) S.calls.forEach(function (c) {
+    if (c.open) open.push(c); else if (Date.now() - c.t < CONFIG.keepClearedMin * 60000) done.push(c);
+  });
+  if (S.hw) S.hw.forEach(function (c) { open.push(c); });
+  open.forEach(function (c) { c.d = (isFinite(c.lat) && isFinite(c.lon)) ? dist(c.lat, c.lon) : null; });
+  open.sort(function (a, b) { return (a.d ? a.d.mi : 99) - (b.d ? b.d.mi : 99); });
+  var nNear = open.filter(function (c) { return c.d && c.d.mi <= CONFIG.nearMi; }).length;
+  var nHw = S.hw ? S.hw.length : 0;
+  $("cnt").textContent = (nNear ? nNear + " near home, " : "") + (open.length ? open.length + " open" : "all quiet");
+  var h = "";
+  if (!S.calls && !S.hw) {
+    h = '<div class="msg">' + (S.err ? "Data not reachable right now. Trying again..." : "Loading...") + "</div>";
+  } else {
+    h = open.map(function (c) { var near = c.d && c.d.mi <= CONFIG.nearMi; return c.kind === "hw" ? hwRow(c, c.d, near) : cityRow(c, c.d, near); }).join("");
+    if (!open.length) h += '<div class="msg">Nothing open near home right now.</div>';
+    h += done.slice(0, 10).map(function (c) { var d = (isFinite(c.lat) && isFinite(c.lon)) ? dist(c.lat, c.lon) : null; return cityRow(c, d, false); }).join("");
+  }
+  $("list").innerHTML = h;
+  var parts = [];
+  if (S.lastOk) parts.push(Object.keys(S.units).length + " FTL units out" + (S.free.length ? ", free: " + countKinds(S.free) : ""));
+  if (S.hw) parts.push(nHw + " hwy crash" + (nHw === 1 ? "" : "es") + " in " + CONFIG.hwMi + " mi");
+  else if (S.hwErr) parts.push("highway patrol list unavailable");
+  var age = S.lastOk ? (Date.now() - S.lastOk) / 60000 : 0;
+  $("foot").innerHTML = (S.lastOk && (age > 5 || S.err) ? '<span class="old">Updated ' + hm(S.lastOk) + " (old)</span> &middot; " : "") + esc(parts.join(" · "));
+  paginate();
+}
+function paginate() {
+  var body = $("body"), list = $("list"), H = body.clientHeight;
+  var kids = list.children, tops = [], ends = [], start = 0, end = 0;
+  for (var i = 0; i < kids.length; i++) {
+    var t = kids[i].offsetTop, b = t + kids[i].offsetHeight;
+    if (i === 0) { start = t; end = b; continue; }
+    if (b - start > H) { tops.push(start); ends.push(end); start = t; }
+    end = b;
+  }
+  if (kids.length) { tops.push(start); ends.push(end); }
+  P.tops = tops; P.ends = ends;
+  if (P.i >= tops.length) P.i = 0;
+  showPage(P.i, false);
+}
+function showPage(i, fade) {
+  var win = $("win"), list = $("list");
+  var apply = function () {
+    var top = P.tops[i] || 0, end = P.ends[i] || $("body").clientHeight;
+    list.style.transform = "translateY(" + (-top) + "px)";
+    win.style.height = (end - top) + "px";
+    $("pg").textContent = P.tops.length > 1 ? (i + 1) + "/" + P.tops.length : "";
+    win.className = "";
+  };
+  if (!fade) { apply(); return; }
+  win.className = "out";
+  setTimeout(apply, 480);
+}
+setInterval(function () {
+  if (P.tops.length < 2) return;
+  P.i = (P.i + 1) % P.tops.length;
+  showPage(P.i, true);
+}, CONFIG.pageMs);
+
 function fitZone() {
-  var W = window.innerWidth || 203, H = window.innerHeight || 235;
-  var s = Math.min(H / 235, W / 190);
+  var W = window.innerWidth || 320, H = window.innerHeight || 225;
+  var s = Math.min(H / 225, W / 300);
   if (!(s > 0)) s = 1;
   var app = $("app");
   app.style.width = (W / s) + "px";
@@ -225,10 +365,12 @@ function fitZone() {
 }
 fitZone();
 var fitT = 0;
-window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(fitZone, 120); });
-load();
-setInterval(load, CONFIG.pollMs);
-setInterval(draw, 30000);
+window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(function () { fitZone(); paginate(); }, 120); });
+loadCity();
+loadHighway();
+setInterval(loadCity, CONFIG.pollMs);
+setInterval(function () { loadHighway(); }, CONFIG.hwPollMs);
+setInterval(render, 30000);
 
 (function selfUpdate() {
   var mine = (document.title.match(/v(\d+)/) || [])[1];

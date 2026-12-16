@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Live Flights 24</title>
+  <title>Live Flights 25</title>
   <!-- Changelog
+  - 25 (2026-12-16): home point corrected to the house itself (Broward County address point); it was about half a
+    mile west. Overhead distances and label order are now measured from the right spot.
   - 24 (2026-12-15): the page now fills whatever size its Yodeck zone is, in both width and height (the map already
     stretched; it is now told to recompute when the zone is resized, so tiles and plane spots stay right). No fixed
     800 x 235.
@@ -625,7 +627,7 @@
     // HOME: where the screen is. "Overhead" and label order are measured from here.
     // Default is the same point weather.html uses. Override with flights.html?home=LAT,LON
     const HOME = (function () {
-      let lat = 26.062438, lon = -80.194453;
+      let lat = 26.060408, lon = -80.187772;
       try {
         const m = (new URLSearchParams(location.search).get("home") || "").match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
         if (m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180) { lat = +m[1]; lon = +m[2]; }
