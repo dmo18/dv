@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v1 Cam Test</title>
+<!-- Changelog
+  - 1 (2026-12-17): test page only, not meant for Yodeck yet. Tries to play Florida's 511 traffic camera video right
+    in the browser, the same way fl511.com's own map page does it: ask fl511.com for a one-time token for the
+    camera (GET /Camera/GetVideoUrl), then trade that token for a video address at divas.cloud (POST
+    /VDS-API/SecureTokenUri/GetSecureTokenUriBySourceId), then play that address with hls.js. No login, no key,
+    public cameras. Each camera's own video host address comes from fl511.com's camera popup, which this page
+    cannot read directly (that one address blocks other sites from reading it), so for this test the four
+    addresses are copied in below; if the video plays and the owner wants a real page, those addresses would be
+    looked up fresh each time instead. Falls back to a plain refreshing photo (fl511.com/map/Cctv/<id>, allowed from
+    any site, refreshed once a minute) if the video step fails. Shows four cameras within 1.5 miles of home
+    (Griffin Rd at I-95, Griffin Rd at US-441, I-95 south of Griffin, US-441 at Oaks Rd).
+-->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100%;background:#03060b;color:#f2f6fb;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{padding:14px}
+h1{font-size:16px;margin-bottom:10px;color:#68ddff}
+.grid{display:flex;flex-wrap:wrap;gap:12px}
+.tile{width:360px;background:#0c1622;border:1px solid #1c2a3c;border-radius:6px;overflow:hidden}
+.tile h2{font-size:13px;padding:6px 8px;background:#132235;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile video,.tile img{width:100%;height:202px;background:#000;display:block;object-fit:cover}
+.status{font-size:11.5px;padding:5px 8px;color:#9fb2cc}
+.status.err{color:#ff8a80}
+.status.ok{color:#45e59a}
+</style>
+</head>
+<body>
+<h1>511 camera test (not a Yodeck page yet)</h1>
+<div class="grid" id="grid"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js" integrity="sha512-6uwG5LsQQMK64gEdAgjX/rDQjrC+8pdHp01V95qH5bz2pO5m4BcOFV4qHMBXTo8PI/t+DHMrDi/w3M0PYZT9cA==" crossorigin="anonymous"></script>
+<script>
+/* base video address, looked up once from fl511's camera popup for this test */
+var CAMS = [
+  { id: "1836", name: "I-95 at Griffin Rd", base: "https://dis-se7.divas.cloud:8200/chan-3778_h/index.m3u8" },
+  { id: "2092", name: "Griffin Rd at US-441", base: "https://dis-se23.divas.cloud:8200/chan-3860_h/index.m3u8" },
+  { id: "2060", name: "I-95 south of Griffin", base: "https://dis-se15.divas.cloud:8200/chan-9883_h/index.m3u8" },
+  { id: "5809", name: "US-441 at Oaks Rd", base: "https://dis-se23.divas.cloud:8200/chan-12414_h/index.m3u8" }
+];
+
+function tile(cam) {
+  var el = document.createElement("div");
+  el.className = "tile";
+  el.innerHTML = '<h2>' + cam.name + '</h2><video muted playsinline controls style="display:none"></video>' +
+    '<img style="display:none"><div class="status">Asking fl511.com for a token...</div>';
+  document.getElementById("grid").appendChild(el);
+  return el;
+}
+function setStatus(el, text, cls) {
+  var s = el.querySelector(".status");
+  s.textContent = text;
+  s.className = "status" + (cls ? " " + cls : "");
+}
+function showPhoto(el, cam) {
+  var img = el.querySelector("img");
+  img.style.display = "";
+  el.querySelector("video").style.display = "none";
+  var tick = function () { img.src = "https://fl511.com/map/Cctv/" + cam.id + "?t=" + Date.now(); };
+  tick();
+  el._photoTimer = setInterval(tick, 60000);
+}
+
+function loadCam(cam) {
+  var el = tile(cam);
+  fetch("https://fl511.com/Camera/GetVideoUrl?imageId=" + cam.id, { credentials: "omit" })
+    .then(function (r) { if (!r.ok) throw new Error("fl511 token: HTTP " + r.status); return r.json(); })
+    .then(function (tok) {
+      if (typeof tok !== "object" || !tok.token) throw new Error("fl511 gave no token (camera may be offline)");
+      setStatus(el, "Got a token, asking divas.cloud for the video address...");
+      return fetch("https://divas.cloud/VDS-API/SecureTokenUri/GetSecureTokenUriBySourceId", {
+        method: "POST", credentials: "omit",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(tok)
+      });
+    })
+    .then(function (r) { if (!r.ok) throw new Error("divas.cloud: HTTP " + r.status); return r.json(); })
+    .then(function (suffix) {
+      if (typeof suffix !== "string" || !suffix) throw new Error("divas.cloud gave no video address");
+      var url = /^[?&]/.test(suffix) ? cam.base + suffix : suffix;
+      setStatus(el, "Got a video address, starting the player...");
+      var video = el.querySelector("video");
+      video.style.display = "";
+      if (window.Hls && Hls.isSupported()) {
+        var hls = new Hls();
+        hls.on(Hls.Events.ERROR, function (_e, data) {
+          if (data.fatal) { setStatus(el, "Player error: " + data.type + " (" + data.details + "), showing photo instead", "err"); showPhoto(el, cam); }
+        });
+        hls.loadSource(url);
+        hls.attachMedia(video);
+        video.addEventListener("playing", function () { setStatus(el, "Playing.", "ok"); }, { once: true });
+      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = url;
+        video.addEventListener("playing", function () { setStatus(el, "Playing.", "ok"); }, { once: true });
+        video.addEventListener("error", function () { setStatus(el, "Player error, showing photo instead", "err"); showPhoto(el, cam); }, { once: true });
+      } else {
+        throw new Error("this browser cannot play HLS video");
+      }
+      video.play().catch(function () {});
+    })
+    .catch(function (e) { setStatus(el, String(e.message || e) + ", showing photo instead", "err"); showPhoto(el, cam); });
+}
+
+CAMS.forEach(loadCam);
+</script>
+</body>
+</html>
