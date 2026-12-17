@@ -511,17 +511,6 @@
     "risk": "medium"
   },
   {
-    "name": "Tennis Channel 2",
-    "number": 67,
-    "group": "United States",
-    "country": "United States",
-    "category": "Sports",
-    "url": "https://mumbai-edge.smartplaytv.in/Tennis2/index.m3u8",
-    "desc": "Tennis Channel service with matches, tour coverage and tennis shows. Re-stream of a pay channel, likely unauthorized.",
-    "off": false,
-    "risk": "high"
-  },
-  {
     "name": "Tennis Channel",
     "number": 68,
     "group": "United States",
@@ -3118,127 +3107,6 @@
     "off": false
   },
   {
-    "name": "5Gold",
-    "number": 565,
-    "group": "Israel",
-    "country": "Israel",
-    "category": "Sports",
-    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_gold/live.livx/playlist.m3u8",
-    "desc": "Sport 5 Gold, one of the Sport 5 channels from Israel: live Hebrew sports, mostly basketball and football.",
-    "off": false,
-    "risk": "medium"
-  },
-  {
-    "name": "5Live",
-    "number": 566,
-    "group": "Israel",
-    "country": "Israel",
-    "category": "Sports",
-    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_live/live.livx/playlist.m3u8",
-    "desc": "Sport 5 Live, Israeli sports channel in Hebrew with live games.",
-    "off": false,
-    "risk": "medium"
-  },
-  {
-    "name": "5Max",
-    "number": 567,
-    "group": "Israel",
-    "country": "Israel",
-    "category": "Sports",
-    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_max/live.livx/playlist.m3u8",
-    "desc": "Sport 5 Max, Israeli sports channel in Hebrew with live games and sports shows.",
-    "off": false,
-    "risk": "medium"
-  },
-  {
-    "name": "5Plus",
-    "number": 568,
-    "group": "Israel",
-    "country": "Israel",
-    "category": "Sports",
-    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_plus/live.livx/playlist.m3u8",
-    "desc": "Sport 5 Plus, Israeli sports channel in Hebrew with live basketball and more.",
-    "off": false,
-    "risk": "medium"
-  },
-  {
-    "name": "5Sport",
-    "number": 569,
-    "group": "Israel",
-    "country": "Israel",
-    "category": "Sports",
-    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5/live.livx/playlist.m3u8",
-    "desc": "Sport 5, the main Israeli sports channel in Hebrew: studio shows, news and live games.",
-    "off": false,
-    "risk": "medium"
-  },
-  {
-    "name": "5Sport 4K",
-    "number": 570,
-    "group": "Israel",
-    "country": "Israel",
-    "category": "Sports",
-    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_4k_avc/live.livx/playlist.m3u8",
-    "desc": "Sport 5 4K, the Sport 5 channel in higher quality: live football and other sport in Hebrew.",
-    "off": false,
-    "risk": "medium"
-  },
-  {
-    "name": "5Stars",
-    "number": 571,
-    "group": "Israel",
-    "country": "Israel",
-    "category": "Sports",
-    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_starz/live.livx/playlist.m3u8",
-    "desc": "Sport 5 Stars, Israeli sports channel in Hebrew with live basketball and highlights.",
-    "off": false,
-    "risk": "medium"
-  },
-  {
-    "name": "One",
-    "number": 572,
-    "group": "Israel",
-    "country": "Israel",
-    "category": "Sports",
-    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_1/live.livx/playlist.m3u8",
-    "desc": "One, Israeli sports channel in Hebrew with live events and sports magazines.",
-    "off": false,
-    "risk": "medium"
-  },
-  {
-    "name": "One 2",
-    "number": 573,
-    "group": "Israel",
-    "country": "Israel",
-    "category": "Sports",
-    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_2/live.livx/playlist.m3u8",
-    "desc": "One 2, second Israeli One sports channel in Hebrew: combat sports and live events.",
-    "off": false,
-    "risk": "medium"
-  },
-  {
-    "name": "One Edge",
-    "number": 574,
-    "group": "Israel",
-    "country": "Israel",
-    "category": "Sports",
-    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_edge/live.livx/playlist.m3u8",
-    "desc": "One Edge, Israeli action and extreme sports channel in Hebrew.",
-    "off": false,
-    "risk": "medium"
-  },
-  {
-    "name": "One Doco",
-    "number": 575,
-    "group": "Israel",
-    "country": "Israel",
-    "category": "Documentary and nature",
-    "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_doco/live.livx/playlist.m3u8",
-    "desc": "One Doco, Israeli documentary channel (sports and other stories) in Hebrew.",
-    "off": false,
-    "risk": "medium"
-  },
-  {
     "name": "Channel 9",
     "number": 580,
     "group": "Israel",
@@ -4506,28 +4374,6 @@
     "off": false
   },
   {
-    "name": "AntenaPlay Events",
-    "number": 800,
-    "group": "Europe",
-    "country": "Romania",
-    "category": "Sports",
-    "url": "https://live77cdn2.antenaplay.ro/live2_sport07/live2_sport07_3500k.m3u8",
-    "desc": "AntenaPlay Events, Romanian sports events channel. Live pay sports from a Romanian platform, likely unauthorized.",
-    "off": false,
-    "risk": "high"
-  },
-  {
-    "name": "NBA AntenaPlay",
-    "number": 801,
-    "group": "Europe",
-    "country": "Romania",
-    "category": "Sports",
-    "url": "https://stream1.antenaplay.ro/promo/nba-meci/playlist.m3u8",
-    "desc": "NBA AntenaPlay, Romanian NBA basketball feed. Live NBA from a Romanian pay platform, likely unauthorized.",
-    "off": false,
-    "risk": "high"
-  },
-  {
     "name": "Vatican Media",
     "number": 805,
     "group": "Europe",
@@ -5010,17 +4856,6 @@
     "off": false
   },
   {
-    "name": "CNN International",
-    "number": 987,
-    "group": "Global",
-    "country": "International",
-    "category": "News",
-    "url": "https://tvsen6.aynaott.com/cnn/index.m3u8",
-    "desc": "Stream labelled CNN International, global news channel. Pay-TV reseller feed, likely unauthorized. Address stopped working on 2026-12-08 (reseller feed returns \"not found\").",
-    "off": true,
-    "risk": "high"
-  },
-  {
     "name": "Goal TV",
     "number": 990,
     "group": "Global",
@@ -5080,17 +4915,6 @@
     "desc": "Sports First TV is a sports channel. (Details not confirmed.)",
     "off": false,
     "risk": "medium"
-  },
-  {
-    "name": "Fox Sports 501 HD",
-    "number": 996,
-    "group": "Global",
-    "country": "International",
-    "category": "Sports",
-    "url": "https://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/4748.ts",
-    "desc": "Fox Sports 501, probably a sports channel. (Details not confirmed.) Pay-sports re-stream, likely unauthorized.",
-    "off": false,
-    "risk": "high"
   },
   {
     "name": "Sports First TV (backup)",
@@ -5209,15 +5033,5 @@
     "url": "https://live.nowtelly.com/now_usa/live_usa/playlist.m3u8",
     "desc": "News of the World USA, news channel. (Details not confirmed.) Showed a logo slate when tested.",
     "off": false
-  },
-  {
-    "name": "NFL Network",
-    "number": 1032,
-    "group": "Probably bad (off air or not working)",
-    "country": "United States",
-    "url": "https://ac-009.live.p7s1video.net/e0e064c8/t_004/ran-nflnetwork-de-hd/cenc-default.mpd",
-    "desc": "NFL Network, American football, from a German broadcaster host. Encrypted (DRM): will not play in a browser.",
-    "off": true,
-    "risk": "high"
   }
 ]
