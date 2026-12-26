@@ -1,0 +1,546 @@
+{
+ "generated": 1798304491,
+ "feeds": {
+  "Google News": 8,
+  "Political Wire": 8,
+  "BBC": 8,
+  "NBC News": 8,
+  "YWN": 8,
+  "Middle East Eye": 8,
+  "Jpost": 8,
+  "Times of Israel": 8,
+  "IRNA": 8,
+  "WSVN": 8,
+  "AP": "error: HTTP Error 429: Too Many Requests (kept 8 previous)"
+ },
+ "items": [
+  {
+   "title": "More storms threaten post-Christmas travel, with 50 million under flood alerts in the East",
+   "link": "https://www.nbcnews.com/weather/storms/post-christmas-travel-and-weather-rcna616486",
+   "pubDate": "Sat, 26 Dec 2026 16:53:08 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+   "link": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 26 Dec 2026 16:48:08 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Watch: Are Boxing Day sales as popular as they used to be?",
+   "link": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 26 Dec 2026 16:45:35 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Iraq on high alert after Kataeb Hezbollah warns residents near US embassy to leave",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/iraq-high-alert-after-kataeb-hezbollah-warns-residents-near-us-embassy",
+   "pubDate": "Sat, 26 Dec 2026 16:39:59 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "U.S. warship spotted near Cuba as Trump weighs military action",
+   "link": "https://www.nbcnews.com/world/cuba/us-warship-spotted-cuba-trump-weighs-military-action-rcna616469",
+   "pubDate": "Sat, 26 Dec 2026 16:37:42 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "U.S. warship spotted near Cuba as Trump weighs military action",
+   "link": "https://www.nbcnews.com/world/cuba/us-warship-spotted-cuba-trump-weighs-military-action-rcna616469",
+   "pubDate": "Sat, 26 Dec 2026 16:37:42 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "The News Feed",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE10eVRkXzEybTE0Q3ZpUVExa1JYc2tVc3poY25XaW85VTNBQ3JDQzl2WTFxaWZ1VWhIOFFVaVcxQjYzemoxU1ZCZUVTbkFfY1dI?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 16:35:25 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Harry Potter streamed by 2.7m on day one as UK Christmas viewing falls on TV channels",
+   "link": "https://www.bbc.co.uk/news/articles/cm3ee3xqj5l3o?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 26 Dec 2026 16:34:51 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Corporate America Keeps Raising Prices",
+   "link": "https://politicalwire.com/2026/12/26/corporate-america-keeps-raising-prices/",
+   "pubDate": "Sat, 26 Dec 2026 16:31:29 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Deportations Hindered Child Sexual Abuse Enforcement",
+   "link": "https://politicalwire.com/2026/12/26/deportations-hindered-child-sexual-abuse-enforcement/",
+   "pubDate": "Sat, 26 Dec 2026 16:28:30 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "'Absolute calamity' - where does Gruev rank in list of shocking own goals?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cmvggpk43q1vo?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 26 Dec 2026 16:28:27 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "China Says U.S. Chip Curbs Will Backfire",
+   "link": "https://politicalwire.com/2026/12/26/china-says-u-s-chip-curbs-will-backfire/",
+   "pubDate": "Sat, 26 Dec 2026 16:27:09 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Iran’s enemies defeated on military, political fronts: Ghalibaf",
+   "link": "https://en.irna.ir/news/86359816/Iran-s-enemies-defeated-on-military-political-fronts-Ghalibaf",
+   "pubDate": "Sat, 26 Dec 2026 16:26:44 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Japan to Boost Support for U.S. Military Bases by 50%",
+   "link": "https://politicalwire.com/2026/12/26/japan-to-boost-support-for-u-s-military-bases-by-50/",
+   "pubDate": "Sat, 26 Dec 2026 16:26:09 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "U.S. Warship Spotted Off Cuba",
+   "link": "https://politicalwire.com/2026/12/26/u-s-warship-spotted-off-cuba/",
+   "pubDate": "Sat, 26 Dec 2026 16:25:23 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Kiryat Bialik resident arrested over threats to MK Shalev's life, inciting violence",
+   "link": "https://www.jpost.com/israel-news/crime-in-israel/article-919409",
+   "pubDate": "Sat, 26 Dec 2026 16:16:52 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Northern California storm impacts: More rain and snow impact travel Saturday - KCRA",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPa0VNUWxiZUpRZGxpZlljTG5DT1VlTlNqNmxQWkNZMmE4UnhVX1RfWFVqVnQ2UkdUdTktU0RGMUdUYTVVYnBQRnNWckM5ZEg2N1BLVlBVM1Fmd3hRY2huWEo0enBlS1JsX19sU1RoQjBpUnRKRVJrdHVMWVJjdVFjOWtOcHlvYnRUd2tNZFU1REQtc0RO?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 16:15:00 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Heavy rain and strong winds to disrupt Boxing Day plans",
+   "link": "https://www.bbc.co.uk/weather/articles/cq1kkelz982mo?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 26 Dec 2026 16:14:45 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
+   "link": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 26 Dec 2026 16:14:23 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Aftermath of Russian attack on Ukraine after Christmas truce ends",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQenNJRk44cHVtdG9EdmVMOWtsQVhKN3FmbS1DajBHcjlzVU5mS2h3TVRtZFpVdkhMbFAwclhwN2ViWUNlNG95VDQ2WmMteGZEejR6NFZHVWExYnV5WlJRcEY5MUc4Z2NzTW04aC1TNDZSMGpxY1V4ZUlvWkNRZDdCOGdrRjU2RXp4alNuRG5WOFFnSmdhdnF2QWFic0pReFQxakZiOHpYdmZadl9IZ0RyZjg0MmJNUGlET3BYSXN3OUo?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 16:14:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Man critically wounded in shooting in south dies of wounds",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQd3FNWFFUcEd2M0FDRG1TMnVxbDMxdERLTGpBcXVyU21Ncm9LOTRfVjZDNlZpRzcxT0FicGdPNGlxYjRFWGlDeXMxMnRwbjFSU1Vrb0dOVDVWWmdsZ2VQSDJ2dlVWWU5fdk1DYlFEYjB1WnFmY0IyOHJJOUhxMGp1REo4dmZDbVlTMXdLRTNtc1ljckQtR1hvYnJzbExGVTZMMy16ajBpYw?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 16:10:03 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "14 Iranian prisoners released and returned from Azerbaijan, embassy says",
+   "link": "https://en.irna.ir/news/86359822/14-Iranian-prisoners-released-and-returned-from-Azerbaijan-embassy",
+   "pubDate": "Sat, 26 Dec 2026 16:09:12 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Iraq on high alert after Kataeb Hezbollah warns residents near US embassy to leave",
+   "link": "https://www.middleeasteye.net/news/iraq-high-alert-after-kataeb-hezbollah-warns-residents-near-us-embassy-leave",
+   "pubDate": "Sat, 26 Dec 2026 16:09:07 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Temba Bavuma battles before England dismiss South Africa for 247",
+   "link": "https://www.bbc.co.uk/sport/cricket/articles/cqkgg1wm9ry3o?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 26 Dec 2026 16:04:16 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Bavuma battles before England dismiss South Africa for 247",
+   "link": "https://www.bbc.co.uk/sport/cricket/articles/cqkgg1wm9ry3o?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 26 Dec 2026 16:04:16 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Man arrested for threatening life of coalition MK Yonatan Shalev",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbHJmR0VhaTI0Qkt0YkRVTkx5VG9oWThUVk4yRnVpTHYybmVtT1ZtaTVwMk1UaWp0N1hrZVRMbWdVR0xpb0t2bFl4MEw4OHJYVHMwZWxmOVhVSE93a3haTENTZXQ4Qnk3SktrY21naGNXVHB0X2xmU1VsVXI1VXpfOE1SOFE1Y2x3LW42R0tqR1FoQ3NNSVlDMzBsdU5od2tNVWtNSzBqOWtfWEpfYUxn?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 16:00:03 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Raman faces a big Hollywood test - Politico",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5BaVFpcWhtRkRwMlFCWnA1cldBTnlvY1JyWVgyZjBkWl8wQ2tQb3NCVXZ6MGFaT3J3SEw2a0RnN3ZtUXAyZldrUmE4aWRiVGQ3My1MbTJIZkpxdjZiUTRHQWNRRVFsX0p2RkZCaWNkY2F6MWdQZzJPU0d4aw?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 16:00:00 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Beyond zero-sum politics: A real solution to Israel’s manpower and security crisis - opinion",
+   "link": "https://www.jpost.com/opinion/article-919257",
+   "pubDate": "Sat, 26 Dec 2026 15:55:40 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "The Blogs: Stop reading Israel through a Western lens",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQNnB4UjAzZXpPeDFfVjNPYWF6dDRWTnNVcUpHa3FaY2xoamdkcl9GNWdaSXB1a29vcGp5dkltMWNGeklfcnRlUXFlc19FZ0pHMXdIWTBFRkpHcTZIWFBuUF9xWmVpZFVHemplc3pmclBNQUJQdGJfbUoxNURtdWp5cQ?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 15:55:00 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "20 women killed in second Nigeria stampede during Christmas food distribution - AP News",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaXJYUWxGeWhzRHVGNm5fVXVNVDdnZkdnR21kSmhjdmNCNFN3NHBQa09MZWVIaW56OEVCbUZlZDVkSW15SkVRQ184NVBDSjRNZWhjR185cnJnQWxBblQ5dmg5X0VwVU51MkQtVk5tek1BN3RRSGFrMVNRQWd5b3VQU05Md24yZUU1dV9BN0RObjBYd1RISGNhSg?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 15:51:00 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "20 women killed in second Nigeria stampede during Christmas food distribution",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaXJYUWxGeWhzRHVGNm5fVXVNVDdnZkdnR21kSmhjdmNCNFN3NHBQa09MZWVIaW56OEVCbUZlZDVkSW15SkVRQ184NVBDSjRNZWhjR185cnJnQWxBblQ5dmg5X0VwVU51MkQtVk5tek1BN3RRSGFrMVNRQWd5b3VQU05Md24yZUU1dV9BN0RObjBYd1RISGNhSg?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 15:51:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Israel must write its protest laws for both sides of the barricade - opinion",
+   "link": "https://www.jpost.com/opinion/article-919242",
+   "pubDate": "Sat, 26 Dec 2026 15:49:17 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "The Blogs: Saddened, Skeptical, Speculative",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBqel9IdTc3dy0wcUhZR0E5eUlXSHFDRzRhTThFNnNsNU1HclQwc0NrM25ESzBqTkFPUnlGUjRzRVJwUUpLS1Y3c1F0OFpFQkV0UTREUXBJOUVmNjltT1RuNnFKaXBQaUp4Qm1mZnJNOG8?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 15:49:00 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Four dead after Florida man told 911 he ‘killed his family’ in stabbing over Christmas weekend, police say",
+   "link": "https://www.nbcnews.com/news/us-news/four-dead-florida-man-told-911-killed-family-stabbing-christmas-weeken-rcna616315",
+   "pubDate": "Sat, 26 Dec 2026 15:42:46 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Four dead after Florida man told 911 he ‘killed his family’ in stabbing over Christmas weekend, police say",
+   "link": "https://www.nbcnews.com/news/us-news/four-dead-florida-man-told-911-killed-family-stabbing-christmas-weeken-rcna616315",
+   "pubDate": "Sat, 26 Dec 2026 15:42:46 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Houthis kill seven in Yemen's Taiz, say Yemeni armed forces",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-kill-seven-yemens-taiz-say-yemeni-armed-forces",
+   "pubDate": "Sat, 26 Dec 2026 15:41:51 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "The Bills can clinch the 1 seed without playing a game - Buffalo Rumblings",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZ2lmcDdKejkzX2tGd1hlVG1IRGozUlZfcm84c2Q4WGhrSnE2TGhTZ2dJRkVOT0UzMkY0Y2lZMThMRV9sTlFXZDY1c2NEU0U0dXJIMGFKdWpyUzNCOVpNcktfYXByQmVGQVpQMVBNLWZLUTFCdGc5ejcyU3lKbGRNbjBIZF9CVmFDdEFZc09wdUtTcTVIeHBZMTJuSE55alF0MTFlTk1temh1Q040?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 15:39:30 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Young Americans Have Never Met the Real Israel. That’s on Us",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNOHNsTWx4QU9yZXhnajZibVlnZkgwVGN4SjBnTURFSmpFeWJXMXY3TWNLV2VxOUtzNGNDdWhWNGVENm1XTWxiZURBR0JiVWIyNmRSYVB4dWFjTXlGLV9nblhVclBaVDhEY09Db1ZnRjlqcWxpRkxVX1NXck55cm9DU1dGN1ZaUDdCQk9VMzcyZlRNVFdNVXc?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 15:36:00 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Avi Almozlino",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5vUTZzUDB4ZFRIM1hnVV9UQnBUcXNpNTBUYWVKaWhqQTk0cGJTNkZfTk9IR1JGTWpqTUcxS2w1eF9Gc0FZWUxyVmpUZFNVZkdWUElDNV9nSDFvZlFSS2MyVE4zbw?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 15:36:00 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Two women killed in Saudi Arabia after missile interception",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/two-women-killed-saudi-arabia-after-missile-interception",
+   "pubDate": "Sat, 26 Dec 2026 15:34:18 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "The Blogs: Where AI Ends, True Science Begins",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8xQTZYRnJ6aXBiM2tlOTRMbnZqbG5TTS15Nm9JLTNOdkFqQTlGejAtMWE4Tm5tX3Z2alRkd1QwZ3h2OGMxeDZJbkZsZ0Y0aDdaeUs3clE1cnVzMGdIcHhBcjJGMkxfYUZjTm5kXzdCZ05XUDdk?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 15:31:00 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Iran’s power generation capacity nears 110,000 MW, minister says",
+   "link": "https://en.irna.ir/news/86359742/Iran-s-power-generation-capacity-nears-110-000-MW-minister-says",
+   "pubDate": "Sat, 26 Dec 2026 15:27:54 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Taxi driver assaulted with tear gas in Haifa as violent attacks against Arab Israelis continue",
+   "link": "https://www.jpost.com/israel-news/crime-in-israel/article-919405",
+   "pubDate": "Sat, 26 Dec 2026 15:26:31 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Taxi driver assaulted with tear gas in Haifa as violent attacks against Arab Israelis continue",
+   "link": "https://www.jpost.com/israel-news/crime-in-israel/article-919405",
+   "pubDate": "Sat, 26 Dec 2026 15:26:31 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Ashdod’s beachfront hotel boom remains stalled 70 years after the city’s founding",
+   "link": "https://www.jpost.com/israel-news/article-919407",
+   "pubDate": "Sat, 26 Dec 2026 15:19:45 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "2 women killed in Saudi capital by debris from an intercepted missile that is blamed on Houthis",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 15:19:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Russia hits Kyiv with missiles after Christmas truce ends, killing 1",
+   "link": "https://wsvn.com/news/us-world/russian-missiles-kill-kyiv/",
+   "pubDate": "Sat, 26 Dec 2026 15:18:22 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Weekend pause in violent storms as skies reload for early week impact on East and West coasts",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTFp1X3R5cktqd3M2SkNlbjRjd19nWjZEQlRBcndGOFRnb21xZGFDSk9Iek9zWlN6VXBjUkEtM3Y2ejFZMXhDdTZVNVFzUGRKNlNIeXVNT1A5RDQ1UnBhM3FFdUxNQnFSMktVd2tKV2VKbElWbl9UeWdsN0xPUjN4Z1pXMktSRHZr?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 15:08:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "'Just a Hand on a Knee': Israeli singer Elit Tod turns trauma into catchy pop",
+   "link": "https://www.jpost.com/israel-news/culture/article-919406",
+   "pubDate": "Sat, 26 Dec 2026 15:07:12 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Rich Retirees Are Flooding This Florida Town—and Pricing Out Workers - WSJ",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPaUZ1NFI2cFlob2tYdFRyaEdORUxSVlRDbXBxNm5MWHNrUUY4VzJ3SEFuOFl1ZWVHRkFISGNCTzc5R2RRbEwyZWRlWG9jdDlJTS1FR1VJNzNPUmlKS20xdnFUOWtYcWhnR0ZXRzJMdjh3UXV3NU1XdDNXWktFblZwZGRIbGw0eTdyUVY4VFJvTXg3WXJubkhXYUU5VWlBTzRYd2VLUFpfUklhVERxMmhpVEpn?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 15:00:00 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Newcastle vs Man City: Maresca faces Haaland decision as Wissa misses out",
+   "link": "https://en.irna.ir/news/86359730/Newcastle-vs-Man-City-Maresca-faces-Haaland-decision-as-Wissa",
+   "pubDate": "Sat, 26 Dec 2026 14:59:14 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Reflecting on Israel's driving culture and how to improve it through education - interview",
+   "link": "https://www.jpost.com/israel-news/article-919216",
+   "pubDate": "Sat, 26 Dec 2026 14:57:48 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Araghchi calls for peaceful dialogue to resolve Iraq’s internal disputes",
+   "link": "https://en.irna.ir/news/86359760/Araghchi-calls-for-peaceful-dialogue-to-resolve-Iraq-s-internal",
+   "pubDate": "Sat, 26 Dec 2026 14:56:52 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPanhYNmVoWjRDUFJFQ0dtNElFZFRjM3ZzenNiN1RwN2NwWXpFb3B5UXpYY19WLS1iYlNpVGRzOGVTWG1Hbm5mbDhzTk9ZeHIxdzFvY2VrNlpYWDdBTzBERU05NlVnMFVLVmhITC1vTU55UEpGV1NnbnVmUE95eG40R2s1aXBBWTlpajlsbk8zM2RLWmdWaFJlbVlWd0lyNFlwQkZaN2JULU9XQmh2bDZJTEhSVQ?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 14:50:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Fire in a Brazilian retirement home kills 14 people",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNT1FBU01MMTRvOGJ4aFRJOEZlMUE1RHVDNzF3X0NqLTlMM2dzcXFKVG8wdEZLbGFVdGRJOHJMVHFvS0dEX3RZYUZ1NUR6LWVhQXFZb3JRMGdXbHppNTljUTZYRHMyXzBHZ09qVUpHLWt6UnN6YmQ2SlJRR2VNT29sYkhjZVJTd0ZzVzIxaHlGV21SSzRTaFRLUDlWZG9IanB3ZlN5eU1qSHM?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 14:50:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Russian strikes pummel Ukraine as Christmas ceasefire expires - NBC News",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOWlRrbjFjTHZkX0pCNzdxeU12VXZ6ZlZFdnJVUHItZ0xaZXluRG94UVo1cU0zMFBZQVN2bU1GbktKb0dfNlNLcGVQN3Bkc3RoUnNyQzdSVG9VcXhxa3RUMmI1bDJGX0I5S256VDNTbEJ4MTdtZjA0ZnIxTmxxNC1qZlVlQnRRVHozdmplcG1hWVhId2xMQ1E?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 14:45:49 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
+   "link": "https://wsvn.com/news/us-world/ukraine-ground-robot-evacuation/",
+   "pubDate": "Sat, 26 Dec 2026 14:38:07 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Joe Biden’s Winter",
+   "link": "https://politicalwire.com/2026/12/26/joe-bidens-winter/",
+   "pubDate": "Sat, 26 Dec 2026 14:36:08 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Europe News | Breaking European News Today",
+   "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE8zbFZLTmlvQV92TXBRZ1JoakZqWFA1NGJTWGxTTGVvVmJWNVhnNmItd0VuOGpmb0Z4eUZ5REhnWURuelU?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 14:35:48 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Oklahoma",
+   "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9ROFZVNlVTSGZWbDJmVHlkSkhwTV90eHdrWnZDVy1fcll6OXYyUm41UTVEd2RhcVQ5TFBGSURrSDVVOUUtR0E?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 14:35:25 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Families in Bay County celebrate Christmas with special adoption program",
+   "link": "https://wsvn.com/news/local/florida/bay-county-children-adopted-christmas/",
+   "pubDate": "Sat, 26 Dec 2026 14:28:00 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Trump’s Approval Steady at 33%",
+   "link": "https://politicalwire.com/2026/12/26/trumps-approval-steady-at-33/",
+   "pubDate": "Sat, 26 Dec 2026 14:22:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Kash Patel Keeps Hitting New Lows",
+   "link": "https://politicalwire.com/2026/12/26/kash-patel-keeps-hitting-new-lows/",
+   "pubDate": "Sat, 26 Dec 2026 14:19:06 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "One killed and 16 injured in air strike on Sanaa",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/one-killed-and-16-injured-air-strike-sanaa",
+   "pubDate": "Sat, 26 Dec 2026 14:16:34 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Israeli forces kill child in Gaza",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-forces-kill-child-gaza",
+   "pubDate": "Sat, 26 Dec 2026 14:14:24 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Heavy police presence seen near North Miami nightclub; cause unknown",
+   "link": "https://wsvn.com/news/local/miami-dade/north-miami-nightclub-police-presence/",
+   "pubDate": "Sat, 26 Dec 2026 14:10:59 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Pezeshkian calls for AI use in agriculture, smarter water management",
+   "link": "https://en.irna.ir/news/86359708/Pezeshkian-calls-for-AI-use-in-agriculture-smarter-water-management",
+   "pubDate": "Sat, 26 Dec 2026 13:50:42 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Chad President Deby says Boko Haram militants who killed 56 fled to Niger - Reuters",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPckxPTkJlUkJHSGwydXhWODJuSlI4ZmtZYVlPU0NEYml6RGgzcFpGWkNMRTdiTXh2dHNIaExLNUQtZGVNRzVWNDV1S1dQc2xnWDl0M1VkLXBicmdvOEdZaGVFVXVxSWJZTXl4cXlBQ2xMUHJ2THNIWXJNTGRxQjdPRFVDalVqNk5SNjNXVlhWUWVHT2pZRzVwTml6M2N3d3lrQlo0eG1ZYlRPdTBTMEJDUFJn?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 13:46:20 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Dirty Harry Was a Pre-Fox News Hero for an Uneasy Nation - Rolling Stone",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeXJXbk9pc3RwVmpIazVQcVk2S3dPTmpIazMybExHUWNGOXdQTjRXZUl6dUwxOFNwTENKck85WDE3TTkxSHBoUUdSdDBITjFEX0V0SVBaN0M1X0dyb2NPdVFIWWVSS2lLb3JJakwtWkEtRmN5QVBISDMzQk5taHdmSkFFcEFkSjdDSElxTEVWanczeEdoNm9McDBCUDZaQnF4QXVMeXg0UTJQQ1U?oc=5",
+   "pubDate": "Sat, 26 Dec 2026 13:24:56 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Tension builds in Iraq after Kataeb Hezbollah members arrested",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/tension-builds-iraq-after-kataib-hezbollah-members-arrested",
+   "pubDate": "Sat, 26 Dec 2026 13:09:57 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "'Another political assassination': Israel braces for more anti-Arab violence as Netanyahu rallies supporters",
+   "link": "https://www.middleeasteye.net/news/israel-braces-more-anti-arab-violence-netanyahu-rallies-supporters",
+   "pubDate": "Sat, 26 Dec 2026 13:04:52 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "US Navy ship spotted off coast of Cuba as tensions continue to increase",
+   "link": "https://wsvn.com/news/us-world/us-navy-ship-cuba-spotted/",
+   "pubDate": "Sat, 26 Dec 2026 12:45:00 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Social media video shows man striking other person with a gun after argument in Miami",
+   "link": "https://wsvn.com/news/local/miami-dade/miami-ivy-riverfront-violence/",
+   "pubDate": "Sat, 26 Dec 2026 12:37:51 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Man dead, woman and juvenile hospitalized after stabbing in SW Miami-Dade",
+   "link": "https://wsvn.com/news/local/miami-dade/man-dead-southwest-miami-dade/",
+   "pubDate": "Sat, 26 Dec 2026 12:12:25 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Man dead after crash on I-95 briefly shuts down SB lanes in Miami",
+   "link": "https://wsvn.com/news/local/miami-dade/man-killed-i-95-collision/",
+   "pubDate": "Sat, 26 Dec 2026 12:09:30 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Two more violating oil tankers catch fire in Strait of Hormuz: IRGC Navy",
+   "link": "https://en.irna.ir/news/86359588/Two-more-violating-oil-tankers-catch-fire-in-Strait-of-Hormuz",
+   "pubDate": "Sat, 26 Dec 2026 11:58:42 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Iraqi envoy: High-level political, security delegation arrives in Tehran from Baghdad",
+   "link": "https://en.irna.ir/news/86359496/Iraqi-envoy-High-level-political-security-delegation-arrives",
+   "pubDate": "Sat, 26 Dec 2026 11:47:33 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Russian strikes pummel Ukraine as Christmas ceasefire expires",
+   "link": "https://www.nbcnews.com/world/ukraine/russia-strikes-ukraine-christmas-ceasefire-rcna616462",
+   "pubDate": "Sat, 26 Dec 2026 11:17:02 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "‘Harry Potter’ returns to Hogwarts: Here’s what fans are saying about the HBO show",
+   "link": "https://www.nbcnews.com/pop-culture/pop-culture-news/harry-potter-tv-series-hbo-fan-reactions-early-reviews-rcna614626",
+   "pubDate": "Sat, 26 Dec 2026 01:09:23 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "‘Harry Potter’ returns to Hogwarts: Here’s what fans are saying about the HBO show",
+   "link": "https://www.nbcnews.com/pop-culture/pop-culture-news/harry-potter-tv-series-hbo-fan-reactions-early-reviews-rcna614626",
+   "pubDate": "Sat, 26 Dec 2026 01:09:23 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "STINGING CRITICISM: Former IDF Officer Questions Whether Military Culture Behind October 7 Failures Will Now Plague Eisenkot Government",
+   "link": "https://www.theyeshivaworld.com/news/israel-news/2641505/stinging-criticism-former-idf-officer-questions-whether-military-culture-behind-october-7-failures-will-now-plague-eisenkot-government.html",
+   "pubDate": "Fri, 25 Dec 2026 17:40:45 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "IRANIAN INTERFERENCE: Shin Bet Warns Tehran Is Exploiting Israeli Protests To Incite Violence",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2641565/iranian-interference-shin-bet-warns-tehran-is-exploiting-israeli-protests-to-incite-violence-2.html",
+   "pubDate": "Fri, 25 Dec 2026 16:38:39 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "DEADLY COLLAPSE: Two Killed As Three-Story Building Crashes Onto Street In Egypt",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2641562/deadly-collapse-two-killed-as-three-story-building-crashes-onto-street-in-egypt.html",
+   "pubDate": "Fri, 25 Dec 2026 16:37:33 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "SHOCKING FOOTAGE: Police Officer Strikes Disabled IDF Veteran With Police Vehicle During Yerushalayim Protest",
+   "link": "https://www.theyeshivaworld.com/news/israel-news/2641501/shocking-footage-police-officer-strikes-disabled-idf-veteran-with-police-vehicle-during-yerushalayim-protest.html",
+   "pubDate": "Fri, 25 Dec 2026 16:35:38 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "TERROR TUNNELS: IDF Dismantles Five Hezbollah Tunnel Networks Hidden In Southern Lebanon Nature Reserve",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2641559/terror-tunnels-idf-dismantles-five-hezbollah-tunnel-networks-hidden-in-southern-lebanon-nature-reserve.html",
+   "pubDate": "Fri, 25 Dec 2026 16:22:07 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "MISSING RECORD: Eisenkot Questions Netanyahu About Trump Understandings On Ending U.S. Security Aid To Israel",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2641551/missing-record-eisenkot-questions-netanyahu-about-trump-understandings-on-ending-u-s-security-aid-to-israel.html",
+   "pubDate": "Fri, 25 Dec 2026 15:35:18 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "MAILBAG: THE $40,000 SHAKEDOWN — Is This What Chinuch In Lakewood Has Become?!",
+   "link": "https://www.theyeshivaworld.com/news/general/2641552/mailbag-the-40000-shakedown-is-this-what-chinuch-in-lakewood-has-become.html",
+   "pubDate": "Fri, 25 Dec 2026 14:45:53 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "BETRAYAL EXPOSED: Shin Bet Recruit Turned Hamas Double Agent Freed In Hostage Deal Despite 25-Year Sentence",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2641548/betrayal-exposed-shin-bet-recruit-turned-hamas-double-agent-freed-in-hostage-deal-despite-25-year-sentence.html",
+   "pubDate": "Fri, 25 Dec 2026 14:32:21 +0000",
+   "source": "YWN"
+  }
+ ]
+}
