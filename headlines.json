@@ -1,0 +1,546 @@
+{
+ "generated": 1798918355,
+ "feeds": {
+  "Google News": 8,
+  "Political Wire": 8,
+  "BBC": 8,
+  "NBC News": 8,
+  "YWN": 8,
+  "Middle East Eye": 8,
+  "Jpost": 8,
+  "Times of Israel": 8,
+  "IRNA": "error: HTTP Error 504: Gateway Time-out (kept 8 previous)",
+  "WSVN": 8,
+  "AP": 8
+ },
+ "items": [
+  {
+   "title": "What we know about US and Israel's latest strikes on Iran",
+   "link": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 02 Jan 2027 19:24:44 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Lapid says Israel to make ‘every effort’ to aid stranded citizens; airspace set to partially reopen Monday",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNYWF6SzR3MkZ4Sk80Mlg4ZzUyQ0Z1ZUJMUlpqQXB4amZuN29LWWtsWmFXSlV2NVNMN1pvblFqY2hyLVk1UWxIOTFRU21BUWw1azN6bzdBMEZHcktaUzJFX2dZNXVPUlh2SUZ3M2FpREpLMTlLY1hNNEhjVWt4VHVfNDYtSUJQRHlKMDFRTGx3YUVzS3p5VXFuaDJ1d2FGa0ZEajcwUEhKZGpjZ3Q2cTdGRVpBVXpMVFpzbG5XYXNjY2ZNb2dEdXBZLThUT09BUdIB0wFBVV95cUxPZlpqRzd2d1FJN1ZJU05jTE1LS2RNX3ExdXpyanBoR2VOeExlcmZlWll5dlpZUDhNYWZxTDV4QjZIYWktbXNFTWNlLU1Cc3JCYmVqOHRnUGlzNEJwVVVEa040clRTLVdRMEdpenFpYjI4aXY1cTNyWXByR2hvZDFRajVUWERJOENjT0I3eW9TNmxZZjFINkhKNmVibG05SjU3TXZaWVMwR0h2c2Q5d21ac1prQ18yTjh3elIyYm8wRXllOXFzaDh3RGJrOVJqU3hLQ0pB?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 19:18:45 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Eisenkot says Iran fired 100 missiles at Israel in response to US-Israeli strikes",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/eisenkot-says-iran-fired-100-missiles-israel-response-us-israeli-strikes",
+   "pubDate": "Sat, 02 Jan 2027 19:16:02 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Jeremy Bowen: Successful wars have clear strategic objectives - this one hasn't",
+   "link": "https://www.bbc.co.uk/news/articles/c5399x2vlkvwo?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 02 Jan 2027 19:14:51 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Military action not the answer when dealing with Iran, Burnham tells BBC",
+   "link": "https://www.bbc.co.uk/news/articles/ck0557qgqrppo?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 02 Jan 2027 19:12:00 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "European nations, Canada voice concern over Middle East escalation",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/european-nations-canada-voice-concern-over-middle-east-escalation",
+   "pubDate": "Sat, 02 Jan 2027 19:04:52 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Trump says Iran's supreme leader was killed in new strikes that marked a return to major operations",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNejVTRW9YMWZWN19KNVVqRDhQUHZuay0tQmhkaG9Nd2dTeEJuSlhUX0NXbzJRd1N0X2hQSm1qajUtWXg3SkktQkxOYmp0dmdVeGRTYmJKR1VFZ1JiakJjcDJwZ0t1NTh6MEZFODVZMjhOM1BXcWxNUmFqdXI1TXEzd3hJSHJySUJEam5NWXB4ay1tb2c?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 19:04:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Order from the Commander-in-Chief Received: Do Not Cease Fire!",
+   "link": "https://en.irna.ir/news/86366979/Order-from-the-Commander-in-Chief-Received-Do-Not-Cease-Fire",
+   "pubDate": "Sat, 02 Jan 2027 19:03:45 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "A clash of wills: Israel, Hezbollah, and Turkey compete to shape Lebanon's future",
+   "link": "https://www.jpost.com/middle-east/article-919986",
+   "pubDate": "Sat, 02 Jan 2027 19:02:35 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Here’s where things stand as US vows to ‘negotiate with bombs’ against Iran",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZWpMUTg4UmxRMUlIMDdub0JsREJpVkNoQlRYVk1uYkM0TEtoNzVNYm5ha3ZQOFM5cnEyaXBySThkYThlZFZITFhwWkhWSFJsMjNzdUpKMWhQVDhRemxSdlIwSS1fZ3YyQmVtT1JyZ3ZyZkR4dy1BT3hzWjl1T2dwN3RUOWtySzIxdkpNZG1WSTVVdW4zMzZMemgtS1JhbFdQMDRF?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 18:59:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Eisenkot: Regime change in Iran 'not the right approach,' Hezbollah will pay price if it joins war",
+   "link": "https://www.jpost.com/israel-news/defense-news/article-920131",
+   "pubDate": "Sat, 02 Jan 2027 18:55:06 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "How the US is testing failed Iran playbook in Cuba",
+   "link": "https://www.middleeasteye.net/opinion/how-us-testing-failed-iran-playbook-cuba",
+   "pubDate": "Sat, 02 Jan 2027 18:53:09 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Erdogan tells Trump Turkey ready to pursue all diplomatic efforts to restore calm",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/erdogan-tells-trump-turkey-ready-pursue-all-diplomatic-efforts-restore",
+   "pubDate": "Sat, 02 Jan 2027 18:52:47 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Can Democrats bring an end to Trump's Iran war quagmire?",
+   "link": "https://www.middleeasteye.net/opinion/iran-war-can-democrats-bring-end-trumps-quagmire",
+   "pubDate": "Sat, 02 Jan 2027 18:51:59 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Oil Perpetual Futures Soar on Crypto Platform After Iran Strikes - Bloomberg",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPelZEMW02TzdsZ2E1dy0yWlZCdHI1d0U2WC1wYnF4Y0w3WTNGT3RQdWFfb3lBX1BMU1g0N3BYWDBkX1U5RnBwQzVEZFNlb2JneGVOVkQwVVpZRU4xMWtEcEduQ3MzMEFFNW5TY3FhdExLUzR6VDRVUXUxOFFsclQwOU1qWWpFTXBvUE1CQ0Q3bGl4aE9ZeXd3cEh4VXdra19YLWF2N0sxYWZCQVJBS0Q0eUg3SEJ3Zw?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 18:50:45 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Palestinian-led Joint List denounces 'cycle of wars' against Iran",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/palestinian-led-joint-list-denounces-cycle-wars-against-iran",
+   "pubDate": "Sat, 02 Jan 2027 18:49:53 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Israel could win every battle against Iran and still lose the war - opinion",
+   "link": "https://www.jpost.com/opinion/article-920130",
+   "pubDate": "Sat, 02 Jan 2027 18:48:58 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Palestinian-led Joint List denounces 'cycle of wars' against Iran",
+   "link": "https://www.middleeasteye.net/news/palestinian-led-joint-list-denounces-cycle-wars-against-iran",
+   "pubDate": "Sat, 02 Jan 2027 18:40:07 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Democrats’ First Targets as They Take Charge",
+   "link": "https://politicalwire.com/2027/01/02/democrats-first-targets-as-they-take-charge/",
+   "pubDate": "Sat, 02 Jan 2027 18:36:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Ukraine 'ready to support' Middle East allies, Zelensky says",
+   "link": "https://www.middleeasteye.net/live-blog/live-blog-update/ukraine-ready-support-middle-east-allies-zelensky-says",
+   "pubDate": "Sat, 02 Jan 2027 18:35:35 +0000",
+   "source": "Middle East Eye"
+  },
+  {
+   "title": "Azerbaijan says it neutralized five drones that entered its airspace from Iran, demands probe",
+   "link": "https://www.jpost.com/middle-east/iran-news/article-920129",
+   "pubDate": "Sat, 02 Jan 2027 18:35:19 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "IDF: Air Force begins new wave of strikes on Iranian military targets",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVG4ycS1oLVM0YVdYUVVSZmdiTTVnTGVzU0tPOU9XZDZqZ3Ytb1NQb0I4Y2JwODFMeUExTmJjSDNFcXVGeGhqeVp2cDJHNTRQYlRTSG1UT0w3eWRHQm9zdnpRTzAxVk91Y0hVWkVOYjVDejV6WHFVbGxLVVMxa0JDblZZcm4wdmZfUmtscmFGOHU3czBERE5Ua0N3Z3I0Znd3RnkzVGQtNjV5dFVVYVM4TEtXa24?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 18:34:48 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Janeese Lewis George takes over as mayor of the nation's capital and awaits a meeting with Trump",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNalJzVEhQR0hfdkhpWm9OMGw0YkIyU1ZtcGh3eF9sY0RuSVVYcVhMMzB4U2Ffek1NQWdnOENaRjdaZlpBMGFiRTB5bjU0N0dicDBXaUJwd0l6R0VpZFAtZkdIZlNGRDRpTnVnN2pmM2c4eS0xaE16U2U4YVlJbVhOWEdRUzVZc19tVGxaV0p2T29jTkdHYmF4NXl2R1FpRVdod1dJVE9sTW9oaWpvQzRv?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 18:23:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "‘Now we negotiate with bombs’: U.S. resumes major combat operations in Iran",
+   "link": "https://www.nbcnews.com/politics/national-security/now-negotiate-bombs-us-resumes-major-combat-operations-iran-rcna617448",
+   "pubDate": "Sat, 02 Jan 2027 18:21:33 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Trump Says Iran’s Supreme Leader Killed in Strikes",
+   "link": "https://politicalwire.com/2027/01/02/trump-says-irans-supreme-leader-killed-in-strikes/",
+   "pubDate": "Sat, 02 Jan 2027 18:20:28 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "US and Israel say Iran’s supreme leader Khamenei has been killed in strikes, like his father was",
+   "link": "https://wsvn.com/news/us-world/trump-claims-mojtaba-khamenei-killed/",
+   "pubDate": "Sat, 02 Jan 2027 18:13:04 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Iranian ambassador to Germany: Do Not Reverse the Roles of Aggressor and Victim; Need for Explicit Condemnation of the US and Israel",
+   "link": "https://en.irna.ir/news/86366931/Iranian-ambassador-to-Germany-Do-Not-Reverse-the-Roles-of-Aggressor",
+   "pubDate": "Sat, 02 Jan 2027 18:11:32 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Bonus Quote of the Day",
+   "link": "https://politicalwire.com/2027/01/02/bonus-quote-of-the-day-2509/",
+   "pubDate": "Sat, 02 Jan 2027 18:09:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "US and Israel say Iran's supreme leader Khamenei has been killed in strikes, like his father was",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPa0VsZ25Sdm1DQXdLWktHaDdFWDQ0eVphaXlqWTVZMndPdlJVNHdzcEVZT28wWTEwX0hmU1FhdlpkQjJhQk5pUDNfc1NqRzhwbG9Wc2JybmxLQktSVkdOaWFqTEw3Z1RVOGtzVlFKcHRDOE85YjVGc1NxLXRKSGtxMTdRZmdGczFYWkhVZTZBR0pnbmdrbC1z?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 18:08:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Iran says it struck British base in Cyprus as aerial threats intercepted - Reuters",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRklHQVB5MXVZcWpPXy0tN0FJVkY4djdBdEdheEoxWEpNTnFjQ2xvYnJORnZHUHJNZVJaNHJiOGN5STYxRng5R3dvS3dBZkhqYUs5Q0NtMnBmM2J5OHNXUHE3M19mNmlCM0s4bUM2R0cxd3Z5al9UZ2F0cjh2LV9OQktjbEFQWnJnNlJwdWhXS0g4cmVkNHNBYlVfc3BXSnlIN0plSk1sYnBTV2RIdTBFN3MxTDlOT1ZLYnBtZkRrRHdqeHdMTVV5QUNHaw?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 18:06:55 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "The 7 viruses this infectious-disease doctor is most worried about for 2027 - The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxObHFhMlBhSG1pWUk0aGpFUEpoQjdueW1NSnI4dnZpaTdrZ1cyMklhV21FTkJ1TC1nT3BsallTelVRYU1EdHY5OGxoellJX2NSenV5Qy1IbGpWWmE5MzhVT3NWQ2xjSDE3Y0xyZkJSNTVuem9aM3pJUXFPSE9CZjV6c3NldHVLb2ppZHkyQmppYllpeU8tWWxfQVExYkxtRkw2UVFIOVl1alppd2Nva0o1cS1iOVVBWFY5?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 18:00:00 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "IDF Home Front Command shutters schools, workplaces amid Iran missile attacks",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbTFYdVFsZHlKczJMVDNsTTNXTHFxZ0hxRTZxZmZZWTJrNHlIaTdyeGRMOGxoYXo4SEpNU08yRDRHaU5TdUlRemhzTTZzYlVLLXRQU0s3UzRsQnpwWE5xTzIwMEs2Y0ZaV3FURmlBcXJEcFNKcUxoR0steDFMR3pvdEJENDVnNEg3TlRtQWk5OThqRGF3MUtpbERRTWFBMldrTmtoRktRUlBqSTDSAbABQVVfeXFMTTFxVUswbHh4dzhKSlprcTFEUWdNVzl6NFFUbUw4c29uc3RNenZPNlFlMjZkcDhNNENxWUh0TkdjZUtmMFF4blR6Tjk5V1NBSlpiQlNtbFR4aEN0R0hUU0wzRk9mT1N4TEV3bGlrSjBSWmU0eFNPRjhtNmlrdVdXT3BFM2JnWTVtWmRoS3ZGaXlUOXF6NF93bXQyV0tKai1KdGJtb2dsdXJXaGRnLUdIOTQ?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:59:39 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Right-wing organizers cancel anti-Eisenkot rally in Tel Aviv after US, Israel strike Iran",
+   "link": "https://www.jpost.com/israel-news/article-920128",
+   "pubDate": "Sat, 02 Jan 2027 17:59:21 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Lapid promises US Democrats a new relationship with Israel following joint military strikes on Iran",
+   "link": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-920125",
+   "pubDate": "Sat, 02 Jan 2027 17:59:19 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "An appointment out of the blue - will Benitez save Ipswich?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cqwyyjl0ll10o?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 02 Jan 2027 17:57:36 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "IDF deletes Iran strike map after Turkey denies Israeli jets crossed its airspace",
+   "link": "https://www.jpost.com/middle-east/iran-news/article-920127",
+   "pubDate": "Sat, 02 Jan 2027 17:54:44 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "What to know as Trump alleges that Iran intended to use fentanyl as a weapon",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQmQ5cHRESzluYlJfUW1Wd2I3UU1ia0s4cmJkaWFFZ2hnMVVmMzF0cVN0MW80MUYyWVc1WV9TV0g1V1I0Nlp2SFdZUGZsOWtZangxZXdTRjFZbGtuLUdWbUkxQ2Zod1MzZUtlNGZmQmFiRnEzOHNfYktINlg3Q3FxNEducnY5bTc5dERzVUJuRlo0VlpYWDgwbDkzQThWbmo3a1ZqVmd3?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:54:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Two Democrats call for Trump’s impeachment over US military strikes in Iran - The Guardian",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMjlCSm1HcmVpYXhOZEtobzJwSmlhX1ZCb2NUOVo5RmdCZHFEWHVQb2VOelZPYmZuV3FKUEp4ajNlNlBfSS13RkNtM0FGTGF5ZTFNM2xNUGZWSkh6c3ZOMG9rOFpGdHA1S09qTnFXTkZONGppaEVXWmFBdlQ5NV9zZHNvbFlGZ21ueUE2dU1wREQ1VVFTZ3Y2dl9WU0VQa1U?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:50:00 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Mojtaba Khamenei, who ruled Iran from hiding after his father’s assassination, has been killed, Trump says - CNN",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaklzMi1PQVNYdWsyZldjdFA4d0Yta05vOU5rZk9LRnd1NmhMZ1lieXQtTHVIM2VGSFlTbWhyZHp1VFlUMTMwSzk3XzNoeTdOMjVDX0tNOGRvR1hVZTFvd2NZUThTM1VELVFqT1hJd0xBRlNrOXFQUHY4bGhfanBoR3JUUQ?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:48:57 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Iran’s Security Chiefs Poised to Steer War",
+   "link": "https://politicalwire.com/2027/01/02/irans-security-chiefs-poised-to-steer-war/",
+   "pubDate": "Sat, 02 Jan 2027 17:47:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Trump: Iran’s supreme leader, Mojtaba Khamenei, is dead, as are top Iranian generals",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUUUyMjJ1eDhWRUxpOUlDVkdhOXVPMlRRWlZIWi03WnUwWGI0QzJTZjM2WVk4YUE3TmlJdzdzUDVMVVZsbmVrdjRWclF2dlFPZVNuQUkwYXRPbURwZmxFMU1sVmhLUE1zelJ4VktYcTBGOTREZnh5aWgydTk1Y3NLRV91c2xBQzNGVllSUXEtdTFWYnlxRm5qOHluZUZCMVFSajZicDV1Q2Z6ME8zc0JHQXN3anlBWWZsNldOWEFSYlAyaVE?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:46:39 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Domestic News",
+   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBkbTJuVG9sUVRuSjB1SWFfWTVGODE3OXFabWxIZXV2SUNKZ3hKQnZ3OWt6V1RKSDFhbDhVNmNTRHJLM2F6ZGY0d3IwVjk?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:45:34 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Araghchi: Iran’s policy is to strengthen friendly relations with regional countries; Lavrov emphasizes continued dialogue",
+   "link": "https://en.irna.ir/news/86366913/Araghchi-Iran-s-policy-is-to-strengthen-friendly-relations-with",
+   "pubDate": "Sat, 02 Jan 2027 17:44:34 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "IDF spokesman says it’s struck more than 300 targets in Iran, dropped over 1,000 munitions",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPdmhUdjZycm16eU5DaGlqZWlFMmEwQThwOE02eTd4SE9uY3JQQXpXam5uRkxKWWw5eE5sc3lmZmFBZjZrVV9LeGQ1TlEyeE42bG1YSWV6enE1Xzh3Nm9kd1A4N2hnS0tFTDRkWEdTNVNsazJXeUYwT3lscEZGbjZ1WHRXYXNaZnpKUHpnb2FwZV9kcGNOMGpCZWJrOEZmWHhfaDN2TDdLQnItVnBmQU5vak1DMWE5U19ERTBZSEdiY1M4RWx6OHF2Qzl2M2Vjdw?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:43:25 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Middle East conflict likely to renew pressure on energy prices",
+   "link": "https://www.bbc.co.uk/news/articles/cmwyywkxe011o?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 02 Jan 2027 17:40:10 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Iran's Supreme Leader Mojtaba Khamenei killed in strikes, Trump and Eisenkot confirm",
+   "link": "https://www.jpost.com/middle-east/iran-news/article-920126",
+   "pubDate": "Sat, 02 Jan 2027 17:37:45 GMT",
+   "source": "Jpost"
+  },
+  {
+   "title": "Trump Has No Theory of Victory",
+   "link": "https://politicalwire.com/2027/01/02/trump-has-no-theory-of-victory/",
+   "pubDate": "Sat, 02 Jan 2027 17:35:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Iran's supreme leader, whom Israeli sources said was killed, said to order more strikes, rules out ceasefire",
+   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPYTh0LXVnWHdMMF91S3VGaHJXa3hXVk5jRUFGczJsdTNFMUdFWlVfRXZPTUJlYmxNTlJqMmUtN0tpaTUyNXNTYktGRnVwZUFQTlZSSXRZUW1aeWtUaGtRdlpGaWl6Qm5JZ0RqLWJoMUxDNndTNUhkLWVVcHpvQlRKVGVEc2FaZjNqVGllLXR2Q1pRT2M2M3ZEdkhIUDRBRWhOVzlUbmZMMV9sVWR2VEE0RGpibDFhc3V4X29nUm9wTWZlVUk0b2lRMFRPMjllb2txbE1LOU96SGtsZHVXMVdvWFptS1E?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:31:31 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Floyd Mayweather, 49, goes the distance with Matty Floyd in Thailand exhibition fight - Yahoo Sports",
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQY0F1X1pqMDdIeXhURVNEdVRuLVp5ODhiQ2FacWxwNkNrVkV0d3dUYUZCOVQyUnlyMm5MX0hUOFJiTDJVZUtyX09NZzhFUFlqaFBKSXd2cGQ3MFlIbGhGMlcyVlJwWVU1VU5yYXVteTR3d0xXTUo2TlhSNURPMUpzczZ4Q3JKT0F2aTI0U3BlblRaaEtUOGJwM01NWGtCTXhKb1JKRjNzX0RXemVOSkFDa2ROVF8zLV9EUXJSaGdmZ2ZRVVJJc2RHemt1RXh6cHF6empqMm54OFgtT1BUUHh2Mw?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:29:08 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Netanyahu Calls for Toppling Iran’s Government",
+   "link": "https://politicalwire.com/2027/01/02/netanyahu-calls-for-toppling-irans-government/",
+   "pubDate": "Sat, 02 Jan 2027 17:26:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Israel’s airspace to open for limited travel starting Monday — transportation minister",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNUFppNnFCOGRCNFhFZlo5SHV1blRtZkFsM0Y1UV96RzVqa0VOei1qTUh4U0k1UUIxYTJCUHB1NEVzc29udWswVEJCckd6U1ZnQkhNcnZTNWp1aE94YWlNN2pTU2hpME0tanV0U2g0VmxCblZta3EwSEJMVWhJR0gwLU41QTN0OHhvM0oyc19tODAtY2FZUHVZc0k4Ymc1X0hUYkZoQUpUNEx6S3BTeVV1ajQ2RDR6aGRvajdrLWI5UUYzYU5TMzFaZg?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:16:39 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "College Football Full FBS Schedule",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE16eW1Td0daU1ZoSWxZbzZwUHFJZ1JQRmRnbmRLRXJPZkt4dmtLWDdfenJtZDA3WENFYnZ2eDQ4TlYxOVVGNWpCTndyLUZSSXRyVEVrSDY2QWtYOFBlQzRvcGxfd1U3WE9a?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:14:40 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "Hormuz Shipping Halts Again as Iran Threatens Attacks on Energy - Bloomberg",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdFBnVVNVSERGRDNka1hva3pBYlZhQkVSR0NjUjRRekg3R3B0SmZxRXZ0VjdxRzdfZks5YUtZY0pWV2J4X0dYYzBUbFlGRER3VEtobWNoTzRUdFBTc2l1UnhkUDhsbERZTmk2RnFvOXN2N0kxMUw5VWU4bGk5aERweTRRaTJqRmFOcmt2eGFvalU1SHMzWWgteWZ6UXlFMVhIUU9RM09iZU14Z2YwNzJYci1n?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:12:59 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "Education minister: We're working on 'pedagogical frameworks' amid school closures due to Iran conflict",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPSjVpZXdzbENPMnE4OU9HeHZxVHdHTk15TzhIWDliWmFPR2RrZmVYY1BaSW1fVXMyUUI3NERxdWZQR2ZCN0x6Qi1nZlYwRHRCckFQTUViX2QxTkY0a0xzUXotbURvcGtqVm1nd3NPQzUyTjJkbXVSUlo0M1diRDVMNTczaHo3SXpvWHJSaEtUdVRwSE1yR3ljWnlJU3FtZW10dDh6UFJ1dlh2aXRSenhObDZQdzFrQ0dQeHNSaXc3U1F2bFpNUnA4UlZLYUJiQktfTFJKYWJVdzZKMFFNTUE?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:11:39 GMT",
+   "source": "Times of Israel"
+  },
+  {
+   "title": "Renewed War Puts Global Gas Markets Back On Edge",
+   "link": "https://politicalwire.com/2027/01/02/renewed-war-puts-global-gas-markets-back-on-edge/",
+   "pubDate": "Sat, 02 Jan 2027 17:10:00 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Gasoline prices likely to rise again as Middle East war reignites - Axios",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRGNmbXdTWGh4REY1NUdWUnV2cEFmV3I0ZDVUamJWZGk0UlQ2RG8weHNPZFNGR2FtQ1BEZVVzbV9MeXA4RUhuZFVtNkp4QXVKZ2xhZXo4RXB1UVRzWWFDbjNCd1JGZWhadXpkY21zQTV2d0d2SWhiOFU4bkgyV3J2YlNR?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:09:17 GMT",
+   "source": "Google News"
+  },
+  {
+   "title": "How the US launched its new attack on Iran, from cyberattacks to waves of bombs",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcVRHZ21PQl9fZWRxMnN4anhMdVpFYWNscjNUM09KNHZQZHlDbnlrdldQM1ZTVWRZbHRwM1F2VTZTaXBPbkE0Y3U4cndWN09DckduWld5RzRvYUFQWlZqSFcwbzFuMGw5cHBpWDJkb3BsbXMybVRxdG80Skg5N1lYS0xOZ0ZFRlVJRjhmaVAta0VHYUhyZU55UjNKY1hVVHNTRUdzbUo1U0F5UQ?oc=5",
+   "pubDate": "Sat, 02 Jan 2027 17:08:00 GMT",
+   "source": "AP"
+  },
+  {
+   "title": "This year’s transfer of power in Congress will be peaceful. Fears for the future remain",
+   "link": "https://wsvn.com/news/us-world/defending-democracy-after-midterms/",
+   "pubDate": "Sat, 02 Jan 2027 16:59:08 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Iran Armed Forces will not allow enemies to break national will: Top general",
+   "link": "https://en.irna.ir/news/86366864/Iran-Armed-Forces-will-not-allow-enemies-to-break-national-will",
+   "pubDate": "Sat, 02 Jan 2027 16:58:49 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Renewed aggression against Iran will be met with crushing response: Army chief",
+   "link": "https://en.irna.ir/news/86366836/Renewed-aggression-against-Iran-will-be-met-with-crushing-response",
+   "pubDate": "Sat, 02 Jan 2027 16:56:12 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "How 'entertainers' Brighton are becoming Arsenal's closest title rivals",
+   "link": "https://www.bbc.co.uk/sport/football/articles/c63ee5kp8q5yo?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 02 Jan 2027 16:55:06 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Miami QB Darian Mensah leaving Hurricanes and will enter the NFL draft, AP source says",
+   "link": "https://wsvn.com/sports/college/miami-hurricanes/miami-qb-darian-mensah-leaving-hurricanes-and-will-enter-the-nfl-draft-ap-source-says/",
+   "pubDate": "Sat, 02 Jan 2027 16:54:17 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Oil Prices Set to Rise On Renewed Iran Strikes",
+   "link": "https://politicalwire.com/2027/01/02/oil-prices-set-to-rise-on-renewed-iran-strikes/",
+   "pubDate": "Sat, 02 Jan 2027 16:50:32 +0000",
+   "source": "Political Wire"
+  },
+  {
+   "title": "Gracie Abrams announces engagement to actor Paul Mescal",
+   "link": "https://www.bbc.co.uk/news/articles/cqlyygk5gmglo?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 02 Jan 2027 16:44:47 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Pezeshkian condoles martyrdom of deputy defense minister in US-Israeli aggression",
+   "link": "https://en.irna.ir/news/86366823/Pezeshkian-condoles-martyrdom-of-deputy-defense-minister-in-US-Israeli",
+   "pubDate": "Sat, 02 Jan 2027 16:39:11 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Iran to use all means to defend itself against US-Israeli aggression: FM Araghchi",
+   "link": "https://en.irna.ir/news/86366797/Iran-to-use-all-means-to-defend-itself-against-US-Israeli-aggression",
+   "pubDate": "Sat, 02 Jan 2027 16:37:04 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Trump lashes out at Democrats following criticism of new Iran strikes",
+   "link": "https://www.nbcnews.com/politics/donald-trump/trump-defends-strikes-iran-democrats-opposition-war-powers-impeachment-rcna617442",
+   "pubDate": "Sat, 02 Jan 2027 16:17:39 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Trump lashes out at Democrats following criticism of new Iran strikes",
+   "link": "https://www.nbcnews.com/politics/donald-trump/trump-defends-strikes-iran-democrats-opposition-war-powers-impeachment-rcna617442",
+   "pubDate": "Sat, 02 Jan 2027 16:17:39 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Iranian nation will not surrender to bombs and threats: FM spokesperson",
+   "link": "https://en.irna.ir/news/86366735/Iranian-nation-will-not-surrender-to-bombs-and-threats-FM-spokesperson",
+   "pubDate": "Sat, 02 Jan 2027 16:13:49 GMT",
+   "source": "IRNA"
+  },
+  {
+   "title": "Oil prices set to surge after U.S. and Israel strike Iran, bringing end to falling prices",
+   "link": "https://www.nbcnews.com/business/energy/oil-prices-set-surge-us-israel-strike-iran-rcna617440",
+   "pubDate": "Sat, 02 Jan 2027 16:10:10 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Oil prices set to surge after U.S. and Israel strike Iran, bringing end to falling prices",
+   "link": "https://www.nbcnews.com/business/energy/oil-prices-set-surge-us-israel-strike-iran-rcna617440",
+   "pubDate": "Sat, 02 Jan 2027 16:10:10 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Brook is not scared of high pace, says Root",
+   "link": "https://www.bbc.co.uk/sport/cricket/articles/c60mmr74jjjmo?at_medium=RSS&at_campaign=rss",
+   "pubDate": "Sat, 02 Jan 2027 15:47:06 GMT",
+   "source": "BBC"
+  },
+  {
+   "title": "Lost puppy saved from Orlando highway after crash turned drone rescue",
+   "link": "https://wsvn.com/news/local/florida/drone-rescues-lost-puppy/",
+   "pubDate": "Sat, 02 Jan 2027 13:54:01 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "2 men dead after shooting in Miami",
+   "link": "https://wsvn.com/news/local/miami-dade/miami-shooting-two-men-dead/",
+   "pubDate": "Sat, 02 Jan 2027 13:45:35 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Venezuelans torn between hope and frustration a year after Maduro’s capture",
+   "link": "https://wsvn.com/news/us-world/venezuela-post-maduro-economic-struggle/",
+   "pubDate": "Sat, 02 Jan 2027 12:47:08 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "Trump cites threat of chemical weapons and aerosolized fentanyl in justifying new Iran strikes",
+   "link": "https://wsvn.com/news/us-world/trump-justifies-iran-strikes/",
+   "pubDate": "Sat, 02 Jan 2027 12:37:48 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "US and Israel target Iran’s leaders as Tehran’s retaliation kills at least 16 across the Gulf",
+   "link": "https://wsvn.com/news/us-world/us-israel-iran-strikes/",
+   "pubDate": "Sat, 02 Jan 2027 12:10:06 +0000",
+   "source": "WSVN"
+  },
+  {
+   "title": "You don’t have to fix yourself in 2027. Here’s what experts recommend instead.",
+   "link": "https://www.nbcnews.com/health/mental-health/dont-fix-2027-s-experts-recommend-instead-rcna617251",
+   "pubDate": "Sat, 02 Jan 2027 12:00:00 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "You don’t have to fix yourself in 2027. Here’s what experts recommend instead.",
+   "link": "https://www.nbcnews.com/health/mental-health/dont-fix-2027-s-experts-recommend-instead-rcna617251",
+   "pubDate": "Sat, 02 Jan 2027 12:00:00 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "Rep. Ro Khanna says Trump articles of impeachment will be filed on Jan. 3",
+   "link": "https://www.nbcnews.com/politics/congress/ro-khanna-trump-articles-impeachment-iran-cuba-rcna617428",
+   "pubDate": "Sat, 02 Jan 2027 04:00:43 GMT",
+   "source": "NBC News"
+  },
+  {
+   "title": "DEVELOPING: Fighter Jets Reportedly Heard Overhead In Iraq’s Kurdistan Region",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2644193/developing-fighter-jets-reportedly-heard-overhead-in-iraqs-kurdistan-region.html",
+   "pubDate": "Fri, 01 Jan 2027 21:12:05 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "🚨 BREAKING REPORT: President Trump Expected To Authorize Major New Wave Of Airstrikes Against Iran As Nuclear Talks Remain Deadlocked",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2644190/%f0%9f%9a%a8-breaking-report-president-trump-expected-to-authorize-major-new-wave-of-airstrikes-against-iran-as-nuclear-talks-remain-deadlocked.html",
+   "pubDate": "Fri, 01 Jan 2027 21:05:27 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "LAKEWOOD UPDATE: Structure Fire Extinguished After Charging E-Bike Reportedly Exploded",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2644185/lakewood-update-structure-fire-extinguished-after-charging-e-bike-reportedly-exploded.html",
+   "pubDate": "Fri, 01 Jan 2027 19:48:23 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "URGENT TEFILLOS: Two-Year-Old Frum Child Critically Injured By Stray Bullet In Columbus, Ohio",
+   "link": "https://www.theyeshivaworld.com/news/general/2644174/urgent-tefillos-two-year-old-frum-child-critically-injured-by-stray-bullet-in-columbus-ohio.html",
+   "pubDate": "Fri, 01 Jan 2027 19:32:58 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "🚨 UPDATE: Firefighters Battling Structure Fire At 21 8th Street; Multiple Emergency Agencies On Scene",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2644169/%f0%9f%9a%a8-update-firefighters-battling-structure-fire-at-21-8th-street-multiple-emergency-agencies-on-scene.html",
+   "pubDate": "Fri, 01 Jan 2027 19:04:35 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "🚨 BREAKING IN LAKEWOOD: Firefighters Responding To Working Fire At 8th Street And Squankum Road",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2644164/%f0%9f%9a%a8-breaking-in-lakewood-firefighters-responding-to-working-fire-at-8th-street-and-squankum-road.html",
+   "pubDate": "Fri, 01 Jan 2027 18:59:31 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "BREAKING UPDATE: At Least Eight Injured In Manhattan Truck Explosion On New Year’s Day",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2644161/breaking-update-at-least-eight-injured-in-manhattan-truck-explosion-on-new-years-day.html",
+   "pubDate": "Fri, 01 Jan 2027 18:56:44 +0000",
+   "source": "YWN"
+  },
+  {
+   "title": "WATCH: Thousands Attend Levaya Of HaGaon HaRav Yitzchok Hacker ZT”L, Rosh Yeshivas Grodna, Led By Gedolei Yisroel",
+   "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2644158/watch-thousands-attend-levaya-of-hagaon-harav-yitzchok-hacker-ztl-rosh-yeshivas-grodna-led-by-gedolei-yisroel.html",
+   "pubDate": "Fri, 01 Jan 2027 18:08:12 +0000",
+   "source": "YWN"
+  }
+ ]
+}
